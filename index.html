@@ -1789,7 +1789,7 @@ const unBye=()=>{const i=bye;bye=-1;$('bye').hidden=true;$('pick').inert=false;d
 const codeOf=i=>{const a=cur,b=sv;cur=i;sv=slots[i];try{return saveCode()}finally{cur=a;sv=b}};
 const logout=()=>{
   const i=bye;if(i<0)return;if(boss(i)){admin=false;save('orbit-key','')}
-  slots[i]=clean(null);keep(i);save('orbit-nick'+(i?'-'+(i+1):''),'');save('orbit-mail','');if(!i)save('orbit-best',0); // orbit-mail을 비워야 방금 복사한 링크를 다시 열 수 있다
+  slots[i]=clean(null);keep(i);save('orbit-nick'+(i?'-'+(i+1):''),'');if(!i)save('orbit-best',0);
   if(i===cur){sv=slots[i];nickRaw='';$('nick').value='';dare=null;posted='';result=null;lobSig='';apply();fresh()}
   ui();beep(440,300,.16,'triangle');unBye();
 };
@@ -1943,10 +1943,10 @@ const accept=()=>{
 // 주소 뒤에 붙은 도전장이나 기록을 읽는다. 게임을 하는 중이면 끝나고 홈으로 왔을 때 보여 준다
 let mail='';
 const tidy=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch{}};
-const readHash=()=>{const h=location.hash.slice(1);if(/^[dm]-/.test(h)&&h!==load('orbit-mail','')){mail=h;openMail()}};
+const readHash=()=>{const h=location.hash.slice(1);if(/^[dm]-/.test(h)){mail=h;openMail()}};
 const openMail=()=>{
   if(!mail||asking||drawing||shop||picking||inLobby||!['intro','over'].includes(G.mode))return;
-  const h=mail;mail='';const o=h[0]==='d'?{d:readDare(h.slice(2))}:{m:readSave(h.slice(2))};if(h[0]==='m')save('orbit-mail',h);
+  const h=mail;mail='';const o=h[0]==='d'?{d:readDare(h.slice(2))}:{m:readSave(h.slice(2))};
   tidy(); // 주소창에 기록이 남아서 남에게 보내지는 일이 없게 지운다
   if(o.d||o.m)ask(o);
 };
