@@ -216,13 +216,25 @@ input[type=range]:focus-visible{outline-offset:0;border-radius:12px}
 #an{font-size:22px}
 #as{font-weight:400;font-size:44px;line-height:1.1;color:#ffd54a}
 #ago{min-width:240px;min-height:56px;font-size:20px;margin-top:18px}
+#bye{background:var(--deep);inset:0;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:4px}
+#bye>*{flex:none}
+#bye h2{font-size:32px;line-height:1.2;word-break:keep-all}
+#bface canvas{width:110px;height:110px}
+#bs{font-weight:400;font-size:20px;line-height:1.4;color:#ffd54a;margin-bottom:6px}
+#bye button{min-width:240px}
+#bcopy{margin-top:18px}
+#bgo{min-height:56px;font-size:20px;background:#ff7b88}
+@media(max-height:600px){#bface{display:none}}
 #lbox{z-index:3}
 #lbox textarea{font:16px/1.5 sans-serif;width:min(100%,420px);height:130px;margin-top:14px;padding:12px;border-radius:16px;border:2px solid #ffffff3d;background:var(--pill);color:#fff1dc;user-select:text;-webkit-user-select:text}
 #pick li{display:block;padding:0;background:none}
-#pick li button{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;width:100%;margin:0;padding:8px 16px 8px 12px;border-radius:14px;background:var(--pill);color:#fff1dc;text-align:left;line-height:1.35}
+#pick li button{display:grid;grid-template-columns:40px 1fr;align-items:center;gap:12px;width:100%;margin:0;padding:8px 16px 8px 12px;border-radius:14px;background:var(--pill);color:#fff1dc;text-align:left;line-height:1.35}
 #pick li button.me{box-shadow:inset 0 0 0 2px #7fe0e6}
 #pick small{display:block;font-size:15px;color:#ffd9b8}
-#pick .state{color:#7fe0e6;font-size:15px}
+#pick .state{color:#7fe0e6;font-size:15px;margin-left:8px}
+#pick li{position:relative}
+#pick li button.has{padding-right:98px;word-break:keep-all;overflow-wrap:anywhere}
+#pick li button[data-q]{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:block;width:auto;min-height:44px;padding:0 13px;border-radius:99px;background:#ffffff1f;font-size:15px;text-align:center}
 #lw{color:#ffc7a3}
 #lmenu{display:grid;justify-items:center;gap:14px;margin-top:20px}
 #lmenu button{margin:0}
@@ -347,6 +359,10 @@ input[type=range]:focus-visible{outline-offset:0;border-radius:12px}
 <section class="panel sheet" id="ask" role="dialog" aria-modal="true" aria-labelledby="at" hidden>
 <h2 id="at"></h2><div id="aface"></div><p id="an"></p><strong id="as"></strong><p id="ap"></p>
 <button id="ago"></button><div><button id="aup" class="sub" hidden></button><button id="ano" class="sub">닫기</button></div>
+</section>
+<section class="panel sheet" id="bye" role="dialog" aria-modal="true" aria-labelledby="bt" aria-describedby="bp" hidden>
+<h2 id="bt"></h2><div id="bface"></div><strong id="bs"></strong><p id="bp"></p>
+<button id="bcopy" class="sub">기록 링크 복사</button><button id="bgo">로그아웃</button><button id="bno" class="sub">닫기</button>
 </section>
 <section class="panel sheet" id="lbox" role="dialog" aria-modal="true" aria-label="링크 복사" hidden>
 <h2>링크 복사</h2><p>여기서는 복사 버튼이 막혀 있어요. 아래 글자를 길게 눌러서 복사해 주세요.</p><textarea id="lnk" readonly aria-label="복사할 링크"></textarea><button id="lx" class="sub">닫기</button>
@@ -797,7 +813,7 @@ const unlock=async()=>{
   const h=location.hash.slice(1),fresh=h.startsWith('k-'),k=fresh?h.slice(2):load('orbit-key','');if(fresh)tidy();if(!k||admin)return;
   try{
     const b=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('orbit-jump:'+k)));
-    if([...b].map(v=>v.toString(16).padStart(2,'0')).join('')!==LOCK)return;save('orbit-key',k);admin=true;stock();apply();ui();if(shop)drawShop();
+    if([...b].map(v=>v.toString(16).padStart(2,'0')).join('')!==LOCK)return;save('orbit-key',k);admin=true;stock();apply();ui();if(shop)drawShop();if(asking?.m)ask(asking);
     if(fresh)pops.push({x:0,y:G.cam+HL*.07,t:'관리자로 열었어요!',l:2.5});
   }catch{}
 };
@@ -1760,14 +1776,33 @@ const leave=()=>{
   room?.presence({l:null,c:null,rd:null,h:null,n:null,k:null,ti:null,m:null,st:null,s:null,t:null,p:null,go:null})?.catch?.(()=>{});if(G.got)push();fresh();ui();lobby();
 };
 const quit=()=>{inLobby=false;leave()};
+const filled=i=>{const o=slots[i];return boss(i)||o.earn||o.best||o.st.n||o.nk||Object.keys(o.buy).length};
+// 로그아웃할지 물어보는 창
+let bye=-1;
+const askBye=i=>{
+  bye=i;const o=slots[i];$('bt').textContent='플레이어 '+(i+1)+(i===1?'를':'을')+' 로그아웃할까요?';$('bface').replaceChildren(face(seen(o.skin),220,4));$('bs').textContent=(o.nk?o.nk+' · ':'')+'최고 '+o.best+'점';
+  $('bp').textContent='이 기기에서 기록이 지워지고 빈 자리가 돼요. 다시 하고 싶으면 먼저 기록 링크를 복사해 두세요. 그 링크를 열면 그대로 돌아와요.'+(boss(i)?' 관리자도 같이 풀려요. 관리자 링크를 열면 다시 관리자가 돼요.':'');
+  $('bye').hidden=false;$('pick').inert=true;$('bno').focus({preventScroll:true});$('bye').scrollTop=0;
+};
+const unBye=()=>{const i=bye;bye=-1;$('bye').hidden=true;$('pick').inert=false;drawPick();$('pl').children[i].firstChild.focus()};
+// 지금 고르지 않은 칸의 기록도 링크로 만든다
+const codeOf=i=>{const a=cur,b=sv;cur=i;sv=slots[i];try{return saveCode()}finally{cur=a;sv=b}};
+const logout=()=>{
+  const i=bye;if(i<0)return;if(boss(i)){admin=false;save('orbit-key','')}
+  slots[i]=clean(null);keep(i);save('orbit-nick'+(i?'-'+(i+1):''),'');save('orbit-mail','');if(!i)save('orbit-best',0); // orbit-mail을 비워야 방금 복사한 링크를 다시 열 수 있다
+  if(i===cur){sv=slots[i];nickRaw='';$('nick').value='';dare=null;posted='';result=null;lobSig='';apply();fresh()}
+  ui();beep(440,300,.16,'triangle');unBye();
+};
 const drawPick=()=>{
   const at=document.activeElement?.dataset?.p;
   $('pl').replaceChildren(...slots.map((o,i)=>{
     const li=document.createElement('li'),b=document.createElement('button'),tx=document.createElement('span'),sm=document.createElement('small'),st=document.createElement('span'),nk=(o.nk||load('orbit-nick'+(i?'-'+(i+1):''),'')).trim();
     b.dataset.p=i;b.className=i===cur?'me':'';b.setAttribute('aria-pressed',i===cur);st.className='state';
-    tx.textContent='플레이어 '+(i+1)+(nk?' ('+nm(nk)+')':'');sm.textContent=o.earn||o.best?'최고 '+o.best+' · 코인 '+(boss(i)?'∞':purse(o))+' · 보석 '+(boss(i)?'∞':bank(o)):'아직 기록이 없어요';
+    tx.textContent='플레이어 '+(i+1)+(nk?' ('+nm(nk)+')':'');sm.textContent=o.earn||o.best||boss(i)?('최고 '+o.best+' · 코인 '+(boss(i)?'∞':purse(o))+' · 보석 '+(boss(i)?'∞':bank(o))).replace(/ (?!코|보)/g,'\u00a0'):'아직 기록이 없어요';
     st.textContent=twin(i+1)?'다른 기기에서 하는 중':i===cur?'쓰는 중':'';
-    tx.append(sm);b.append(face(seen(o.skin)),tx,st);li.append(b);return li}));
+    tx.append(st,sm);b.append(face(seen(o.skin)),tx);li.append(b);
+    if(filled(i)){const out=document.createElement('button');out.dataset.q=i;out.textContent='로그아웃';out.setAttribute('aria-label','플레이어 '+(i+1)+' 로그아웃');b.classList.add('has');li.append(out)}
+    return li}));
   if(at!=null)$('pl').querySelector(`[data-p="${at}"]`)?.focus();
 };
 const PARTS=['hud','intro','lobby','over'];
@@ -1892,12 +1927,13 @@ const ask=o=>{
     $('ago').textContent=mine?'다시 해 보기':'도전하기';askUp();
   }else{
     const n=[...cast,...goals].filter(k=>q.buy[k]!=null||free(items[k])).length;$('at').textContent='기록을 가져올까요?';$('an').textContent=q.nk||'';$('as').textContent='최고 '+q.best+'점';$('aup').hidden=true;
-    const [i,how]=place4(q);$('ap').textContent='코인 '+purse(q)+'개, 보석 '+bank(q)+'개, 캐릭터 '+n+'종이 들어 있어요. '+(how==='same'?'지금 하던 기록과 합쳐져요.':how==='empty'?'플레이어 '+(i+1)+'에 넣을게요.':'빈 칸이 없어서 지금 플레이어 '+(i+1)+'의 기록은 지워져요.');$('ago').textContent='가져오기';
+    const [i,how]=place4(q);$('ap').textContent='코인 '+purse(q)+'개, 보석 '+bank(q)+'개, 캐릭터 '+n+'종이 들어 있어요. '+(how==='same'?'플레이어 '+(i+1)+'의 기록과 합쳐져요.':how==='empty'?'플레이어 '+(i+1)+'에 넣을게요.':'빈 칸이 없어서 지금 플레이어 '+(i+1)+'의 기록은 지워져요.');$('ago').textContent='가져오기';
   }
   $('ago').focus();
 };
 // 가져온 기록을 넣을 칸: 같은 기록이 있으면 거기, 없으면 빈 칸, 그것도 없으면 지금 칸
-const place4=o=>{const s=slots.findIndex(e=>e.id&&e.id===o.id);if(s>=0)return[s,'same'];const bare=e=>!e.earn&&!e.best,i=bare(sv)?cur:slots.findIndex(bare);return i>=0?[i,'empty']:[cur,'over']};
+const full=o=>{const a=[...cast,...goals];return goals.every(k=>o.buy[k]!=null)&&a.filter(k=>o.buy[k]!=null||free(items[k])).length>=a.length*.8};
+const place4=o=>{if(admin&&full(o))return[0,'same'];const s=slots.findIndex(e=>e.id&&e.id===o.id);if(s>=0)return[s,'same'];const bare=e=>!e.earn&&!e.best,i=bare(sv)?cur:slots.findIndex(bare);return i>=0?[i,'empty']:[cur,'over']};
 const unask=()=>{asking=null;$('ask').hidden=true;for(const i of PARTS)$(i).inert=false;ui();(G.mode==='over'?$('again'):$('go')).focus()};
 const accept=()=>{
   const o=asking;unask();
@@ -2031,6 +2067,7 @@ addEventListener('keydown',e=>{
   if(shop)return e.code==='Escape'&&closeShop();
   if(!$('lbox').hidden)return void(e.code==='Escape'&&($('lbox').hidden=true));
   if(asking)return e.code==='Escape'&&unask();
+  if(bye>=0)return e.code==='Escape'&&unBye();
   if(picking)return e.code==='Escape'&&closePick();
   if(e.code==='KeyP'||e.code==='Escape')return pause();
   if((e.code==='Space'||e.code==='Enter'||e.code==='ArrowUp')&&!(e.target.tagName==='BUTTON'&&G.mode!=='play')){e.preventDefault();tap()}
@@ -2042,7 +2079,8 @@ on('ach1',()=>openShop('ach'));on('ach2',()=>openShop('ach'));on('close',closeSh
 // 하던 판을 두고 홈으로 가도 최고 기록은 남긴다
 const home=()=>{if(G.mode==='pause')finish();dare=null;fresh();ui()};
 on('who',openPick);on('lp',openPick);on('pclose',closePick);
-$('pl').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)choose(+b.dataset.p)});
+on('bno',unBye);on('bgo',logout);on('bcopy',()=>copy(LINK+'#'+codeOf(bye),$('bcopy')));
+$('pl').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),b=e.target.closest('[data-p]');if(q)askBye(+q.dataset.q);else if(b)choose(+b.dataset.p)});
 on('home1',home);on('home2',home);on('multi',invite);on('lout',quit);on('quit',leave);on('lgo',()=>{ready=!ready;beep(ready?660:440,ready?990:330,.14,'triangle');send();lobby()});on('mk',make);on('lv',leave);
 on('cp',async()=>{try{await navigator.clipboard.writeText(code);$('cp').textContent='복사했어요'}catch{$('cp').textContent='복사가 안 돼요'}setTimeout(()=>$('cp').textContent='번호 복사',1500)});
 $('jf').addEventListener('submit',e=>{e.preventDefault();joinRoom()});
