@@ -83,7 +83,7 @@ input:focus-visible{outline:3px solid #7fe0e6;outline-offset:2px}
 <div><div class="btns"><button id="snd">소리 켬</button><button id="pau" hidden>멈춤</button><button id="quit" hidden>나가기</button></div><div id="coin" role="img" aria-label="코인 0개"><i class="c"></i><b>0</b></div><div id="gem" role="img"><i class="g"></i><b>0</b></div><div id="race" hidden></div></div>
 </div>
 <div id="time" role="timer" hidden></div>
-<div class="panel" id="intro"><h1>궤도 점프</h1><div id="how"><p>화면이나 스페이스 키를 누르면 점선 방향으로 날아가요.</p><p>날다가 또 누르면 꺾여요. <span id="cnt">3</span>번, 20점마다 +1번!</p><p>고리가 다 닳기 전에 다음 행성으로 옮겨 타세요.</p></div><button id="go">시작하기</button><div class="menu"><button id="multi" class="sub">같이 하기</button><button id="rank1" class="sub">내 기록</button><button id="shop1" class="sub">상점</button><button id="inv1" class="sub">인벤토리</button><button id="ach1" class="sub">업적</button><button id="set1" class="sub">설정</button></div></div>
+<div class="panel" id="intro"><h1>궤도 점프</h1><div id="how"><p>화면이나 스페이스 키를 누르면 점선 방향으로 날아가요.</p><p>날다가 또 누르면 꺾여요. <span id="cnt">3</span>번, 20점마다 +1번!</p><p>고리가 다 닳기 전에 다음 행성으로 옮겨 타세요.</p></div><button id="go">시작하기</button><div class="menu"><button id="multi" class="sub">같이 하기</button><button id="rank1" class="sub">랭킹</button><button id="shop1" class="sub">상점</button><button id="inv1" class="sub">인벤토리</button><button id="ach1" class="sub">업적</button><button id="set1" class="sub">설정</button></div></div>
 <div class="panel" id="over" hidden><h2 id="res"></h2><p id="why"></p><p id="got"></p><p id="tip"></p><button id="again">다시 하기</button><button id="rev" hidden></button><button id="sendd" class="sub">도전장 보내기</button><button id="ach2" hidden></button><button id="shop2" class="sub">상점</button><button id="home1" class="sub"><svg aria-hidden="true"><use href="#house"/></svg>홈</button></div>
 <div id="hint" hidden>날다가 한 번 더 누르면 꺾여요</div>
 <div class="panel" id="paused" hidden><h2>잠깐 멈춤</h2><button id="cont">계속하기</button><button id="set2" class="sub">설정</button><button id="home2" class="sub"><svg aria-hidden="true"><use href="#house"/></svg>홈</button></div>
@@ -820,7 +820,7 @@ const unlock=async()=>{
     if(fresh)pops.push({x:0,y:G.cam+HL*.07,t:'관리자로 열었어요!',l:2.5});
   }catch{}
 };
-const connect=async()=>{rstate='off';await unlock();ready4gift()};
+const connect=async()=>{await unlock();ready4gift();setTimeout(post,2500)};
 
 /* ---------- 판 만들기 ---------- */
 const size=()=>{const d=Math.min(devicePixelRatio||1,2),c=main.canvas;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;main.setTransform(d,0,0,d,0,0);s=Math.min(W/420,H/700);HL=H/s;WL=W/s};
@@ -946,7 +946,7 @@ const wearT=id=>{sv.ti=id;sv.t=Date.now();keep();push();postSoon();send();note(i
 const drawShop=()=>{
   const w=coins();$('sc').textContent=much(w);$('sg').textContent=much(gems());
   for(const b of document.querySelectorAll('.tabs [data-t]')){const on=b.dataset.t===tab;b.setAttribute('aria-selected',on);$(b.dataset.t).hidden=!on}
-  const lone=['rank','set'].includes(tab);for(const i of['rank','set'])$(i).hidden=tab!==i;$('tabs').hidden=lone;$('sh').textContent={ach:'업적',inv:'인벤토리',rank:'내 기록',set:'설정'}[tab]||'상점';$('wal').hidden=lone||tab==='inv';for(const b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',b.dataset.s===kind);const n=claims();$('tach').innerHTML='업적'+(n?`<em class="cnt">${n}</em>`:'');
+  const lone=['rank','set'].includes(tab);for(const i of['rank','set'])$(i).hidden=tab!==i;$('tabs').hidden=lone;$('sh').textContent={ach:'업적',inv:'인벤토리',rank:'랭킹',set:'설정'}[tab]||'상점';$('wal').hidden=lone||tab==='inv';for(const b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',b.dataset.s===kind);const n=claims();$('tach').innerHTML='업적'+(n?`<em class="cnt">${n}</em>`:'');
   if(tab==='ups')$('ups').innerHTML=ups.map(u=>{const l=lv(u.id),c=u.c[l],max=c==null;
     return `<div class="row"><svg viewBox="0 0 44 44" aria-hidden="true">${u.i}</svg><div><b>${u.n}</b><p>${u.d(l)}</p>${pips(u.c.length,l)}</div><button data-k="up" data-id="${u.id}" class="${max?'eq':c>w?'no':''}" aria-label="${u.n}, ${max?'최고 단계':'코인 '+c+'개로 사기'}">${max?'최고 단계':ico('c',c)}</button></div>`}).join('');
   if(tab==='ach')drawAch();
@@ -1247,7 +1247,7 @@ const buy=(k,id)=>{
   drawShop();ui();$('shop').querySelector(`[data-k="${k}"][data-id="${id}"]`)?.focus({preventScroll:true});
 };
 const setTab=t=>{tab=t;if(t==='pull'&&kind==='ti')kind='skin';note('');drawShop();$('shop').scrollTop=0};
-const openShop=t=>{shop=true;$('shop').hidden=false;for(const i of['hud','intro','over','paused'])$(i).inert=true;setTab(t);$('close').focus()};
+const openShop=t=>{shop=true;if(t==='rank')readRanks();$('shop').hidden=false;for(const i of['hud','intro','over','paused'])$(i).inert=true;setTab(t);$('close').focus()};
 const closeShop=()=>{shop=false;$('shop').hidden=true;for(const i of['hud','intro','over','paused'])$(i).inert=false;ui();$({over:'again',pause:'cont'}[G.mode]||'go').focus()};
 
 /* ---------- 링크에 담는 글자: 도전장(#d-)과 기록(#m-). 주소에 쓸 수 있는 영문자와 숫자만으로 바꾼다 ---------- */
@@ -1872,8 +1872,9 @@ const track=()=>{
 const ranks=new Map(),live=new Map(),jobs=new Map();
 let asking=null; // 물어보는 창에 띄운 것: {d:도전장} 또는 {m:옮겨 온 기록}
 let rcol=null,uid='',pen=false,rstate='wait',rtab='all',posted='',writing=false,postT=0;
-const rid=()=>uid?uid+'-'+(cur+1):'',CARD=['n','k','ti','s','p','w','ws','wp','d'];
-const card=()=>({n:nick(),k:look(),ti:myT(),s:sv.rb,p:sv.rp,w:sv.wk.w,ws:sv.wk.s,wp:sv.wk.p,d:myId()});
+uid=load('orbit-uid','');
+const rid=()=>uid&&sv.rb?uid+'-'+myId():'',CARD=['n','k','ti','s','p','w','ws','wp','d'];
+const card=()=>({d:myId(),n:nick(),k:look(),ti:myT(),s:sv.rb,p:sv.rp,w:sv.wk.w,ws:sv.wk.s,wp:sv.wk.p});
 const readCard=o=>({n:nm(o?.n),k:Object.hasOwn(skins,o?.k)?o.k:'star',ti:tOf(o?.ti)?o.ti:'',s:cut(o?.s,0,99999)|0,p:cut(o?.p,0,9999)|0,w:DATE.test(o?.w)?o.w:'',ws:cut(o?.ws,0,99999)|0,wp:cut(o?.wp,0,9999)|0,d:/^[a-z0-9]{8}$/.test(o?.d)?o.d:'',x:o?.x===1});
 const sameCard=(a,b)=>CARD.every(k=>a[k]===b[k]);
 // 두 카드 가운데 높은 점수만 남긴다. 이름과 모습은 새것을 쓴다
@@ -1882,35 +1883,51 @@ const topCard=(was,c)=>{
   if(was.w>c.w||(was.w===c.w&&was.ws>c.ws)){o.w=was.w;o.ws=was.ws;o.wp=was.wp}return o;
 };
 const jot=async(id,c)=>{ // 차례대로 하나씩 적는다
-  const was=ranks.get(id);if(!pen||!rcol||was?.x||!(c.s>0))return;const o=topCard(was,c);if(was&&sameCard(was,o))return;
+  const was=ranks.get(id);if(!pen||!rcol||was?.x||!(c.s>0))return;const o=topCard(was?.d===c.d?was:null,c);if(was&&sameCard(was,o))return;
   ranks.set(id,{...o,x:false});jobs.set(id,o);if(writing)return;writing=true;
-  while(jobs.size&&pen){const [k,v]=[...jobs][0];jobs.delete(k);try{await rcol.doc(k).set({...v,x:v.x?1:0,t:Date.now()})}catch(e){if(e?.code==='invalid_argument')pen=false;else if(e?.code!=='unavailable')break}}
+  while(jobs.size&&pen){const [k,v]=[...jobs][0];jobs.delete(k);try{await rcol.doc(k).set({...v,x:v.x?1:0,t:Date.now()})}catch{failed=true;break}}
   writing=false;
 };
 // 내 점수 올리기: 쓸 수 있으면 바로 적고, 아니면 방에 띄워 둔다
-const post=()=>{
-  if(!uid||rstate!=='on'||!sv.rb||boss())return;const c=card(),sig=rid()+JSON.stringify(c);if(sig===posted)return;posted=sig;
-  if(pen)jot(rid(),c);else room?.presence({r:{i:rid(),...c}})?.catch?.(()=>{});
+const post=async()=>{
+  if(!sv.rb||boss())return;const c=card(),key='orbit-post-'+c.d,sig=JSON.stringify(c);if(sig===posted||sig===load(key,''))return;posted=sig;
+  try{const n=await getNet();if(uid!==n.uid){uid=n.uid;save('orbit-uid',uid)}await jot(uid+'-'+c.d,c);if(!failed)save(key,sig)}catch{failed=true}
+  if(failed){failed=false;posted=''}if(shop&&tab==='rank')drawRank();
 };
+let failed=false;
 const postSoon=()=>{clearTimeout(postT);postT=setTimeout(()=>{post();if(shop&&tab==='rank')drawRank()},900)};
 // 방에 있는 사람이 띄워 둔 점수. 보낸 사람의 계정 번호(by)와 맞을 때만 믿는다
 const relay=q=>{
   const r=q.presence?.r;if(typeof r?.i!=='string'||!/^[\w-]{3,80}-[123]$/.test(r.i)||!q.by||r.i.slice(0,-2)!==q.by)return;
   const c=readCard(r);live.set(r.i,c);if(pen&&rstate==='on')jot(r.i,c);
 };
-const openRanks=(db,id,can)=>{
-  uid=id;pen=can;rcol=db.collection('rank');const late=setTimeout(()=>{if(rstate==='wait'){rstate='slow';if(shop&&tab==='rank')drawRank()}},10000);
-  rcol.orderBy('s','desc').limit(300).onSnapshot(p=>{
-    if(!p.metadata.hasPendingWrites){ranks.clear();for(const d of p.docs)ranks.set(d.id,readCard(d.data()))}
-    if(!p.metadata.fromCache&&rstate!=='on'){clearTimeout(late);rstate='on';for(const q of room?.peers()||[])if(!q.sameTab)relay(q);post()}
-    if(shop&&tab==='rank')drawRank();askUp();
-  },()=>{clearTimeout(late);rstate='off';if(shop&&tab==='rank')drawRank()});
+// 점수를 적는 곳. 관리자는 처음 한 번 열쇠로 서버에 알려서 장난 점수를 숨길 수 있다
+pen=true;rcol={doc:k=>({set:async v=>{
+  const n=await getNet();if(admin&&load('orbit-own','')!==n.uid)try{await n.own(load('orbit-key',''));save('orbit-own',n.uid)}catch{}
+  return n.card(k,v);
+}})};
+// 랭킹 창을 열 때마다 새로 읽는다. 읽기만 할 때는 로그인도 net.js도 필요 없다
+let readAt=0,soon=false;
+const readRanks=async()=>{
+  const mine=++readAt;if(rstate!=='on')rstate='wait';drawRank();
+  try{
+    const u=new URL('rank.json',FB.databaseURL);u.search='orderBy=%22s%22&limitToLast=300';
+    const q=await fetch(u,{signal:AbortSignal.timeout?.(9000)});soon=q.status===401;if(!q.ok)throw 0;const d=await q.json()||{};if(mine!==readAt)return;
+    const was=new Map(ranks);ranks.clear();for(const [k,v] of Object.entries(d))ranks.set(k,readCard(v));for(const k of jobs.keys())if(was.has(k))ranks.set(k,was.get(k));rstate='on';
+  }catch{if(mine===readAt&&rstate!=='on')rstate='off'}
+  if(shop&&tab==='rank')drawRank();
+};
+// 기기를 옮긴 사람은 줄이 여러 개일 수 있다. 기록 번호(d)가 같으면 한 사람으로 묶고, 하나라도 숨겼으면 모두 숨긴다
+const fold=(all,me)=>{
+  const by=new Map();
+  for(const [id,c] of all){const k=c.d||id,o=by.get(k);if(!o)by.set(k,{id,c});else{const t=topCard(o.c,c),n=id===me?c:o.c;by.set(k,{id:id===me?id:o.id,c:{...t,n:n.n,k:n.k,ti:n.ti,x:o.c.x||c.x}})}}
+  return new Map([...by.values()].map(o=>[o.id,o.c]));
 };
 const drawRank=()=>{
   const w=weekKey(),me=rid(),all=new Map(ranks),week=rtab==='week';
   for(const [k,c] of live)all.set(k,topCard(all.get(k),{...c,x:all.get(k)?.x}));
   if(boss())all.delete(me);else if(me&&sv.rb)all.set(me,{...topCard(all.get(me),card()),x:all.get(me)?.x});
-  const list=[...all].map(([id,c])=>({id,...c,v:week?c.w===w?c.ws:0:c.s,q:week?c.wp:c.p})).filter(c=>c.v>0&&!c.x).sort((a,b)=>b.v-a.v||b.q-a.q),mine=list.findIndex(c=>c.id===me),off=rstate==='off';
+  const list=[...fold(all,me)].map(([id,c])=>({id,...c,v:week?c.w===w?c.ws:0:c.s,q:week?c.wp:c.p})).filter(c=>c.v>0&&!c.x).sort((a,b)=>b.v-a.v||b.q-a.q),mine=list.findIndex(c=>c.id===me),off=rstate==='off';
   for(const b of document.querySelectorAll('[data-r]'))b.setAttribute('aria-pressed',b.dataset.r===rtab);
   $('rseg').hidden=$('rl').hidden=off;$('rme').textContent=off?'':boss()?'플레이어 1은 관리자라서 순위에는 안 들어가요.':mine>=0?'나는 지금 '+(list.filter(c=>c.v>list[mine].v).length+1)+'등이에요.':sv.rb?'이번 주에는 아직 기록이 없어요.':'한 판 하면 여기에 이름이 올라가요.';
   if(document.activeElement!==$('nick2')){$('nick2').value=nickRaw;$('nick2').placeholder=auto()}
@@ -1922,7 +1939,7 @@ const drawRank=()=>{
     return li}));
   $('rno').hidden=off||list.length>0;$('rno').textContent=rstate==='wait'?'불러오는 중이에요…':rstate==='slow'?'랭킹을 아직 못 불러왔어요. 조금 뒤에 다시 열어 주세요.':week?'이번 주 기록이 아직 없어요. 첫 번째가 되어 보세요!':'아직 아무도 없어요. 첫 번째가 되어 보세요!';
   const mineUp=ranks.get(me),wait=!off&&!pen&&!boss()&&sv.rb&&(!mineUp||mineUp.s<sv.rb);
-  $('rhelp').textContent=off?(sv.hi.length?'':'한 판 하면 여기에 기록이 남아요. ')+'게임이 끝나고 도전장을 보내면 친구가 똑같은 지도에서 내 점수에 도전해요. 온라인 랭킹은 준비하고 있어요.':wait?link==='on'?'내 점수는 게임 주인이 같이 접속해 있을 때 모두에게 보여요. 급하면 도전장을 주인에게 보내 주세요.':'초대받은 사람만 점수가 저절로 올라가요. 도전장을 게임 주인에게 보내면 올려 줄 수 있어요.':'';
+  $('rhelp').textContent=off?(sv.hi.length?'':'한 판 하면 여기에 기록이 남아요. ')+(soon?'온라인 랭킹은 준비하고 있어요. 그동안은 도전장을 보내서 친구와 겨룰 수 있어요.':'지금은 랭킹을 불러오지 못했어요. 인터넷을 확인하고 다시 열어 주세요.'):wait?link==='on'?'내 점수는 게임 주인이 같이 접속해 있을 때 모두에게 보여요. 급하면 도전장을 주인에게 보내 주세요.':'초대받은 사람만 점수가 저절로 올라가요. 도전장을 게임 주인에게 보내면 올려 줄 수 있어요.':'';
   $('hl').replaceChildren(...sv.hi.map(h=>{const li=document.createElement('li'),b=document.createElement('strong'),sm=document.createElement('small'),[,m,d]=h[1].split('-');b.textContent=h[0]+'점';sm.textContent='행성 '+h[2]+'개 · '+ +m+'월 '+ +d+'일';li.append(b,sm);return li}));$('hbox').hidden=!sv.hi.length;
 };
 const hideRank=b=>{ // 장난으로 올린 점수를 주인이 숨긴다. 한 번 더 눌러야 숨겨진다
@@ -1942,7 +1959,7 @@ const beatDare=()=>{ // 점수를 넘은 순간
 };
 // 도전장을 받은 게임 주인은 보낸 사람의 점수를 랭킹에 올려 줄 수 있다
 const listedAs=d=>[...ranks].find(([,c])=>c.d===d.id)?.[0]||'x-'+d.id;
-const askUp=()=>{const d=asking?.d;if(!d)return;const has=ranks.get(listedAs(d))?.s>=d.s;$('aup').hidden=!(pen&&rstate==='on'&&d.id!==sv.id);$('aup').disabled=has;$('aup').textContent=has?'랭킹에 올라가 있어요':'랭킹에 올려 주기'};
+const askUp=()=>{const d=asking?.d;if(!d)return;const has=ranks.get(listedAs(d))?.s>=d.s;$('aup').hidden=true;$('aup').disabled=has;$('aup').textContent=has?'랭킹에 올라가 있어요':'랭킹에 올려 주기'};
 const raise=()=>{const d=asking?.d;if(!d)return;jot(listedAs(d),{n:d.n,k:d.k,ti:d.ti==='admin'?'':d.ti,s:d.s,p:d.p,w:weekKey(new Date(Date.UTC(2026,0,1)+d.day*864e5)),ws:d.s,wp:d.p,d:d.id});beep(660,1320,.2,'triangle');askUp()};
 const ask=o=>{
   asking=o;const q=o.d||o.m;$('ask').hidden=false;for(const i of PARTS)$(i).inert=true;$('aface').replaceChildren(face(o.d?o.d.k:seen(o.m.skin),240,4.4));
