@@ -128,7 +128,7 @@ input[type=range]:focus-visible{outline-offset:0;border-radius:12px}
 .vr output{color:#ffd9b8;font-size:19px}
 .vr input,.vr small{grid-column:1/-1}
 .vr small{font-size:15px;color:#ffd9b8}
-.vbox{background:var(--pill);border-radius:22px;padding:10px}
+.vbox{background:var(--pill);border-radius:22px;padding:10px;margin-bottom:8px}
 .vbox canvas{width:100%;height:clamp(150px,24vh,200px);border-radius:16px;margin-bottom:8px}
 .vbox p{margin:8px 6px 2px;font-size:15px;line-height:1.4;color:#ffd9b8;word-break:keep-all;min-height:2.8em}
 #shop [role=switch]{min-width:76px;background:#ffffff24;color:#ffe6cf}
@@ -350,6 +350,7 @@ input[type=range]:focus-visible{outline-offset:0;border-radius:12px}
 <div class="row vr"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M7 17v10h7l10 8V9l-10 8z" fill="#ffd54a"/><path d="M30 16q4 6 0 12M35 11q8 11 0 22" stroke="#ffd54a" stroke-width="3.500"/></svg><b id="l2">효과음</b><output id="vfo" for="vf"></output><input type="range" id="vf" min="0" max="100" step="5" aria-labelledby="l2"></div>
 <h3>시점</h3>
 <div class="vbox"><canvas id="vc" aria-hidden="true"></canvas><div class="seg" role="group" aria-label="시점"><button data-v="0">기본</button><button data-v="1">캐릭터 고정</button></div><p id="vt"></p></div>
+<div class="row sr"><b id="l4">넘으면 끝나는 선 보이기</b><button id="sline" role="switch" aria-labelledby="l4"></button></div>
 <h3>뽑기</h3>
 <div class="row sr"><b id="l3">뽑기 연출 항상 건너뛰기</b><button id="sskip" role="switch" aria-labelledby="l3"></button></div>
 <div id="mbox"><h3>기록 옮기기</h3><p class="lead">링크를 복사해서 다른 폰이나 브라우저에서 열면 이어서 할 수 있어요. 카카오톡 안에서 하던 기록을 크롬이나 사파리로 옮길 때도 써요. 클로드에서 하던 기록은 거기 첫 화면에 있는 '웹사이트로 이사하기'를 누르면 가져와요.</p>
@@ -1454,8 +1455,8 @@ const drawSet=()=>{
   for(const [i,v] of[['vm',volM],['vf',volF]]){$(i).value=v;$(i).style.setProperty('--p',v/100);$(i).setAttribute('aria-valuetext',v?v+'':'끔');$(i+'o').textContent=v||'끔'}
   $('song').textContent='지금 곡: '+TUNES[songOf()].n+(TUNES[sv.bg]?' ('+bgs[sv.bg].n+')':'');note(snd?'':'지금은 소리가 꺼져 있어요. 크기를 움직이면 켜져요.');
   for(const b of document.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',(b.dataset.v==='1')===lock);
-  $('vt').textContent=lock?'캐릭터가 늘 화면 한가운데 있고 우주가 움직여요. 빨간 점선을 넘으면 끝나요. 어지러우면 기본으로 바꿔 주세요.':'지금 도는 행성에 화면이 맞춰져 있어요.';
-  $('sskip').setAttribute('aria-checked',skipAll);$('sskip').textContent=skipAll?'켬':'끔';$('mbox').hidden=G.mode==='pause';$('mv').textContent='플레이어 '+(cur+1)+' 기록 링크 복사';
+  $('vt').textContent=lock?'캐릭터가 늘 화면 한가운데 있고 우주가 움직여요. 어지러우면 기본으로 바꿔 주세요.':'지금 도는 행성에 화면이 맞춰져 있어요.';
+  $('sline').setAttribute('aria-checked',lines);$('sline').textContent=lines?'켬':'끔';$('sskip').setAttribute('aria-checked',skipAll);$('sskip').textContent=skipAll?'켬':'끔';$('mbox').hidden=G.mode==='pause';$('mv').textContent='플레이어 '+(cur+1)+' 기록 링크 복사';
 };
 const slide=(i,v)=>{
   if(i==='vm'){volM=v;save('orbit-vm',v)}else{volF=v;save('orbit-vf',v)}
@@ -1463,7 +1464,7 @@ const slide=(i,v)=>{
   const now=performance.now();if(i==='vf'&&now-tickAt>110){tickAt=now;beep(520+v*5,780+v*7,.12)} // 바뀐 크기를 바로 들려준다
 };
 const look2=v=>{lock=v;save('orbit-view',v?1:0);drawSet();beep(520,780,.12)};
-const flip=()=>{skipAll=!skipAll;save('orbit-skip',skipAll?1:0);drawSet();beep(520,780,.12)};
+const flip=i=>{if(i==='sline'){lines=!lines;save('orbit-line',lines?1:0)}else{skipAll=!skipAll;save('orbit-skip',skipAll?1:0)}drawSet();beep(520,780,.12)};
 // 시점 미리 보기: 두 행성을 벨트처럼 오가는 캐릭터를 고른 시점으로 보여 준다
 const peek=()=>{
   const c=vc.canvas,w=c.clientWidth,h=c.clientHeight,k=Math.min(devicePixelRatio||1,2),t=calm?1.6:performance.now()/1000;if(!w)return;
@@ -1472,6 +1473,7 @@ const peek=()=>{
   const a0=f-Math.PI/2+(back?0:Math.PI),fly=u>turn,a=fly?a0+Math.PI*3:a0+u/turn*Math.PI*3,g=fly?(u-turn)/hop:0,X=P[0]+Math.cos(a)*o+(Q[0]-P[0])*g,Y=P[1]+Math.sin(a)*o+(Q[1]-P[1])*g,m=Math.exp(-u*4),s=h/230*(lock?.86:1);
   const cx=lock?X:0,cy=lock?Y:P[1]+(Q[1]-P[1])*m;
   x=vc;x.setTransform(k,0,0,k,0,0);scene(sv.bg,w,h,t,0,cy*s,cx*s);x.translate(w/2,h*(lock?.5:.58));x.scale(s,s);x.translate(-cx,cy);
+  if(lock&&lines)for(const q of[-1,1]){const L=134,far=w/s+L;x.fillStyle='#2b001266';x.fillRect(q<0?-L-far:L,-far,far,far*2);line([q*L,-far,q*L,far],'#2b001280',7);x.setLineDash([10,14]);line([q*L,-far,q*L,far],'#ffb0b4',3.5);x.setLineDash([])}
   [A,B].forEach((p,i)=>{const on=!fly&&p===P;x.strokeStyle=on?'#7fe0e6':'#ffc7a388';x.lineWidth=on?4:2;x.setLineDash(on?[]:[3,8]);x.beginPath();x.arc(p[0],-p[1],o,0,T);x.stroke();x.setLineDash([]);x.save();x.translate(p[0],-p[1]);ball({n:i+1,k:i,tilt:.3,ring:!!i},25,on);x.restore()});
   const w4=a+Math.PI/2;x.translate(X,-Y);x.scale(1.25,1.25);skins[look()].d(Math.cos(w4)*2.5,-Math.sin(w4)*2.5,w4,t);x=main;
 };
@@ -2006,7 +2008,7 @@ const sendDare=()=>share((dare?.done?'이겼다! ':'')+'궤도 점프에서 '+G.
 /* ---------- 시점: '기본'은 지금 도는 행성에 화면을 맞추고, '캐릭터 고정'은 캐릭터를 늘 화면 한곳에 둔다 ----------
    그리는 자리만 바꾼다. 규칙은 언제나 G.cam으로 계산하므로 어느 시점이든 난이도가 같다 */
 const EYE=.64; // 화면 위에서 이만큼 내려온 곳이 기준점
-let lock=load('orbit-view','0')==='1',follow=0,V={x:0,y:0,z:1,lo:0,hi:0},jx=0,jy=0,lx=null,ly=0;
+let lines=load('orbit-line','1')==='1',lock=load('orbit-view','0')==='1',follow=0,V={x:0,y:0,z:1,lo:0,hi:0},jx=0,jy=0,lx=null,ly=0;
 const farther=()=>Math.max(.6,Math.min(1,WL/570,HL/760)); // 캐릭터가 가장자리에 있어도 다음 행성이 보이게 조금 멀리서 본다
 const aimEye=d=>{
   const to=lock&&G.mode!=='intro'?1:0;follow+=Math.max(-d*1.9,Math.min(d*1.9,to-follow));
@@ -2045,7 +2047,7 @@ const hero=()=>{
 // 넘으면 끝나는 선. 캐릭터 고정에서는 늘 그려 두고, 날다가 가까워지면 빨갛게 빛난다
 // 기본 시점에서는 화면이 그대로 끝이라 필요 없지만, 컴퓨터처럼 넓은 화면은 끝이 화면 안쪽에 있어서 가까이 갈 때만 보여 준다
 const fence=e=>{
-  const k=follow*follow*(3-2*follow),r=rim();if(G.mode==='intro'||(k<.01&&r.x>WL/2-10))return;
+  const k=follow*follow*(3-2*follow),r=rim();if(!lines||G.mode==='intro'||(k<.01&&r.x>WL/2-10))return;
   const hot=d=>G.fly||G.mode==='dying'?Math.max(0,Math.min(1,(130-d)/100)):0,beat=calm?1:.82+.18*Math.sin(G.t*16);
   const X0=e.x-WL/2/e.z-20,X1=e.x+WL/2/e.z+20,Y0=-e.hi-20,Y1=-e.lo+20,top=Math.max(Y0,-r.hi),low=Math.min(Y1,-r.lo); // 지금 화면에 보이는 곳
   const E=[[-1,0,G.X+r.x],[1,0,r.x-G.X],[0,1,G.Y-r.lo],[0,-1,r.hi-G.Y]].filter(q=>q[0]||k>.01).map(q=>[...q,hot(q[2])]);
@@ -2162,7 +2164,7 @@ for(const i of['nick','nick2']){
 on('snd',()=>{snd=!snd;save('orbit-snd',snd?1:0);ui();wakeSound();band();beep(520,780,.12)});
 $('shop').addEventListener('click',e=>{
   const b=e.target.closest('[data-k],[data-t],[data-n],[data-s],[data-c],[data-a],[data-w],[data-r],[data-h],[data-v],[role=switch]');if(!b)return;const d=b.dataset;
-  if(d.k)buy(d.k,d.id);else if(d.w)wearT(d.w);else if(d.h)hideRank(b);else if(d.r){rtab=d.r;drawRank();beep(520,620,.08)}else if(d.v)look2(d.v==='1');else if(b.getAttribute('role')==='switch')flip();else if(d.t)setTab(d.t);else if(d.n)pull(+d.n);else if(d.a)claim(d.a);else{if(d.s)kind=d.s;else cash=d.c;note('');drawShop();beep(520,620,.08)}
+  if(d.k)buy(d.k,d.id);else if(d.w)wearT(d.w);else if(d.h)hideRank(b);else if(d.r){rtab=d.r;drawRank();beep(520,620,.08)}else if(d.v)look2(d.v==='1');else if(b.getAttribute('role')==='switch')flip(b.id);else if(d.t)setTab(d.t);else if(d.n)pull(+d.n);else if(d.a)claim(d.a);else{if(d.s)kind=d.s;else cash=d.c;note('');drawShop();beep(520,620,.08)}
 });
 $('draw').addEventListener('click',e=>{if(drawing&&!e.target.closest('button'))hurry()});on('skip',skip);
 $('mc').addEventListener('pointerdown',()=>{jolt(mach,.8);mach.sq=.05;for(let i=0;i<4;i++)beep(rnd(320,520),rnd(190,270),.05,'triangle',.06,i*.06)});
