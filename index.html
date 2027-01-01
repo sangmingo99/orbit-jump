@@ -882,6 +882,7 @@ const ui=()=>{
   $('hint').hidden=used||m!=='play';document.body.classList.toggle('play',m==='play'||race);
   $('left').hidden=idle;$('left').setAttribute('aria-label','꺾기 '+G.left+'번 남음'+(pw('chain')?', 연속 꺾기 '+G.more+'번 남음':'')+(G.shield?', 보호막 '+(+G.shield)+'번':'')+(G.helm?', 헬멧 '+G.helm+'번':''));
   $('left').innerHTML='꺾기 '+(G.left>8?pips(1,1)+'×'+G.left:pips(Math.max(3+pw('bend'),G.left),G.left))+(pw('chain')?'<br>연속 '+(G.more>8?pips(1,1,' pk')+'×'+G.more:pips(Math.max(chains(),G.more),G.more,' pk')):'')+(pw('sh')?'<br>보호막 '+pips(pw('sh'),+G.shield):'')+(pw('helm')?'<br>헬멧 '+pips(pw('helm'),G.helm):'');
+  if(m==='intro'&&newer)setTimeout(renew,300);
   if(m==='over'||(m==='intro'&&!inLobby))setTimeout(gift,700);
   $('cnt').textContent=3+lv('bend');$('snd').textContent=snd?'소리 켬':'소리 끔';
   $('coin').lastChild.textContent=much(w);$('coin').setAttribute('aria-label',count('코인',w));
@@ -2169,13 +2170,26 @@ $('shop').addEventListener('click',e=>{
 $('draw').addEventListener('click',e=>{if(drawing&&!e.target.closest('button'))hurry()});on('skip',skip);
 $('mc').addEventListener('pointerdown',()=>{jolt(mach,.8);mach.sq=.05;for(let i=0;i<4;i++)beep(rnd(320,520),rnd(190,270),.05,'triangle',.06,i*.06)});
 on('dok',endPull);on('dmore',()=>pull(lastN));on('duse',()=>{wear(Object.hasOwn(skins,prize)?'skin':'bg',prize);endPull()});
-document.addEventListener('visibilitychange',()=>{band();if(!document.hidden){if(code)send();return}if(G.mode==='play')pause();if(G.got)push()});
+document.addEventListener('visibilitychange',()=>{band();if(!document.hidden){askVer();if(code)send();return}if(G.mode==='play')pause();if(G.got)push()});
 addEventListener('resize',()=>{size();if(show)fit()});
+const VER='d7cebb261d';let newer='',verAt=0;
+const isCalm=()=>G.mode==='intro'&&!shop&&!picking&&!asking&&!inLobby&&!mail&&$('draw').hidden;
+const renew=async()=>{
+  if(!newer||!isCalm())return;const v=newer;
+  try{if(sessionStorage.getItem('orbit-ver')===v){newer='';return}}catch{newer='';return} // 한 번 바꿨는데도 옛날 것이면 더 하지 않는다
+  try{await fetch(location.href.split('#')[0],{cache:'reload'})}catch{return}
+  if(!isCalm()||newer!==v)return;try{sessionStorage.setItem('orbit-ver',v)}catch{return}location.reload();
+};
+const askVer=async()=>{
+  if(Date.now()-verAt<3e4)return;verAt=Date.now();
+  try{const q=await fetch('ver.txt?'+verAt,{cache:'no-store'}),v=q.ok?(await q.text()).trim():'';if(/^[0-9a-f]{10}$/.test(v)&&v!==VER){newer=v;renew()}}catch{}
+};
+setInterval(askVer,3e5);
 const start=d=>{
   if(d?.sv&&slots[d.cur|0])put(d.cur|0,merge(slots[d.cur|0],clean(d.sv)));
   apply();size();fresh();
   if(d?.G?.pl&&(d.G.mode==='play'||d.G.mode==='pause')&&!d.G.multi){Object.assign(G,d.G);G.bends=d.G.bends??1;G.seed=d.G.seed??0;G.mode='pause';if(d.dare)dare=d.dare}
-  readHash();ui();requestAnimationFrame(n=>{last=n;frame(n)});connect();
+  readHash();ui();requestAnimationFrame(n=>{last=n;frame(n)});connect();askVer();
 };
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({G,sv,cur,dare}));
