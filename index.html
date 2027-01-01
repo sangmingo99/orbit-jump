@@ -1766,16 +1766,17 @@ const lobby=()=>{
 const openLobby=()=>{inLobby=true;menuMsg='';dial();lobSig='';$('nick').value=nickRaw;$('nick').placeholder=auto();$('code').value='';ui();lobby()};
 const enter=(c,own)=>{code=c;host=own;ready=false;result=null;menuMsg=lobSig='';askNick=!nickRaw.trim();mates.clear();net.join(c,o=>{if(code!==c)return;if(o)heard(o);else{leave();menuMsg='방에서 나왔어요. 서버에 다시 연결해 주세요.';link='off';lobby()}});send();ui();lobby();$('lgo').focus();beep(520,1040,.16,'triangle')};
 const SORRY='서버에 연결하지 못했어요. 인터넷을 확인하고 다시 해 주세요.';
+const sorry=e=>{const c=String(e?.code||e?.message||e||'').replace('auth/','').slice(0,40);return/restricted|not-allowed|configuration-not-found/.test(c)?'서버에서 익명 로그인이 꺼져 있어요. 게임 주인에게 알려 주세요.':/permission/i.test(c+e?.message)?'서버 규칙이 아직 없어요. 게임 주인에게 알려 주세요.':SORRY+(c?' ('+c+')':'')};
 const make=async()=>{
   if(link==='off')return dial();if(link!=='on'||seeking||code)return;seeking=true;menuMsg='방을 만드는 중이에요…';lobby();
-  let c,i=0;try{do c=String(1000+Math.floor(Math.random()*9000));while(await net.count(c)&&++i<8);menuMsg='';if(inLobby&&!code)enter(c,true)}catch{menuMsg=SORRY}
+  let c,i=0;try{do c=String(1000+Math.floor(Math.random()*9000));while(await net.count(c)&&++i<8);menuMsg='';if(inLobby&&!code)enter(c,true)}catch(e){menuMsg=sorry(e)}
   seeking=false;lobby();
 };
 const joinRoom=async want=>{
   const c=want||$('code').value.replace(/\D/g,''),tell=m=>{menuMsg=m;seeking=false;lobby()};
   if(link!=='on'||seeking||code)return;if(c.length<4)return tell('방 번호 네 자리를 넣어 주세요.');
   seeking=true;menuMsg=want?'친구 방으로 가는 중이에요…':'방을 찾는 중이에요…';lobby();
-  let k;try{k=await net.count(c)}catch{return tell(SORRY)}
+  let k;try{k=await net.count(c)}catch(e){return tell(sorry(e))}
   if(!inLobby||code)return tell('');
   if(!k&&!want){beep(220,180,.15,'triangle');return tell('그 번호의 방이 없어요. 번호를 다시 확인해 주세요.')}
   if(k>=FULL)return tell('방이 꽉 찼어요. '+FULL+'명까지 들어올 수 있어요.');
@@ -1832,12 +1833,12 @@ const getNet=()=>netP??=import('./net.js?v=7ccdd4a2').then(m=>m.open(FB)).then(n
 const slim=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!=null));
 // 같이 하기를 열 때 연결하고, 나가면 끊는다
 const dial=async()=>{
-  link='wait';lobby();clearTimeout(lateT);lateT=setTimeout(()=>{if(link==='wait'&&inLobby&&!code){link='off';lobby()}},15000);
+  link='wait';menuMsg='';lobby();clearTimeout(lateT);lateT=setTimeout(()=>{if(link==='wait'&&inLobby&&!code){link='off';lobby()}},15000);
   try{
     const n=await getNet();if(!inLobby)return;
     room={presence:o=>o.l?n.say(slim(o)):null,peers:()=>[{peer:n.pid,sameTab:true}]};
     n.up(on=>{link=on?'on':'wait';lobSig='';if(on&&calling){const c=calling;calling='';joinRoom(c)}lobby()});
-  }catch{link='off';room=null;lobby()}
+  }catch(e){link='off';room=null;menuMsg=sorry(e);lobby()}
 };
 const hangUp=()=>{clearTimeout(lateT);net?.down();room=null;link='wait';calling='';mates.clear()};
 // 15초마다 살아 있다고 알린다. 40초 넘게 소식이 없는 사람은 방에서 뺀다(crew)
