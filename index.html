@@ -58,14 +58,18 @@ input:focus-visible{outline:3px solid #7fe0e6;outline-offset:2px}
 #gem{text-align:right;font-size:20px}
 #coin b,#gem b,.wallet b{font-weight:400}
 #go{min-width:240px;min-height:56px;font-size:21px}
-.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(340px,100%);margin:12px auto 0}
+.menu{display:grid;grid-template-columns:repeat(12,1fr);gap:9px 8px;width:min(340px,100%);margin:12px auto 0}
+.menu button{grid-column:span 4;position:relative}
+.menu button:nth-child(n+4){grid-column:span 3}
+.menu .cnt{position:absolute;top:-8px;right:-3px;margin:0;min-width:25px;box-sizing:border-box;padding:0 7px}
+.menu .new::after{position:absolute;top:-3px;right:3px;margin:0;width:13px;height:13px}
 .ti{margin-right:7px}
 #tl{margin:3px 0 0 16px;font-size:16px}
 #rev{background:#ffd54a}
 #rev .c{box-shadow:0 0 0 2px #43102b;margin-left:5px}
 .panel{position:fixed;left:0;right:0;top:8%;text-align:center;pointer-events:none;padding:0 20px;text-shadow:0 2px 12px var(--deep)}
 .panel button{pointer-events:auto;margin:12px 4px 0;padding:0 21px}
-.panel .menu button{margin:0;padding:0 6px}
+.panel .menu button{margin:0;padding:0 2px}
 .panel h1,.panel h2{font-weight:400;font-size:clamp(42px,11vw,52px);line-height:1.05;margin:0 0 10px}
 .panel p{margin:0 auto;max-width:24em;word-break:keep-all;text-wrap:balance}
 #tip{color:#ffc7a3}
@@ -83,7 +87,7 @@ input:focus-visible{outline:3px solid #7fe0e6;outline-offset:2px}
 <div><div class="btns"><button id="snd">소리 켬</button><button id="pau" hidden>멈춤</button><button id="quit" hidden>나가기</button></div><div id="coin" role="img" aria-label="코인 0개"><i class="c"></i><b>0</b></div><div id="gem" role="img"><i class="g"></i><b>0</b></div><div id="race" hidden></div></div>
 </div>
 <div id="time" role="timer" hidden></div>
-<div class="panel" id="intro"><h1>궤도 점프</h1><div id="how"><p>화면이나 스페이스 키를 누르면 점선 방향으로 날아가요.</p><p>날다가 또 누르면 꺾여요. <span id="cnt">3</span>번, 20점마다 +1번!</p><p>고리가 다 닳기 전에 다음 행성으로 옮겨 타세요.</p></div><button id="go">시작하기</button><div class="menu"><button id="multi" class="sub">같이 하기</button><button id="rank1" class="sub">랭킹</button><button id="shop1" class="sub">상점</button><button id="inv1" class="sub">인벤토리</button><button id="ach1" class="sub">업적</button><button id="set1" class="sub">설정</button></div></div>
+<div class="panel" id="intro"><h1>궤도 점프</h1><div id="how"><p>화면이나 스페이스 키를 누르면 점선 방향으로 날아가요.</p><p>날다가 또 누르면 꺾여요. <span id="cnt">3</span>번, 20점마다 +1번!</p><p>고리가 다 닳기 전에 다음 행성으로 옮겨 타세요.</p></div><button id="go">시작하기</button><div class="menu"><button id="multi" class="sub">같이 하기</button><button id="rank1" class="sub">랭킹</button><button id="att1" class="sub">출석</button><button id="shop1" class="sub">상점</button><button id="inv1" class="sub">인벤토리</button><button id="ach1" class="sub">업적</button><button id="set1" class="sub">설정</button></div></div>
 <div class="panel" id="over" hidden><h2 id="res"></h2><p id="why"></p><p id="got"></p><p id="tip"></p><button id="again">다시 하기</button><button id="rev" hidden></button><button id="sendd" class="sub">도전장 보내기</button><button id="ach2" hidden></button><button id="shop2" class="sub">상점</button><button id="home1" class="sub"><svg aria-hidden="true"><use href="#house"/></svg>홈</button></div>
 <div id="hint" hidden>날다가 한 번 더 누르면 꺾여요</div>
 <div class="panel" id="paused" hidden><h2>잠깐 멈춤</h2><button id="cont">계속하기</button><button id="set2" class="sub">설정</button><button id="home2" class="sub"><svg aria-hidden="true"><use href="#house"/></svg>홈</button></div>
@@ -136,6 +140,43 @@ input[type=range]:focus-visible{outline-offset:0;border-radius:12px}
 #mf{display:flex;gap:8px;margin:12px 0 14px}
 #mf input{flex:1;width:auto;text-align:left}
 #close{grid-column:3}
+#att{max-width:640px;margin:0 auto;text-align:center}
+#shop #att .lead{margin:6px auto 12px;max-width:26em;font-size:16px;line-height:1.45}
+.lead span{display:inline-block}
+#adays{--st:clamp(56px,10.2vh,80px);list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#adays li{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:clamp(96px,16.5vh,138px);box-sizing:border-box;padding:9px 4px;border-radius:20px;background:var(--pill);line-height:1.25}
+#adays small{font-size:15px;color:#ffd9b8;border-radius:99px;padding:1px 12px}
+#adays b{font-weight:400;font-size:22px}
+#adays .now{box-shadow:0 0 0 3px #ffd54a}
+#adays .now small{background:#ffd54a;color:#43102b}
+#adays .got>.heap,#adays .got>b{visibility:hidden}
+#adays .m7.got>:not(.stamp){opacity:.5}
+.heap{display:flex;align-items:center;height:40px}
+.heap i{width:31px;height:31px;margin:0 -6px}
+.heap .c{box-sizing:border-box;border-width:4.500px;box-shadow:-2px 0 0 #43102b55}
+.stamp{position:absolute;left:50%;top:calc(50% + 12px);width:var(--st);height:var(--st);margin:calc(var(--st)/-2);border-radius:50%;background:#ffffff1f;box-shadow:0 0 0 3px #7dffb0;transform:rotate(-12deg);overflow:hidden}
+.stamp canvas{display:block;width:100%;height:100%;transform:translateY(-8%)}
+.stamp.hit{animation:hit .4s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes hit{from{transform:rotate(16deg) scale(2.3);opacity:0}}
+#adays .m7{grid-column:1/-1;flex-direction:row;gap:8px;text-align:left;padding:10px 16px;min-height:96px;--z:clamp(50px,20vw,80px);background:linear-gradient(100deg,#ff8fe04d,#9a7bff4d),var(--pill);box-shadow:inset 0 0 0 2px #ff8fe0}
+#adays .m7.now{box-shadow:inset 0 0 0 2px #ff8fe0,0 0 0 3px #ffd54a}
+.m7>div{display:grid;justify-items:start;gap:2px;word-break:keep-all}
+#adays .m7 small{margin-left:-2px;padding:1px 0}
+#adays .m7.now small{margin:0;padding:1px 12px}
+.m7 em{font-style:normal;font-size:16px;line-height:1.3;color:#ffd9f4}
+.m7 .who7{display:flex;flex:none}
+.who7 canvas{width:var(--z);height:var(--z);margin-left:calc(var(--z)*-.2)}
+.who7 .sq{width:calc(var(--z)*.86);height:calc(var(--z)*.86);margin-left:8px}
+.who7 .had{opacity:.3}
+.m7 .stamp{left:auto;right:calc(var(--z)*1.3 - 16px);top:50%;margin-left:0}
+#anx{margin:13px 0 0;font-size:17px;line-height:1.4;min-height:1.4em;color:#ffe6cf;word-break:keep-all}
+#shop #abtn{width:min(340px,100%);min-height:58px;margin-top:9px;font-size:21px}
+#abtn.can{background:#ffd54a}
+.pour{position:fixed;left:0;top:0;margin:0;pointer-events:none;z-index:2;width:26px;height:26px}
+@media(max-width:345px){#adays .m7{--z:52px;padding:10px 12px}}
+@media(min-width:600px){#adays{grid-template-columns:repeat(4,1fr)}#adays .m7{grid-column:span 2;--z:64px}}
+@media(max-height:480px){#adays{gap:8px}#adays li{min-height:86px;padding:5px 4px}#adays .m7{min-height:86px;padding-block:5px}.heap{height:30px}#adays{--st:58px}.stamp{top:calc(50% + 11px)}#shop #att .lead{margin:0 auto 7px;max-width:none}#anx{margin-top:5px}#shop #abtn{min-height:46px;margin-top:5px}}
+@media(prefers-reduced-motion:reduce){.stamp.hit{animation:none}}
 .tabs{grid-column:1/-1;display:flex;gap:6px;margin-top:6px}
 #shop .tabs button{flex:1 1 auto;min-width:0;padding:0 8px;background:var(--pill);color:#ffe6cf}
 #shop .tabs [aria-selected=true]{background:#ffd9b8;color:#43102b}
@@ -274,7 +315,7 @@ input[type=range]:focus-visible{outline-offset:0;border-radius:12px}
 #draw #skip{position:fixed;top:14px;right:16px;min-height:44px;padding:0 16px}
 #draw #dh{position:fixed;left:0;right:0;bottom:16px;max-width:none;font-size:15px}
 #draw h2{font-weight:400;font-size:38px;line-height:1.1;min-height:1.1em;margin:0}
-#draw p{margin:0;min-height:1.5em;max-width:22em;color:#ffd9b8;word-break:keep-all;text-wrap:balance}
+#draw p{flex:none;margin:0;min-height:1.5em;max-width:22em;color:#ffd9b8;word-break:keep-all;text-wrap:balance}
 #draw button{text-shadow:none}
 #dbtn{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:48px}
 #dbtn button{padding:0 18px}
@@ -307,6 +348,7 @@ input[type=range]:focus-visible{outline-offset:0;border-radius:12px}
 .many .plus::before{top:16px;width:130px;height:130px}
 .many .plus b{font-size:20px}
 .many .plus small{font-size:15px}
+@media(max-height:480px){#draw{gap:8px;padding:12px 16px}#draw h2{font-size:28px}#draw p{max-width:38em}#draw:not(.many) .cp canvas{width:min(190px,34vh)}}
 #intro{top:max(8%,96px)}
 @media(max-height:680px){#intro{top:78px}}
 .pack{display:flex;justify-content:center;gap:12px;font-size:28px;opacity:0;transform:scale(.6);transition:.35s cubic-bezier(.3,1.7,.5,1)}
@@ -344,6 +386,10 @@ input[type=range]:focus-visible{outline-offset:0;border-radius:12px}
 <div class="seg" id="rseg" role="group" aria-label="어떤 순위를 볼까요"><button data-r="all">전체</button><button data-r="week">이번 주</button></div>
 <ol id="rl" class="rl"></ol><p id="rno" hidden></p><p id="rhelp"></p>
 <div id="hbox"><h3>내 기록</h3><ol id="hl" class="rl"></ol></div>
+</div>
+<div id="att" hidden>
+<p class="lead"><span>도장 7개를 모을 때마다 신화 캐릭터 하나!</span> <span>하루 빠져도 도장은 그대로 이어져요.</span></p>
+<ol id="adays"></ol><p id="anx" role="status"></p><button id="abtn"></button>
 </div>
 <div id="set" hidden>
 <div class="row vr"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M17 32V11l19-4v21" stroke="#7fe0e6" stroke-width="4.500"/><circle cx="12" cy="32" r="5.500" fill="#7fe0e6"/><circle cx="31" cy="28" r="5.500" fill="#7fe0e6"/></svg><b id="l1">배경음악</b><output id="vmo" for="vm"></output><input type="range" id="vm" min="0" max="100" step="5" aria-labelledby="l1"><small id="song"></small></div>
@@ -754,7 +800,7 @@ const missions=()=>{const odd=Number(today().d.replaceAll('-',''))%2;return DAIL
 const STATS=['n','hop','bt','bc','nb','sk','gd','mp','mw','gm','rk','cw','dm','ct'],MIDS=['cc','cg','bc','bg'];
 const DATE=/^\d{4}-\d\d-\d\d$/,short=v=>typeof v==='string'?v.replace(/\p{C}/gu,'').trim().slice(0,8):'';
 const clean=o=>{
-  const r={earn:0,best:0,pay:0,gem:0,gpay:0,buy:{},ach:{},g:{},st:{},day:newDay(''),skin:'star',bg:'wine',t:0,ti:'',nk:'',id:'',rb:0,rp:0,wk:{w:'',s:0,p:0},hi:[]},num=v=>Math.max(0,Math.floor(+v||0)),old=!o||typeof o!=='object'?{}:o;
+  const r={earn:0,best:0,pay:0,gem:0,gpay:0,buy:{},ach:{},g:{},st:{},day:newDay(''),skin:'star',bg:'wine',t:0,ti:'',nk:'',id:'',rb:0,rp:0,wk:{w:'',s:0,p:0},hi:[],att:{n:0,d:''}},num=v=>Math.max(0,Math.floor(+v||0)),old=!o||typeof o!=='object'?{}:o;
   for(const k of['earn','best','pay','gem','gpay','t'])r[k]=num(old[k]);
   for(const k of STATS)r.st[k]=num(old.st?.[k]);
   for(const k of MIDS)r.g[k]=[num(old.g?.[k]?.[0]),num(old.g?.[k]?.[1])];
@@ -766,6 +812,7 @@ const clean=o=>{
   if(has(skins,old.skin)||(Object.hasOwn(skins,old.skin)&&skins[old.skin].r===5))r.skin=old.skin;if(has(bgs,old.bg))r.bg=old.bg;
   if(old.ti==='none'||TITLES.some(t=>t.id===old.ti))r.ti=old.ti;r.nk=short(old.nk);if(/^[a-z0-9]{8}$/.test(old.id))r.id=old.id;
   [r.rb,r.rp]=old.rb==null?[r.best,r.st.bt]:[num(old.rb),num(old.rp)]; // 랭킹이 생기기 전의 최고 기록도 올려 준다
+  if(DATE.test(old.att?.d))r.att={n:num(old.att.n),d:old.att.d};
   if(DATE.test(old.wk?.w))r.wk={w:old.wk.w,s:num(old.wk.s),p:num(old.wk.p)};
   if(Array.isArray(old.hi))r.hi=old.hi.filter(h=>Array.isArray(h)&&DATE.test(h[1])).map(h=>[num(h[0]),h[1],num(h[2])]).slice(0,5);
   return r;
@@ -775,7 +822,8 @@ const merge=(a,b)=>{
   const n=b.t>a.t?b:a,max=(p,q,ks)=>Object.fromEntries(ks.map(k=>[k,Math.max(p[k],q[k])]));
   const day=a.day.d===b.day.d?{d:a.day.d,...max(a.day,b.day,[...'ncbhgs']),x:a.day.x|b.day.x}:a.day.d>b.day.d?a.day:b.day;
   const wk=a.wk.w===b.wk.w?a.wk.s>=b.wk.s?a.wk:b.wk:a.wk.w>b.wk.w?a.wk:b.wk,rb=a.rb>=b.rb?a:b;
-  return clean({...max(a,b,['earn','best','pay','gem','gpay']),buy:{...b.buy,...a.buy},ach:{...b.ach,...a.ach},g:Object.fromEntries(MIDS.map(k=>[k,b.g[k][0]>a.g[k][0]?b.g[k]:a.g[k]])),st:max(a.st,b.st,STATS),day,skin:n.skin,bg:n.bg,t:n.t,
+  const ach={...b.ach,...a.ach};if(b.ach.beta>ach.beta)ach.beta=b.ach.beta; // 베타 보상은 나중에 늘어서 큰 쪽이 맞다
+  return clean({...max(a,b,['earn','best','pay','gem','gpay']),buy:{...b.buy,...a.buy},ach,att:{n:Math.max(a.att.n,b.att.n),d:a.att.d>b.att.d?a.att.d:b.att.d},g:Object.fromEntries(MIDS.map(k=>[k,b.g[k][0]>a.g[k][0]?b.g[k]:a.g[k]])),st:max(a.st,b.st,STATS),day,skin:n.skin,bg:n.bg,t:n.t,
     ti:n.ti||a.ti||b.ti,nk:n.nk||a.nk||b.nk,id:[a.id,b.id].filter(Boolean).sort()[0]||'',rb:rb.rb,rp:rb.rp,wk,hi:top5([...a.hi,...b.hi])});
 };
 // 한 계정을 여럿이 쓸 수 있어서 플레이어 세 명의 기록을 따로 둔다. 고른 플레이어(cur)는 이 기기에만 기억한다
@@ -889,6 +937,7 @@ const ui=()=>{
   $('gem').lastChild.textContent=much(gems());$('gem').setAttribute('aria-label',count('보석',gems()));$('how').hidden=sv.best>=20;
   const cc=CONT[G.cont];$('rev').hidden=m!=='over'||!!dare||cc==null||!G.score||w<cc;if(cc)$('rev').innerHTML='이어하기 '+ico('c',cc);
   const n=claims(),badge=n?`<em class="cnt">${n}</em>`:'';$('ach1').innerHTML='업적'+badge;$('ach1').setAttribute('aria-label',n?'업적, 받을 보석이 '+n+'개 있어요':'업적');$('ach2').hidden=!n;$('ach2').innerHTML='보석 받기'+badge;
+  const gift1=timed&&due();$('att1').innerHTML='출석'+(gift1?'<em class="cnt">1</em>':'');$('att1').setAttribute('aria-label',gift1?'출석, 오늘 선물을 받을 수 있어요':'출석');
   const can=ups.some(u=>u.c[lv(u.id)]<=w)||['c','g'].some(c=>money(c)>=RATE[c].cost[1]&&[...cast,...views].some(i=>!own(i)&&RATE[c].odds[items[i].r]));
   for(const i of['shop1','shop2']){$(i).classList.toggle('new',can);$(i).setAttribute('aria-label',can?'상점, 뽑거나 살 수 있는 것이 있어요':'상점')}
 };
@@ -948,13 +997,14 @@ const wearT=id=>{sv.ti=id;sv.t=Date.now();keep();push();postSoon();send();note(i
 const drawShop=()=>{
   const w=coins();$('sc').textContent=much(w);$('sg').textContent=much(gems());
   for(const b of document.querySelectorAll('.tabs [data-t]')){const on=b.dataset.t===tab;b.setAttribute('aria-selected',on);$(b.dataset.t).hidden=!on}
-  const lone=['rank','set'].includes(tab);for(const i of['rank','set'])$(i).hidden=tab!==i;$('tabs').hidden=lone;$('sh').textContent={ach:'업적',inv:'인벤토리',rank:'랭킹',set:'설정'}[tab]||'상점';$('wal').hidden=lone||tab==='inv';for(const b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',b.dataset.s===kind);const n=claims();$('tach').innerHTML='업적'+(n?`<em class="cnt">${n}</em>`:'');
+  const lone=['rank','set','att'].includes(tab);for(const i of['rank','set','att'])$(i).hidden=tab!==i;$('tabs').hidden=lone;$('sh').textContent={ach:'업적',inv:'인벤토리',rank:'랭킹',set:'설정',att:'출석'}[tab]||'상점';$('wal').hidden=tab==='rank'||tab==='set'||tab==='inv';$('msg').hidden=tab==='att';for(const b of document.querySelectorAll('[data-s]'))b.setAttribute('aria-pressed',b.dataset.s===kind);const n=claims();$('tach').innerHTML='업적'+(n?`<em class="cnt">${n}</em>`:'');
   if(tab==='ups')$('ups').innerHTML=ups.map(u=>{const l=lv(u.id),c=u.c[l],max=c==null;
     return `<div class="row"><svg viewBox="0 0 44 44" aria-hidden="true">${u.i}</svg><div><b>${u.n}</b><p>${u.d(l)}</p>${pips(u.c.length,l)}</div><button data-k="up" data-id="${u.id}" class="${max?'eq':c>w?'no':''}" aria-label="${u.n}, ${max?'최고 단계':'코인 '+c+'개로 사기'}">${max?'최고 단계':ico('c',c)}</button></div>`}).join('');
   if(tab==='ach')drawAch();
   if(tab==='inv')drawBag();
   if(tab==='rank')drawRank();
   if(tab==='set')drawSet();
+  if(tab==='att')drawAtt();
   if(tab!=='pull')return;
   const M=RATE[cash],id=kind[0]==='s'?'c'+cash:'b'+cash,say=o=>Object.keys(o).sort((a,b)=>o[b]-o[a]).map(k=>`<span style="--f:${TIER[k].f}">${TIER[k].n} ${o[k]}%</span>`).join(' ');
   for(const b of document.querySelectorAll('[data-c]'))b.setAttribute('aria-pressed',b.dataset.c===cash);
@@ -1006,7 +1056,7 @@ const pull=async n=>{
 };
 const endPull=()=>{
   show=null;acts=[];dc.canvas.width=0;$('mc').style.visibility='';$('draw').hidden=true;for(const i of[...PARTS,'shop'])$(i).inert=false;
-  if(shop){for(const i of['hud','intro','over'])$(i).inert=true;drawShop();$('p'+lastN).focus({preventScroll:true})}else{ui();$(G.mode==='over'?'again':'go').focus()}
+  if(shop){for(const i of['hud','intro','over'])$(i).inert=true;drawShop();$(tab==='pull'?'p'+lastN:tab==='att'?'abtn':'close').focus({preventScroll:true})}else{ui();$(G.mode==='over'?'again':'go').focus()}
 };
 
 /* ---------- 뽑기 기계와 캡슐: 상점 화면(mc)과 뽑기 연출(dc)이 같은 그림을 쓴다 ---------- */
@@ -1226,14 +1276,73 @@ const award=async({top,q,pack,end,msg})=>{
 // 1만 개를 모은 보상
 const meet=k=>{if(drawing||!okG(k))return;sv.buy[k]=0;keep();push();const s=skins[k],q=s.ab;award({top:s.goal[0]+' 1만 개!',q:{id:k,t:7,first:true,tag:'1만 개를 모은 보상',path:[4,4,7]},end:s.n,msg:'능력: '+q[0]+'. '+q[1]+' '+q[2]})};
 
-/* ---------- 베타 테스터 보상: 한국 시간 2027년 1월 31일이 끝날 때까지, 한 판이라도 한 플레이어에게 한 번 준다. 베타 칭호도 같이 생긴다 ---------- */
-const BETA_END=Date.UTC(2027,0,31,15),BETA_GEM=300,BETA_COIN=1000;
+/* ---------- 출석: 한국 시간으로 하루에 도장 하나. 7일째마다 신화 캐릭터 하나이고, 빠진 날은 건너뛰고 이어진다 ---------- */
+const WEEK=[['c',500],['g',100],['c',800],['g',150],['c',1000],['g',300]],SPARE=[1000,2000]; // 1~6일째 선물과, 신화를 다 모은 사람의 7일째 선물(보석, 코인)
+const now4=()=>srv?srv[0]+performance.now()-srv[1]:Date.now();
+const kst=()=>new Date(now4()+324e5).toISOString().slice(0,10),due=()=>kst()>sv.att.d; // 오늘 날짜, 오늘 도장을 아직 안 찍었는지
+const stamps=()=>due()?sv.att.n%7:(sv.att.n-1)%7+1; // 지금 판에 찍힌 도장 수. 일곱 개를 다 채운 날은 가득 찬 판을 보여 준다
+// 아직 없는 신화: 캐릭터가 먼저이고, 다 모았으면 배경
+const myths=s=>Object.keys(s).filter(k=>s[k].r===7&&!s[k].goal),lack7=()=>[skins,bgs].map(s=>myths(s).filter(k=>!own(k))).find(a=>a.length)||[];
+const say7=(k,v)=>(k==='c'?'코인 ':'보석 ')+v+'개',heap=(k,n)=>'<span class="heap">'+ico(k).repeat(n)+'</span>';
+const drawAtt=()=>{
+  const s=stamps(),can=due(),lack=lack7(),sk=!lack.length?0:Object.hasOwn(skins,lack[0])?1:2;
+  $('adays').replaceChildren(...[...WEEK,null].map((w,i)=>{
+    const li=document.createElement('li'),now=can&&i===s,got=i<s,day=`<small>${now?'오늘':i+1+'일째'}</small>`;li.className=(got?'got ':'')+(now?'now ':'')+(w?'':'m7');
+    if(w)li.innerHTML=day+heap(w[0],1+Math.floor(i/2))+`<b>${w[1]}</b>`;
+    else{
+      li.innerHTML=`<div>${day}<b>${sk===1?'신화 캐릭터':sk?'신화 배경':'보석 '+SPARE[0]}</b><em>${sk?'아직 없는 것 하나':'코인 '+SPARE[1]+'개도 같이'}</em></div><div class="who7"></div>`;
+      li.lastChild.append(...(sk===1?myths(skins):sk?myths(bgs):[]).map(k=>{const e=pic(k,160,2.8);if(own(k))e.classList.add('had');return e}));if(!sk)li.lastChild.innerHTML=heap('g',3);
+    }
+    li.setAttribute('aria-label',(i+1)+'일째, '+(w?say7(...w):li.querySelector('b').textContent)+(got?', 받았어요':now?', 오늘 받을 수 있어요':''));
+    if(got){const e=document.createElement('span');e.className='stamp';e.append(face(look(),170,3.2));li.append(e)}
+    return li}));
+  const nx=WEEK[sv.att.n%7];$('abtn').textContent=can?'오늘 선물 받기':'확인';$('abtn').className=can?'can':'sub';
+  $('anx').textContent=can?'매일 밤 12시에 새 선물이 열려요.':'오늘 선물은 받았어요. 내일은 '+(nx?say7(...nx)+'예요.':'신화를 받는 날이에요!');
+};
+// 받은 코인과 보석이 지갑으로 날아가고, 지갑의 숫자가 올라간다
+const pour=(from,k,n,v)=>{
+  const id=k==='c'?'sc':'sg',b=money(k);if(calm||b===Infinity)return;
+  const a=from.getBoundingClientRect(),z=$('wal').querySelector('.'+k).getBoundingClientRect(),t0=performance.now();
+  for(let i=0;i<n;i++){
+    const e=document.createElement('i'),X=a.left+a.width/2-13,Y=a.top+a.height/2-13,q=`translate(${X+rnd(-46,46)}px,${Y+rnd(-44,26)}px)`;e.className=k+' pour';$('shop').append(e);
+    e.animate([{transform:`translate(${X}px,${Y}px) scale(.3)`,opacity:0},{transform:q,opacity:1,offset:.35,easing:'cubic-bezier(.6,0,.8,.6)'},{transform:`translate(${z.left}px,${z.top}px) scale(.8)`,opacity:1}],{duration:760,delay:140+i*40,fill:'both',easing:'ease-out'}).onfinish=()=>{e.remove();if(i%3===0)beep(780+i*40,1100+i*40,.06,'triangle',.06)};
+  }
+  const roll=()=>{if(!shop||tab!=='att')return;const p=Math.min(1,Math.max(0,(performance.now()-t0-800)/650));$(id).textContent=Math.round(b-v*(1-p));if(p<1)requestAnimationFrame(roll)};roll();
+};
+let holdT=0,nagged='';
+const claimDay=()=>{
+  $('abtn').focus({preventScroll:true});if(drawing||performance.now()<holdT)return; // 두 번 눌러도 한 번만 받고, 키보드로 이어서 닫을 수 있게 한다
+  if(!due())return closeShop();
+  const i=sv.att.n%7,w=WEEK[i],lack=lack7(),id=w?null:lack[Math.floor(Math.random()*lack.length)];
+  // 먼저 저장하고, 화면은 그다음에 보여 준다
+  sv.att={n:sv.att.n+1,d:kst()};if(id)sv.buy[id]=0;else{const [g,c]=w?w[0]==='g'?[w[1],0]:[0,w[1]]:SPARE;sv.gem+=g;sv.earn+=c}
+  keep();push();drawShop();holdT=performance.now()+700;
+  const li=$('adays').children[i];li.lastChild.classList.add('hit');li.scrollIntoView({block:'nearest'});beep(190,70,.16,'triangle',.25);chime(2);
+  $('anx').textContent=(w?say7(...w)+'를':id?'신화를':'선물을')+' 받았어요! '+$('anx').textContent.replace('오늘 선물은 받았어요. ','');
+  if(w)return pour(li.querySelector('.heap'),w[0],12,w[1]);
+  $('shop').inert=true;
+  setTimeout(()=>{
+    if(!shop&&G.mode!=='intro')return;const q=id&&perk(id);
+    award({top:'7일째 출석!',q:id?{id,t:7,first:true,tag:'출석 7일 선물',path:[4,4,7]}:null,pack:id?null:SPARE,end:id?items[id].n:'보너스 선물',msg:q?q[0]+'. '+q[1]+' '+q[2]:'신화를 모두 가지고 있어서 보석과 코인으로 드려요. 내일부터 새 출석판이 시작돼요.'});
+  },calm?0:480);
+};
+
+/* ---------- 베타 테스터 보상: 한국 시간 2027년 1월 31일이 끝날 때까지, 한 판이라도 한 플레이어에게 한 번 준다. 베타 칭호도 같이 생긴다 ----------
+   1월 1일에 보상을 늘렸다(BETA_WAS는 그전 값). 먼저 받은 사람에게는 늘어난 만큼 한 번 더 준다 */
+const BETA_END=Date.UTC(2027,0,31,15),BETA_GEM=600,BETA_COIN=2000,BETA_WAS=[300,1000];
+const played=()=>G.mode==='over'||sv.best||sv.st.n||(sv.earn&&!sv.att.n); // 출석 선물만 받은 사람은 아직 안 한 것으로 본다
 let loaded=false;
 const gift=()=>{
-  const hero=!own('beta'),bag=sv.ach.beta==null;
-  if(!loaded||!(hero||bag)||Date.now()>=BETA_END||!(sv.best||sv.earn)||shop||picking||asking||inLobby||!$('draw').hidden||!['intro','over'].includes(G.mode))return openMail();
-  if(hero)sv.buy.beta=0;if(bag){sv.ach.beta=BETA_GEM;sv.earn+=BETA_COIN}keep();push();
-  award({top:'선물이 왔어요!',q:hero?{id:'beta',t:6,first:true,tag:'베타 테스터 한정',path:[6,6]}:null,pack:bag?[BETA_GEM,BETA_COIN]:null,end:'베타 테스터 보상',msg:'먼저 해 봐 줘서 고마워요! 베타 탐험대 칭호도 받았어요. 1월 31일까지 게임을 한 사람에게 주는 선물이에요.'});
+  const hero=!own('beta'),had=sv.ach.beta,bag=!(had>=BETA_GEM),more=bag&&had!=null,g=BETA_GEM-(had||0),c=BETA_COIN-(more?BETA_WAS[1]:0);
+  if(!loaded||shop||picking||asking||inLobby||!$('draw').hidden||!['intro','over'].includes(G.mode))return openMail();
+  if(!(hero||bag)||Date.now()>=BETA_END||!played()){
+    if(mail)return openMail();
+    // 홈에 있으면 하루에 한 번 출석판을 저절로 연다. 처음 온 사람에게는 게임부터 보여 준다
+    if(G.mode==='intro'&&timed&&due()&&played()&&nagged!==cur+kst()){nagged=cur+kst();openShop('att');$('abtn').focus({preventScroll:true})}
+    return;
+  }
+  if(hero)sv.buy.beta=0;if(bag){sv.ach.beta=BETA_GEM;sv.earn+=c}keep();push();
+  award({top:more?'베타 보상이 커졌어요!':'선물이 왔어요!',q:hero?{id:'beta',t:6,first:true,tag:'베타 테스터 한정',path:[6,6]}:null,pack:bag?[g,c]:null,end:'베타 테스터 보상',msg:more?'먼저 받은 사람에게 늘어난 만큼 한 번 더 드려요. 해 봐 줘서 고마워요!':'먼저 해 봐 줘서 고마워요! 베타 탐험대 칭호도 받았어요. 1월 31일까지 게임을 한 사람에게 주는 선물이에요.'});
 };
 
 const wear=(k,id)=>{postSoon();sv[k]=id;sv.t=Date.now();keep();apply();push();note('지금 '+what(k)+': '+items[id].n);beep(520,780,.12)};
@@ -1288,7 +1397,7 @@ const saveCode=()=>{
   p.v(STATS.length);for(const k of STATS)p.v(sv.st[k]);for(const k of MIDS)sv.g[k].forEach(p.v);p.v(at('skin',sv.skin));p.v(at('bg',sv.bg));p.v(at('ti',sv.ti));
   for(const ks of[LIST.up,LIST.skin,LIST.bg]){p.v(ks.length);for(let i=0;i<ks.length;i+=4){let b=0;for(let j=0;j<4&&i+j<ks.length;j++){const c=sv.buy[ks[i+j]];let q=0;if(c!=null){q=c===0?1:c===listed(ks[i+j])?2:3;if(q===3)odd.push(c)}b|=q<<j*2}p.a.push(b)}}odd.forEach(p.v);
   p.v(LIST.ach.length);for(let i=0;i<LIST.ach.length;i+=8){let b=0;for(let j=0;j<8;j++)if(sv.ach[LIST.ach[i+j]]!=null)b|=1<<j;p.a.push(b)}
-  p.v(parseInt(sv.id,36));p.s(sv.nk);return'm-'+seal(p.a);
+  p.v(parseInt(sv.id,36));p.s(sv.nk);p.v(sv.att.n);p.v(sv.att.d?Date.parse(sv.att.d)/864e5:0);p.v(sv.ach.beta||0);return'm-'+seal(p.a);
 };
 const readSave=c=>{
   try{const a=unseal(c);if(!a)return null;const q=reader(a),o={buy:{},ach:{},st:{},g:{},rb:0,rp:0};if(q.v()!==1)return null;for(const k of['t','earn','best','pay','gem','gpay'])o[k]=q.v();
@@ -1296,7 +1405,10 @@ const readSave=c=>{
     const got=[];for(const ks of[LIST.up,LIST.skin,LIST.bg]){const m=q.v();for(let i=0;i<m;i+=4){const b=q.b();for(let j=0;j<4&&i+j<m;j++)if(b>>j*2&3)got.push([ks[i+j],b>>j*2&3])}}
     for(const [k,v] of got){const c=v===1?0:v===2?listed(k||''):q.v();if(k)o.buy[k]=c}
     const h=q.v();for(let i=0;i<h;i+=8){const b=q.b();for(let j=0;j<8;j++)if(b>>j&1&&LIST.ach[i+j])o.ach[LIST.ach[i+j]]=prize4(LIST.ach[i+j])}
-    o.id=q.v().toString(36).padStart(8,'0');o.nk=q.s();return clean(o)}catch{return null}
+    o.id=q.v().toString(36).padStart(8,'0');o.nk=q.s();
+    // 여기부터는 나중에 붙인 칸이라 예전 링크에는 없다. 그때 받은 베타 보상은 보석 300개였다
+    let was=BETA_WAS[0];try{const n=q.v(),d=q.v();was=q.v();o.att={n,d:d?new Date(d*864e5).toISOString().slice(0,10):''}}catch{}if(o.ach.beta!=null)o.ach.beta=was;
+    return clean(o)}catch{return null}
 };
 
 /* ---------- 배경음악: 파일 없이 그 자리에서 만들어 낸다. 전설과 신화 배경은 저마다 자기 곡이 있고, 나머지는 '궤도 산책'을 같이 쓴다 ----------
@@ -2147,7 +2259,9 @@ addEventListener('keydown',e=>{
   if((e.code==='Space'||e.code==='Enter'||e.code==='ArrowUp')&&!(e.target.tagName==='BUTTON'&&G.mode!=='play')){e.preventDefault();tap()}
 });
 const on=(i,f)=>$(i).addEventListener('click',e=>{e.currentTarget.blur();f()});
-on('go',begin);on('rev',revive);on('again',begin);on('cont',pause);on('pau',pause);on('shop1',()=>openShop('pull'));on('shop2',()=>openShop('pull'));on('inv1',()=>openShop('inv'));on('rank1',()=>openShop('rank'));on('set1',()=>openShop('set'));on('set2',()=>openShop('set'));for(const i of['vm','vf']){$(i).addEventListener('input',e=>slide(i,+e.target.value));$(i).addEventListener('change',()=>i==='vf'&&beep(660,990,.16))}on('sendd',sendDare);on('ago',accept);on('ano',unask);on('aup',raise);on('lx',()=>{$('lbox').hidden=true});on('mv',()=>copy(LINK+'#'+saveCode(),$('mv')));
+on('go',begin);on('rev',revive);on('again',begin);on('cont',pause);on('pau',pause);on('shop1',()=>openShop('pull'));on('shop2',()=>openShop('pull'));on('inv1',()=>openShop('inv'));on('att1',()=>openShop('att'));on('abtn',claimDay);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(shop&&tab==='att'&&!drawing)drawShop();else if(G.mode==='intro'&&!shop&&!inLobby)ui()});
+on('rank1',()=>openShop('rank'));on('set1',()=>openShop('set'));on('set2',()=>openShop('set'));for(const i of['vm','vf']){$(i).addEventListener('input',e=>slide(i,+e.target.value));$(i).addEventListener('change',()=>i==='vf'&&beep(660,990,.16))}on('sendd',sendDare);on('ago',accept);on('ano',unask);on('aup',raise);on('lx',()=>{$('lbox').hidden=true});on('mv',()=>copy(LINK+'#'+saveCode(),$('mv')));
 $('mf').addEventListener('submit',e=>{e.preventDefault();takeIn()});addEventListener('hashchange',()=>{unlock();readHash()});
 on('ach1',()=>openShop('ach'));on('ach2',()=>openShop('ach'));on('close',closeShop);
 // 하던 판을 두고 홈으로 가도 최고 기록은 남긴다
@@ -2172,7 +2286,9 @@ $('mc').addEventListener('pointerdown',()=>{jolt(mach,.8);mach.sq=.05;for(let i=
 on('dok',endPull);on('dmore',()=>pull(lastN));on('duse',()=>{wear(Object.hasOwn(skins,prize)?'skin':'bg',prize);endPull()});
 document.addEventListener('visibilitychange',()=>{band();if(!document.hidden){askVer();if(code)send();return}if(G.mode==='play')pause();if(G.got)push()});
 addEventListener('resize',()=>{size();if(show)fit()});
-const VER='d7cebb261d';let newer='',verAt=0;
+const VER='8f4eec1b63';let newer='',verAt=0;
+// 출석은 서버의 시각으로 센다. 폰의 날짜를 바꿔도 도장을 더 찍을 수 없다. 서버에 닿지 않으면 폰의 시각을 쓴다
+let srv=null,timed=false;
 const isCalm=()=>G.mode==='intro'&&!shop&&!picking&&!asking&&!inLobby&&!mail&&$('draw').hidden;
 const renew=async()=>{
   if(!newer||!isCalm())return;const v=newer;
@@ -2181,10 +2297,14 @@ const renew=async()=>{
   if(!isCalm()||newer!==v)return;try{sessionStorage.setItem('orbit-ver',v)}catch{return}location.reload();
 };
 const askVer=async()=>{
-  if(Date.now()-verAt<3e4)return;verAt=Date.now();
-  try{const q=await fetch('ver.txt?'+verAt,{cache:'no-store'}),v=q.ok?(await q.text()).trim():'';if(/^[0-9a-f]{10}$/.test(v)&&v!==VER){newer=v;renew()}}catch{}
+  if(Math.abs(Date.now()-verAt)<3e4)return;verAt=Date.now();const d0=kst();
+  try{
+    const q=await fetch('ver.txt?'+verAt,{cache:'no-store'}),T=Date.parse(q.headers.get('date')),v=q.ok?(await q.text()).trim():'';if(T)srv=[T,performance.now()];
+    if(/^[0-9a-f]{10}$/.test(v)&&v!==VER){newer=v;renew()}
+  }catch{}
+  if(!timed||kst()!==d0){timed=true;if(isCalm())ui();else if(shop&&tab==='att'&&!drawing)drawShop()}
 };
-setInterval(askVer,3e5);
+setInterval(askVer,3e5);setTimeout(()=>{if(!timed){timed=true;if(isCalm())ui()}},3000);
 const start=d=>{
   if(d?.sv&&slots[d.cur|0])put(d.cur|0,merge(slots[d.cur|0],clean(d.sv)));
   apply();size();fresh();
