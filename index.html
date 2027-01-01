@@ -242,6 +242,7 @@ input[type=range]:focus-visible{outline-offset:0;border-radius:12px}
 #pvt b{font-weight:400;margin-right:6px}
 #abi{margin:-2px 0 10px;padding:10px 14px;border-radius:16px;background:var(--pill);font-size:16px;line-height:1.45;word-break:keep-all}
 #abi b{font-weight:400;color:#ff8fe0}
+#abi .vs{color:#8fe4ff}
 #miss{margin-top:16px}
 #miss summary{cursor:pointer;color:#ffd9b8;min-height:44px;display:flex;align-items:center;list-style:none}
 #miss summary::-webkit-details-marker{display:none}
@@ -368,7 +369,7 @@ input[type=range]:focus-visible{outline-offset:0;border-radius:12px}
 .many .plus::before{top:16px;width:130px;height:130px}
 .many .plus b{font-size:20px}
 .many .plus small{font-size:15px}
-@media(max-height:480px){#draw{gap:8px;padding:12px 16px}#draw h2{font-size:28px}#draw p{max-width:38em}#draw:not(.many) .cp canvas{width:min(190px,34vh)}}
+@media(max-height:480px){#draw{gap:8px;padding:12px 16px}#draw h2{font-size:28px}#draw p{max-width:38em}#draw:not(.many) .cp canvas{width:min(190px,29vh)}}
 #intro{top:max(8%,96px)}
 @media(max-height:680px){#intro{top:78px}}
 .pack{display:flex;justify-content:center;gap:12px;font-size:28px;opacity:0;transform:scale(.6);transition:.35s cubic-bezier(.3,1.7,.5,1)}
@@ -455,7 +456,7 @@ const load=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},save=(
 const rnd=(a,b)=>a+Math.random()*(b-a);
 let x=main,snd=load('orbit-snd','1')==='1',used=load('orbit-turn','0')==='1',W,H,s,HL,WL,G,last=0,acc=0,ac,near=1,shop=false;
 let bits=[],pops=[],trail=[],waves=[],gates=[],shake=0,tipN=0;
-const tips=['코인 50개를 모으면 상점에서 캐릭터나 배경을 뽑을 수 있어요.','업적과 오늘의 미션을 깨면 보석을 받아요. 보석 뽑기는 더 좋은 게 잘 나와요.','보석 뽑기에는 별빛 나라와 그림자 성, 두 테마가 있어요. 나오는 캐릭터가 서로 달라요.','20점을 넘길 때마다 꺾기가 한 번씩 늘어요. 연속 꺾기는 50점마다예요.','한 바퀴를 돌기 전에 뛰면 연속 보너스가 붙어요.','행성 10개를 지날 때마다 코인 5개를 더 받아요.','떨어져도 코인을 내면 그 자리에서 이어할 수 있어요.','길에서 반짝이는 보석을 주우면 3개씩 쌓여요.','코인이나 보석을 모두 합쳐 1만 개 모으면 특별한 캐릭터를 받아요.','왕관 쓴 황금 행성에 내리면 코인을 더 많이 받아요.','행성을 하나 건너뛰면 점수를 두 배로 받아요.','신화 캐릭터는 저마다 능력이 있어요. 인벤토리에서 볼 수 있어요.','희귀 배경부터는 배경음악이 바뀌고, 전설 배경부터는 행성 모양도 바뀌어요.','설정에서 소리 크기와 시점을 바꿀 수 있어요.','연속 꺾기가 남아 있으면 분홍색으로 표시된 행성까지 건너뛸 수 있어요.','고리가 빨갛게 변하면 곧 떨어져요.','같이 하기에서 방을 만들고 링크를 보내면 친구와 90초 대결을 할 수 있어요.','도전장을 보내면 친구가 똑같은 지도에서 내 점수에 도전해요.','업적에서 칭호를 받으면 이름 앞에 달 수 있어요.','한 폰을 같이 쓴다면 시작 화면 왼쪽 위에서 플레이어를 나눠 보세요.'];
+const tips=['코인 50개를 모으면 상점에서 캐릭터나 배경을 뽑을 수 있어요.','업적과 오늘의 미션을 깨면 보석을 받아요. 보석 뽑기는 더 좋은 게 잘 나와요.','보석 뽑기에는 별빛 나라와 그림자 성, 두 테마가 있어요. 나오는 캐릭터가 서로 달라요.','20점을 넘길 때마다 꺾기가 한 번씩 늘어요. 연속 꺾기는 50점마다예요.','한 바퀴를 돌기 전에 뛰면 연속 보너스가 붙어요.','행성 10개를 지날 때마다 코인 5개를 더 받아요.','떨어져도 코인을 내면 그 자리에서 이어할 수 있어요. 꺾기, 보호막, 헬멧도 처음만큼 채워 줘요.','길에서 반짝이는 보석을 주우면 3개씩 쌓여요.','코인이나 보석을 모두 합쳐 1만 개 모으면 특별한 캐릭터를 받아요.','왕관 쓴 황금 행성에 내리면 코인을 더 많이 받아요.','행성을 하나 건너뛰면 점수를 두 배로 받아요.','신화와 한정판 캐릭터는 저마다 능력이 있어요. 인벤토리에서 볼 수 있어요.','구미호와 저승사자는 같이 하기에서만 쓰는 대결 능력이 하나 더 있어요.','희귀 배경부터는 배경음악이 바뀌고, 전설 배경부터는 행성 모양도 바뀌어요.','설정에서 소리 크기와 시점을 바꿀 수 있어요.','연속 꺾기가 남아 있으면 분홍색으로 표시된 행성까지 건너뛸 수 있어요. 못 가는 곳이면 표시가 안 나와요.','고리가 빨갛게 변하면 곧 떨어져요.','같이 하기에서 방을 만들고 링크를 보내면 친구와 90초 대결을 할 수 있어요.','도전장을 보내면 친구가 똑같은 지도에서 내 점수에 도전해요.','업적에서 칭호를 받으면 이름 앞에 달 수 있어요.','한 폰을 같이 쓴다면 시작 화면 왼쪽 위에서 플레이어를 나눠 보세요.'];
 const cols=[['#ff9d7a','#d94f5c'],['#7fe0e6','#2a8fa8'],['#ffe08a','#e58f4a'],['#ffb3cf','#c74f8a'],['#f6e6d2','#b98a86']];
 const sky=Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()*1.6+.5,Math.random()*.25+.05]);
 const jag=[1.3,.95,1.2,1.4,1,1.25,.9,1.35,1.1,1.3,.95];
@@ -476,8 +477,8 @@ const smile=(X,Y,r)=>{x.lineCap='round';x.strokeStyle=INK;x.lineWidth=1.6;x.begi
 const two=f=>{f(-1);f(1)},sway=(t,v,m)=>calm?0:Math.sin(t*v)*m;
 const glow=(q,c,a)=>{const g=x.createRadialGradient(0,0,8,0,0,q);g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(-q,-q,q*2,q*2)};
 const spin=(X,Y,a,f)=>{x.save();x.translate(X,Y);x.rotate(a);f();x.restore()};
-// 능력을 쓰는 동안의 모습: 빛나는 꼬리 수, 입을 벌린 정도(0~1), 빛나는 갈기 수, 불꽃이 찬 정도(0~1)
-const act={tails:9,gulp:0,mane:7,heat:1};
+// 능력을 쓰는 동안의 모습: 빛나는 꼬리 수, 입을 벌린 정도(0~1), 빛나는 갈기 수, 불꽃이 찬 정도(0~1), 둔갑했는지
+const act={tails:9,gulp:0,mane:7,heat:1,fox:0};
 const skins={
   star:{n:'별똥이',r:0,tr:['#ff9d7a','#ffe08a'],d(lx,ly,a){spin(0,0,-a+T/20,()=>{starShape(0,0,15,0);fat('#fff1dc')});eyes(lx,ly)}},
   rabbit:{n:'달토끼',r:1,tr:['#ffb3c4','#fff6f4'],d(lx,ly){
@@ -549,16 +550,20 @@ const skins={
     const band=(p,q)=>{for(const [w,c] of[[6,'#ffb347'],[2.2,'#fff1c9']]){x.save();x.rotate(-.35);x.scale(1,.34);x.beginPath();x.arc(0,0,19.5,p,q);x.restore();x.lineCap='butt';x.lineWidth=w;x.strokeStyle=c;x.stroke()}};
     band(Math.PI,T);circ(0,0,13.4,'#b69cff');circ(0,0,12,'#170d2b');band(0,Math.PI);two(q=>{circ(q*4.4+lx,-3.4+ly,2.8,'#fff');circ(q*4.4+lx*1.25,-3.4+ly*1.3,1.6,INK);circ(q*8.2+lx,.6+ly,1.6,'#ff9ecb')})}},
   // 신화 등급은 뽑기에서 아주 드물게 나온다. 보석 뽑기에서 훨씬 잘 나온다
-  gumiho:{n:'구미호',r:7,sp:1,ab:['아홉 꼬리','한 바퀴 돌기 전에 뛰면 꼬리가 빛나요.','아홉 개가 다 빛나면 점수 +9, 꺾기 +1!'],tr:['#ff9ecb','#ffffff'],tc:i=>['#ff9ecb','#ffffff','#ffd54a'][i%3],d(lx,ly,a,t){
-    glow(23,'255,158,203',.5+sway(t,3,.14));for(let i=-4;i<5;i++)spin(0,6,i*.33+sway(t+i*.25,3,.07),()=>{const on=i+5<=act.tails;oval(0,-14.5,4.4,11.5,on?i%2?'#fff':'#ffeaf3':'#c9b2c8');oval(0,-22.4,3.3,4.4,on?act.tails<9?'#ffd54a':'#ff7fb4':'#9b7f9b')});
+  gumiho:{n:'구미호',r:7,sp:1,ab:['여우 둔갑','한 바퀴 돌기 전에 뛰면 꼬리가 하나씩 빛나요.','아홉 개를 다 켜면 9초 동안 점수는 두 배, 꺾기는 공짜!'],vs:['홀리기','둔갑하면 앞선 친구를 홀려서 3점을 빼앗아요. 친구는 4초 동안 빙글빙글 헤매요! 대결에서는 둔갑이 5초예요.'],tr:['#ff9ecb','#ffffff'],tc:i=>['#ff9ecb','#ffffff','#ffd54a'][i%3],d(lx,ly,a,t){
+    const f=act.fox,u=calm?.9:t*3.2,bead=()=>{const X=Math.cos(u)*21,Y=5+Math.sin(u)*8;spin(X,Y,0,()=>{glow(13,'255,120,190',.9);circ(0,0,3.8,'#ff6fae');circ(-1,-1.2,1.5,'#fff')})};
+    glow(f?31:23,f?'255,186,80':'255,158,203',(f?.85:.5)+sway(t,f?7:3,.14));if(f&&Math.sin(u)<0)bead();
+    for(let i=-4;i<5;i++)spin(0,6,i*(f?.36:.33)+sway(t+i*.25,f?6:3,f?.11:.07),()=>{const on=i+5<=act.tails;oval(0,-14.5,4.4,11.5,on?i%2?'#fff':f?'#fff0c9':'#ffeaf3':'#c9b2c8');
+      if(f&&on)for(const [c,k] of[['#ff8a3c',1],['#ffe27a',.55]]){x.beginPath();x.moveTo(-4.4*k,-20.5);x.quadraticCurveTo(-5.6*k,-26,sway(t*1.3+i,9,1.5)*k,-21-13*k);x.quadraticCurveTo(5.6*k,-26,4.4*k,-20.5);x.quadraticCurveTo(0,-17.4,-4.4*k,-20.5);x.fillStyle=c;x.fill()}
+      else oval(0,-22.4,3.3,4.4,on?act.tails<9?'#ffd54a':'#ff7fb4':'#9b7f9b')});
     two(q=>{poly([q*12,-3,q*12.4,-18,q*2.4,-11.4],'#fff8fb');poly([q*10.4,-7,q*10.8,-14.4,q*5.4,-11],'#ff9ecb')});circ(0,0,12.6,'#fff8fb');
-    poly([0,-11.4,2.2,-7.6,0,-5,-2.2,-7.6],'#ff4f7a');eyes(lx,ly-.2,4.8,2.4,'#ff9ecb');two(q=>line([lx+q*7,ly-3.4,lx+q*8.8,ly-4.8],'#ff4f7a',1.4));oval(lx,ly+3.6,1.6,1.2,INK)}},
+    poly([0,-11.4,2.2,-7.6,0,-5,-2.2,-7.6],'#ff4f7a');if(f)two(q=>{spin(lx+q*4.9,ly-1.2,q*.2,()=>{oval(0,0,3.3,2.5,'#ffc53a');oval(lx*.2,0,.95,2.2,INK)});line([lx+q*2,ly-3.6,lx+q*8.8,ly-5.6],'#ff4f7a',1.7);line([lx+q*7.4,ly+3.2,lx+q*10.4,ly+2.4],'#ff4f7a',1.3);line([lx+q*7.2,ly+5.4,lx+q*10,ly+5.4],'#ff4f7a',1.3)});else{eyes(lx,ly-.2,4.8,2.4,'#ff9ecb');two(q=>line([lx+q*7,ly-3.4,lx+q*8.8,ly-4.8],'#ff4f7a',1.4))}oval(lx,ly+3.6,1.6,1.2,INK);if(f&&Math.sin(u)>=0)bead()}},
   whale:{n:'은하 고래',r:7,sp:1,ab:['꿀꺽','떠다니는 바위를 삼켜서 코인 5개로 바꿔요.','코인도 더 멀리서 빨아들여요.'],tr:['#7fb4ff','#ffffff'],tc:i=>['#7fb4ff','#c9a2ff','#ffffff'][i%3],d(lx,ly,a,t){
     glow(23,'127,180,255',.5+sway(t,3,.14));spin(-13,2,sway(t,5,.22),()=>{poly([2,-1,-9,-10,-12,-3,-6,1,-12,6,-8,11,2,5],'#4d5fd6')});
     for(let i=0;i<3;i++){const q=calm?.4:(t*.8+i/3)%1;x.save();x.globalAlpha*=1-q;starShape((i-1)*7*q,-12-q*13,2.8,t*2+i);x.fillStyle='#ffe27a';x.fill();x.restore()}
     oval(0,1,15.5,12.4,'#3f4fc4');oval(1,7,12,6,'#dbe8ff');for(const [X,Y,q] of[[-9,-4,1],[-4,-8.4,.8],[4.4,-9,1],[10,-3.4,.8],[-11,2.4,.7]])circ(X,Y,q*(1+sway(t+X,3,.35)),'#fff');
     two(q=>{circ(q*5.4+lx,ly-1,3.1,'#fff');circ(q*5.4+lx*1.25,ly-1,1.9,INK);circ(q*9.4+lx*.6,ly+3.4,1.8,'#ff9ecb')});if(act.gulp>0)oval(lx,ly+5.5,2+5*act.gulp,1+5.6*act.gulp,INK);else smile(lx,ly+2.8,2.2);oval(12.6,8,5,2.6,'#2f3da6',.6+sway(t,6,.25))}},
-  moon:{n:'달의 요정',r:7,sp:1,ab:['달빛 길잡이','조준 점선이 끝까지 안 사라져요.','행성을 아깝게 스치면 끌려가서 착륙해요.'],tr:['#ffe9a8','#bff3ff'],tc:i=>['#ffe9a8','#bff3ff','#fff'][i%3],d(lx,ly,a,t){
+  moon:{n:'달의 요정',r:7,sp:1,ab:['달빛 길잡이','조준 점선이 끝까지 안 사라져요.',''],tr:['#ffe9a8','#bff3ff'],tc:i=>['#ffe9a8','#bff3ff','#fff'][i%3],d(lx,ly,a,t){
     const w=sway(t,12,.28);glow(23,'255,233,168',.6+sway(t,3,.16));two(q=>spin(q*9,1,q*(.2+w),()=>{x.save();x.globalAlpha*=.75;oval(q*8.2,-7,8.8,5.3,'#c9f6ff',-q*.7);oval(q*7.4,3,6.6,4,'#a6e6ff',q*.45);x.restore()}));
     circ(0,0,13,'#ffeaa6');circ(-7,6,2.4,'#f3d27a');circ(8,-1,1.6,'#f3d27a');circ(4.6,9.4,1.7,'#f3d27a');
     x.beginPath();x.moveTo(-12.4,-5.4);x.quadraticCurveTo(-7,-20,8,-19+w*3);x.quadraticCurveTo(15,-18,17,-10+w*4);x.quadraticCurveTo(12,-14,10.6,-7);x.closePath();x.fillStyle='#5b6cf0';x.fill();for(const [X,Y] of[[-4,-12],[3,-14.6],[7,-10]])circ(X,Y,1.1,'#ffe27a');
@@ -615,14 +620,14 @@ const skins={
     two(q=>{spin(lx+q*5.1,ly-.8,q*.12,()=>{oval(0,0,3.5,3.2,'#ffe14d');oval(lx*.24,0,1.1,2.5,INK)});line([lx+q*1.9,ly-3,lx+q*8.4,ly-5.8],'#3b0f57',2.4);circ(lx*.6+q*9.2,ly+3.6,1.7,'#ff8fc4')});
     x.beginPath();x.moveTo(lx-5.4,ly+3.8);x.quadraticCurveTo(lx,ly+5.4,lx+5.4,ly+3.8);x.quadraticCurveTo(lx+4,ly+9.2,lx,ly+9.2);x.quadraticCurveTo(lx-4,ly+9.2,lx-5.4,ly+3.8);x.closePath();x.fillStyle='#3b0f57';x.fill();two(q=>poly([lx+q*3.6-1.1,ly+4.4,lx+q*3.6+1.1,ly+4.2,lx+q*3.3,ly+7.2],'#fff'));
     x.save();x.translate(0,w*.3);crown(-11.8,5.2,'#ffd54a','#b8660f');circ(0,-14,1.2,'#ff3f63');x.restore()}},
-  wyrm:{n:'흑룡',r:7,sp:1,th:1,ab:['불꽃 돌진','행성 10개를 지나면 불꽃이 가득 차요.','다음 점프에 행성 3개를 뚫고 날아가요!'],tr:['#ff7a3c','#ffd54a'],tc:i=>['#ff7a3c','#ffd54a','#ff4f5f'][i%3],d(lx,ly,a,t){
+  wyrm:{n:'흑룡',r:7,sp:1,th:1,ab:['불꽃 돌진','행성 5개를 지나면 불꽃이 가득 차요.','다음 점프에 행성 2개를 뚫고 날아가요!'],tr:['#ff7a3c','#ffd54a'],tc:i=>['#ff7a3c','#ffd54a','#ff4f5f'][i%3],d(lx,ly,a,t){
     const h=act.heat,w=sway(t,h>=1?9:5,.16),fire=`rgb(${Math.round(104+151*h)},${Math.round(78+72*h)},${Math.round(150-90*h)})`;glow(27,'255,122,60',.22+.4*h+sway(t,4,.08)); // 불꽃이 찰수록 날개와 비늘이 달아오른다
     two(q=>spin(q*7,-1,q*(-.04-w),()=>{poly([0,4,q*4,-10,q*15,-21,q*14.6,-12,q*20.6,-8.6,q*16.4,-3.4,q*18.6,3,q*12.6,2.8,q*10,8.6,q*4,6],'#54437f');poly([q*3,2.4,q*6,-7,q*12.4,-15,q*11.8,-8.4,q*16,-6.6,q*12.8,-2.4,q*14,1.2,q*9.8,1.2,q*7.6,4.6],fire)}));
     two(q=>{poly([q*3.4,-10.6,q*9.6,-25,q*11,-8],'#ffe0ae');line([q*6.2,-14.6,q*10,-13.4],'#d19a55',1.2)});const H=-19-7*h+sway(t,11,1.2);for(const [c,k] of[[fire,1],['#ffe08a',h>.6?.55:0]]){x.beginPath();x.moveTo(-4.4*k,-10);x.quadraticCurveTo(-5*k,-15,-1*k+sway(t,8,.8),-10+(H+10)*k);x.quadraticCurveTo(1.4*k,-15.4,2.4*k,-15);x.quadraticCurveTo(5*k,-13,4.4*k,-10);x.closePath();x.fillStyle=c;x.fill()}circ(0,0,13.6,'#6b589c');circ(0,0,12.6,'#3a2f57');
     x.strokeStyle='#54467c';x.lineWidth=1.3;x.lineCap='round';for(const [X,Y] of[[-8.4,-6.4],[8.4,-6.4],[-4.2,-9.2],[4.2,-9.2],[-10,-1.8],[10,-1.8]]){x.beginPath();x.arc(X,Y,1.9,.2,Math.PI-.2);x.stroke()}oval(lx*.8,ly*.6+6,8.2,5.4,'#5d4f85');
     two(q=>{spin(lx+q*5,ly-1.4,q*.16,()=>{oval(0,0,3.4,3,'#ffc24a');oval(lx*.24,0,1.1,2.5,INK)});line([lx+q*1.9,ly-3.9,lx+q*8.2,ly-6.2],'#1f1733',2.2);circ(lx+q*2.2,ly+4,1.1,h>.95?'#ffd54a':'#2a2142');poly([lx+q*3.6-1.1,ly+6.9,lx+q*3.6+1.1,ly+6.7,lx+q*3.5,ly+9.8],'#fff')});line([lx-5,ly+6.6,lx,ly+7.8,lx+5,ly+6.6],'#1f1733',1.5);
     two(q=>circ(lx*.6+q*9.4,ly+3,1.8,'#ff8f6b'))}},
-  reaper:{n:'저승사자',r:7,sp:1,th:1,ab:['저승문','화면 옆으로 나가면 반대쪽에서 나오고 꺾기 +1!','고리도 절반 빠르기로 천천히 닳아요.'],tr:['#8fe4ff','#3b3558'],tc:i=>['#8fe4ff','#b9a7ff','#ffffff'][i%3],d(lx,ly,a,t){
+  reaper:{n:'저승사자',r:7,sp:1,th:1,ab:['저승길','떨어져도 끝나지 않고 저승에서 이어서 해요.','혼불을 다 모으면 되살아나고 점수도 그만큼 받아요!'],vs:['이름 부르기','행성 7개마다 앞선 친구의 이름을 세 번 불러요. 그사이 꺾기 없이 다른 행성으로 못 가면 데려가고 7점을 받아요! 나는 떨어져도 금방 돌아와요.'],tr:['#8fe4ff','#3b3558'],tc:i=>['#8fe4ff','#b9a7ff','#ffffff'][i%3],d(lx,ly,a,t){
     glow(27,'127,214,255',.55+sway(t,3,.14));const u=calm?.8:t*1.5,wisp=k=>{const X=Math.cos(u+k)*20,Y=9+Math.sin(u+k)*7,f=sway(t+k,10,.9);for(const [c,v] of[['#3f9bff',1],['#c8f5ff',.55]]){x.save();x.translate(X,Y);x.scale(v,v);x.beginPath();x.moveTo(-3.8,0);x.bezierCurveTo(-5,-5,-.6,-6,-2+f,-12);x.bezierCurveTo(1.8,-10,1,-6.6,1.9,-5.8);x.bezierCurveTo(3,-6.2,2.8,-7.8,2.6+f*.5,-8.8);x.bezierCurveTo(5.8,-5.4,4.6,-2,3.8,0);x.arc(0,0,3.8,0,Math.PI);x.closePath();x.fillStyle=c;x.fill();x.restore()}}; // 둘레를 도는 도깨비불
     for(const k of[0,Math.PI])if(Math.sin(u+k)<0)wisp(k);x.beginPath();x.moveTo(-13,18.4);x.quadraticCurveTo(-12.6,8,-8,5);x.lineTo(8,5);x.quadraticCurveTo(12.6,8,13,18.4);x.closePath();x.fillStyle='#211b3d';x.fill();circ(0,3,11.8,'#f4f1fb');
     poly([-8.8,11.4,0,18.4,8.8,11.4,11.6,18.4,-11.6,18.4],'#211b3d');line([-7.8,12.4,0,18,7.8,12.4],'#f4f1fb',1.7);
@@ -660,14 +665,14 @@ const skins={
     crown(-9.6,5.6,'#ffe9a8','#c98a2a');circ(0,-13,1.3,'#ff6fae');eyes(lx,ly+1.2,4.3,2.3,'#ff9ecb');two(q=>line([lx+q*6,ly-1.2,lx+q*7.6,ly-2.6],INK,1.1));smile(lx,ly+3.2,1.7);
     [[-13,-8,3,0],[14,3,2.6,2],[-8,9,2.2,4]].forEach(([X,Y,r,o])=>{const q=calm?r*.8:r*Math.max(0,Math.sin(t*2.4+o));if(q>.2){poly([X,Y-q*1.6,X+q*.4,Y-q*.4,X+q*1.6,Y,X+q*.4,Y+q*.4,X,Y+q*1.6,X-q*.4,Y+q*.4,X-q*1.6,Y,X-q*.4,Y-q*.4],'#fff')}})}},
   // 베타 기간에 한 판이라도 한 사람에게만 준다(gift 참고). 뽑기에는 나오지 않는다
-  beta:{n:'베타 햄찌',r:6,sp:1,tr:['#7dffb0','#ffe27a'],d(lx,ly,a,t){
+  beta:{n:'베타 햄찌',r:6,sp:1,ab:['버그 사냥','안전모 덕분에 헬멧 하나를 더 쓰고 시작해요.','행성 10개마다 버그를 잡고 깜짝 선물을 받아요!'],tr:['#7dffb0','#ffe27a'],d(lx,ly,a,t){
     const w=sway(t,9,1);two(q=>{circ(q*9,-7.6,4.2,'#e39f56');circ(q*9,-7.6,2.2,'#ffc9b0')});oval(0,0,13.8,13,'#f0b56c');
     two(q=>oval(q*5.4+lx*.3,4.2,7,6.4,'#fff6ea'));oval(lx*.3,1.5,4,6,'#fff6ea');eyes(lx,ly,5,2.4,'#ff9f8f');oval(lx,ly+2.8,1.6,1.2,'#ff7f97');smile(lx,ly+3.6,1.8);
     x.beginPath();x.ellipse(0,-6,11.8,10.4,0,Math.PI,0);x.closePath();x.fillStyle='#ffd23e';x.fill();line([-6.4,-13.2,-7.8,-7.6],'#ffe88f',1.8);line([6.4,-13.2,7.8,-7.6],'#ffe88f',1.8);box(-14,-7.6,28,3.6,1.8,'#f0ab1a');
     circ(0,-11.2,4,'#fff');x.fillStyle='#1f9d63';x.font='700 7px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('β',0,-11);
     spin(14,8,w*.12,()=>{line([0,3,2.6,8],'#5c4a7d',2.6);circ(0,0,4.6,'#5c4a7d');circ(0,0,3.2,'#c9f2ff');line([-1.4,-1,-.2,-2],'#fff',1.1)});oval(10.6,10.4,2.4,1.9,'#e39f56');oval(-7,11.6,2.6,1.9,'#e39f56')}},
   // 이 게임 주인의 계정에서만 쓸 수 있고 뽑기에는 나오지 않는다
-  admin:{n:'우주 대장',r:5,sp:1,tr:['#ffd54a','#7fe0e6'],tc:i=>['#ffd54a','#ff8fb8','#7fe0e6'][i%3],d(lx,ly,a,t){
+  admin:{n:'우주 대장',r:5,sp:1,ab:['대장님 행차','바위가 알아서 길을 비켜 줘요.','아깝게 스친 행성은 마중을 나와요!'],tr:['#ffd54a','#7fe0e6'],tc:i=>['#ffd54a','#ff8fb8','#7fe0e6'][i%3],d(lx,ly,a,t){
     const h=.5+sway(t,4,.5),w=sway(t,7,1.3),u=calm?.7:t*2.4,moon=()=>{const X=Math.cos(u)*20,Y=Math.sin(u)*7;circ(X,Y,3.4,'#ff9d7a');oval(X,Y,6,1.5,'#ffe9c9',-.4);circ(X,Y-1,2.5,'#ffb08f')};
     const z=x.createRadialGradient(0,0,8,0,0,26);z.addColorStop(0,`rgba(255,213,74,${.5+.3*h})`);z.addColorStop(1,'rgba(255,213,74,0)');x.fillStyle=z;x.fillRect(-26,-26,52,52);if(Math.sin(u)<0)moon();
     x.beginPath();x.moveTo(-8,-5);x.quadraticCurveTo(-18,7,-15+w,17.5);x.quadraticCurveTo(-7,14,w*.6,18);x.quadraticCurveTo(7,14,15+w,17.5);x.quadraticCurveTo(18,7,8,-5);x.closePath();x.fillStyle='#e0334f';x.fill();
@@ -1226,7 +1231,7 @@ const apply=()=>{
   const b=bgs[sv.bg],st=document.body.style;st.setProperty('--pill',b.p);st.setProperty('--deep',b.k);st.setProperty('--veil',b.k+'dd');
 };
 let admin=false; // 이 게임 주인의 계정으로 열었는지
-const seen=k=>skins[k].r===5&&!admin?'star':k,look=()=>seen(sv.skin),pow9=()=>look()==='gumiho',gulper=()=>look()==='whale',guard=()=>look()==='haechi',dread=()=>look()==='devil',blaze=()=>look()==='wyrm',ferry=()=>look()==='reaper',lunar=()=>look()==='moon',rich=()=>look()==='coin',hard=()=>look()==='dia';
+const seen=k=>skins[k].r===5&&!admin?'star':k,look=()=>seen(sv.skin),pow9=()=>look()==='gumiho',gulper=()=>look()==='whale',guard=()=>look()==='haechi',dread=()=>look()==='devil',blaze=()=>look()==='wyrm',ferry=()=>look()==='reaper',lunar=()=>look()==='moon',bugs=()=>look()==='beta',chief=()=>look()==='admin',rich=()=>look()==='coin',hard=()=>look()==='dia';
 let refs=null,busy=false;const wants=new Set();
 const flush=async()=>{
   if(!refs||busy)return;busy=true;
@@ -1281,14 +1286,14 @@ const add=()=>{
 const chains=()=>lv('chain')&&CHAIN+lv('chain')-1; // 한 판에 가지고 시작하는 연속 꺾기 수
 const fresh=seed=>{
   const sd=(seed??Math.random()*2**32)>>>0;waves=[];
-  G={rs:sd,seed:sd,gems:[],gg:0,off:0,helm:0,cont:0,fin:false,cash:0,prism:0,multi:false,mode:'intro',t:0,pl:[],rocks:[],coins:[],at:0,ang:-1.2,dir:1,laps:0,fly:false,from:-1,X:0,Y:0,vx:0,vy:0,top:0,score:0,combo:0,cam:0,t0:0,bend:0,tgt:-1,skip:0,bt:-9,left:3+lv('bend'),more:chains(),shield:0,got:0,bends:0,tail:0,mane:0,ward:0,heat:0,dash:0,gate:0,gulp:-9,lure:-1,lt:-9,ch:0,ct:-9,dead:0,why:''};
+  G={rs:sd,seed:sd,gems:[],gg:0,off:0,helm:0,cont:0,fin:false,cash:0,prism:0,multi:false,mode:'intro',t:0,pl:[],rocks:[],coins:[],at:0,ang:-1.2,dir:1,laps:0,fly:false,from:-1,X:0,Y:0,vx:0,vy:0,top:0,score:0,combo:0,cam:0,t0:0,bend:0,tgt:-1,skip:0,bt:-9,left:3+lv('bend'),more:chains(),shield:0,got:0,bends:0,tail:0,mane:0,ward:0,heat:0,dash:0,gulp:-9,fox:0,soul:0,hell:0,trip:0,due:'',hexN:0,shot:null,hunt:null,charm:0,spin:0,safe:0,by:'',call:null,cry:null,ch:0,ct:-9,dead:0,why:''};
   for(let i=0;i<8;i++)add();
   bits=[];pops=[];trail=[];gates=[];place();G.cam=-HL*.27;lx=null;jx=jy=0;
 };
 const place=()=>{const p=G.pl[G.at],q=p.o+G.off;G.X=px(p)+Math.cos(G.ang)*q;G.Y=p.y+Math.sin(G.ang)*q}; // off: 넓은 궤도로 내렸을 때 고리까지 남은 거리
 const spd=n=>145+Math.min(n*2.8,105),speed=()=>spd(G.top);
 const pw=lv;
-const maxLaps=()=>Math.max(2.6,3.2-G.top*.03)*(1+.2*pw('ring'))*(ferry()?2:1);
+const maxLaps=()=>Math.max(2.6,3.2-G.top*.03)*(1+.2*pw('ring'));
 const coinAt=q=>{if(q.at!=null){const p=G.pl[q.at];q.x=px(p)+Math.cos(q.a)*p.o;q.y=p.y+Math.sin(q.a)*p.o}return q};
 
 const beep=(f,to,d,type='sine',v=.12,at=0)=>{
@@ -1312,7 +1317,7 @@ const ui=()=>{
   $('pau').hidden=m!=='play'||mu;$('quit').hidden=$('time').hidden=$('race').hidden=!race;
   $('hint').hidden=used||m!=='play';document.body.classList.toggle('play',m==='play'||race);
   $('left').hidden=idle;$('left').setAttribute('aria-label','꺾기 '+G.left+'번 남음'+(pw('chain')?', 연속 꺾기 '+G.more+'번 남음':'')+(G.shield?', 보호막 '+(+G.shield)+'번':'')+(G.helm?', 헬멧 '+G.helm+'번':''));
-  $('left').innerHTML='꺾기 '+(G.left>8?pips(1,1)+'×'+G.left:pips(Math.max(3+pw('bend'),G.left),G.left))+(pw('chain')?'<br>연속 '+(G.more>8?pips(1,1,' pk')+'×'+G.more:pips(Math.max(chains(),G.more),G.more,' pk')):'')+(pw('sh')||G.shield?'<br>보호막 '+pips(Math.max(pw('sh'),+G.shield),+G.shield):'')+(pw('helm')?'<br>헬멧 '+pips(pw('helm'),G.helm):'');
+  $('left').innerHTML='꺾기 '+(G.left>8?pips(1,1)+'×'+G.left:pips(Math.max(3+pw('bend'),G.left),G.left))+(pw('chain')?'<br>연속 '+(G.more>8?pips(1,1,' pk')+'×'+G.more:pips(Math.max(chains(),G.more),G.more,' pk')):'')+(pw('sh')||G.shield?'<br>보호막 '+pips(Math.max(pw('sh'),+G.shield),+G.shield):'')+(pw('helm')||G.helm?'<br>헬멧 '+pips(Math.max(pw('helm'),G.helm),G.helm):'');
   if(m==='intro'&&newer)setTimeout(renew,300);
   if(m==='over'||(m==='intro'&&!inLobby))setTimeout(gift,700);
   $('cnt').textContent=3+lv('bend');$('snd').textContent=snd?'소리 켬':'소리 끔';
@@ -1361,9 +1366,9 @@ const preview=()=>{
   oval(X,h*.785,h*.16-sway(t,2.2,2),h*.03,'#43102b55');portrait(look(),X,h*.42-sway(t,2.2,4),h*.66,t);
   const q=tOf(myT());if(q){x.textAlign='center';x.font='19px Jua,sans-serif';x.shadowColor='#0008';x.shadowBlur=8;x.fillStyle=q.f;x.fillText(q.n,X,h*.1+6);x.shadowBlur=0}x=main;
 };
-const skill=id=>skins[id]?.ab; // [능력 이름, 설명 두 줄]
+const skill=id=>skins[id]?.ab,duelOf=id=>skins[id]?.vs; // [능력 이름, 설명 두 줄], 대결에서만 쓰는 능력 [이름, 설명]
 // 뽑았을 때 자랑할 것: 신화 캐릭터는 능력, 전설 이상 배경은 전용 음악
-const perk=id=>{const q=skill(id);return q?['능력: '+q[0],q[1],q[2]]:TUNES[id]&&id!=='base'?['전용 음악: '+TUNES[id].n,bgs[id].pl?'행성 모양도 배경에 맞게 바뀌어요.':'이 배경에서만 나오는 곡이에요.','']:null};
+const perk=id=>{const q=skill(id);return q?['능력: '+q[0],q[1],q[2]+(duelOf(id)?'\n대결 능력: '+duelOf(id)[0]:'')]:TUNES[id]&&id!=='base'?['전용 음악: '+TUNES[id].n,bgs[id].pl?'행성 모양도 배경에 맞게 바뀌어요.':'이 배경에서만 나오는 곡이에요.','']:null};
 const cell=id=>{
   const o=items[id],mine=own(id),on=mine&&sv[kind]===id,b=document.createElement('button'),s=document.createElement('span'),m=document.createElement('small');
   b.dataset.k=kind;b.dataset.id=id;b.className=(on?'on':'')+(mine?'':' lock')+(o.r===5||o.r===6?' lim':'');b.style.setProperty('--f',TIER[o.r].f);b.setAttribute('aria-label',(mine?o.n:'아직 없는 '+what(kind))+', '+TIER[o.r].n+(on?', 쓰는 중':''));
@@ -1380,7 +1385,7 @@ const drawBag=()=>{
     $('tlist').replaceChildren(...TITLES.filter(hasT).map(row),...TITLES.filter(t=>!hasT(t)&&t.id!=='admin').map(row));
   }
   $('pvt').replaceChildren(...[look(),sv.bg].map(i=>{const e=document.createElement('span'),b=document.createElement('b');b.textContent=TIER[items[i].r].n;b.style.color=TIER[items[i].r].f;e.append(b,items[i].n);return e}));
-  const q=kind==='bg'?bgs[sv.bg].r>1&&[(TUNES[sv.bg]?'전용 음악: ':'배경음악: ')+TUNES[songOf()].n,TUNES[sv.bg]?'이 배경에서만 나오는 곡이에요.':'희귀 배경에서 나오는 곡이에요.',bgs[sv.bg].pl?'행성 모양도 달라져요.':'']:skill(look());$('abi').hidden=!q||kind==='ti';if(q)$('abi').innerHTML=`<b>${kind==='bg'?'':'능력: '}${q[0]}</b><br>${q[1]} ${q[2]}`;
+  const q=kind==='bg'?bgs[sv.bg].r>1&&[(TUNES[sv.bg]?'전용 음악: ':'배경음악: ')+TUNES[songOf()].n,TUNES[sv.bg]?'이 배경에서만 나오는 곡이에요.':'희귀 배경에서 나오는 곡이에요.',bgs[sv.bg].pl?'행성 모양도 달라져요.':'']:skill(look());$('abi').hidden=!q||kind==='ti';if(q)$('abi').innerHTML=`<b>${kind==='bg'?'':'능력: '}${q[0]}</b><br>${q[1]} ${q[2]}`+(kind!=='bg'&&duelOf(look())?`<br><b class="vs">대결 능력: ${duelOf(look())[0]}</b><br>${duelOf(look())[1]}`:'');
 };
 const wearT=id=>{sv.ti=id;sv.t=Date.now();keep();push();postSoon();send();note(id==='none'?'칭호를 뗐어요.':'지금 칭호: '+tOf(id).n);beep(520,780,.12);drawShop();ui()};
 
@@ -2203,7 +2208,7 @@ const band=()=>{ // 지금 틀어야 할 곡을 튼다. 배경을 바꾸면 앞 
   tune={o,k,n:0,at:ac.currentTime+.08,id:setInterval(()=>{
     if(!tune||ac.state!=='running')return;if(tune.k!==songOf())return band();
     const busy=['play','dying','count'].includes(G.mode)&&!show&&!atSet(),e=beatOf(S,busy,G.top),now=ac.currentTime;
-    o.gain.setTargetAtTime(S.g[busy?1:0]*gainOf(volM)*loudness(),now,.12);if(S.ec&&tune.e!==e){tune.e=e;o.dl.delayTime.setTargetAtTime(S.ec[0]*e,now,.4)}
+    o.gain.setTargetAtTime(S.g[busy?1:0]*gainOf(volM)*loudness(),now,.12);o.low.frequency.setTargetAtTime(S.lp*(G.hell&&busy?.14:1),now,.2);if(S.ec&&tune.e!==e){tune.e=e;o.dl.delayTime.setTargetAtTime(S.ec[0]*e,now,.4)}
     if(tune.at<now-.3)tune.at=now+.05;while(tune.at<now+.24){S.play(ac,o,tune.n++,tune.at,e,busy);tune.at+=e}
   },70)};
 };
@@ -2242,7 +2247,7 @@ const takeIn=()=>{const m=$('min').value.match(/m-[0-9A-Za-z]{20,}/),o=m&&readSa
 
 /* ---------- 놀이 규칙 ---------- */
 let dare=null; // 지금 겨루는 도전장
-const begin=()=>{if(G.mode==='over')fresh(dare?.seed);G.mode='play';G.laps=0;G.t0=G.t;G.left=3+lv('bend');G.more=chains();G.shield=lv('sh');G.helm=lv('helm');beep(330,660,.15);const q=skins[look()].ab;if(q){const p=G.pl[0];pops.push({x:px(p),y:p.y+p.o+34,t:'능력: '+q[0],l:2})};ui()};
+const begin=()=>{if(G.mode==='over')fresh(dare?.seed);G.mode='play';G.laps=0;G.t0=G.t;Object.assign(G,kit());beep(330,660,.15);const q=skins[look()].ab;if(q){const p=G.pl[0];pops.push({x:px(p),y:p.y+p.o+34,t:'능력: '+q[0],l:2})};ui()};
 const pause=()=>{if(G.multi)return;if(G.mode==='play')G.mode='pause';else if(G.mode==='pause')G.mode='play';ui()};
 const take=(n,X,Y)=>{
   sv.earn+=n;today().c+=n;G.got+=n;keep();G.ch=G.t-G.ct<.7?Math.min(G.ch+1,10):0;G.ct=G.t;
@@ -2251,38 +2256,94 @@ const take=(n,X,Y)=>{
   ui();
   if(!calm)$('coin').animate?.([{transform:'scale(1.3)'},{transform:'none'}],180);
 };
-// 꺾기: 날아가는 동안 한 번(G.left), 앞쪽의 가장 가까운 행성을 향해 휜다. 연속 꺾기(G.more)는 이어서 더 꺾거나 다음 행성으로 건너뛴다. LIM은 꺾을 수 있는 최대 각도
-const GEM=3,LIM=1.9,PULL=44; // GEM: 길에서 줍는 보석 하나의 값, PULL: 달의 요정이 끌려가기 시작하는 거리
-const gap=q=>Math.hypot(px(q)-G.X,q.y-G.Y)-q.o;
-const target=()=>G.pl.filter(q=>q.n>G.at&&q.n<G.at+4).reduce((a,b)=>gap(b)<gap(a)?b:a);
-// q에 닿으려면 얼마나 꺾어야 하는지. 고리 폭의 ok만큼 안쪽으로 가고 있으면 이미 가는 중(0)으로 본다
-const need=(q,ok=.85)=>{
-  const t=G.t+Math.max(0,gap(q))/Math.hypot(G.vx,G.vy),qx=q.bx+Math.sin(t*q.sp+q.ph)*q.amp;
-  let e=Math.atan2(q.y-G.Y,qx-G.X)-Math.atan2(G.vy,G.vx);e=Math.atan2(Math.sin(e),Math.cos(e));
-  const D=Math.hypot(qx-G.X,q.y-G.Y),w=v=>Math.asin(Math.min(1,q.o*v/D));
+// 꺾기: 날아가는 동안 한 번(G.left), 앞쪽에서 닿을 수 있는 가장 가까운 행성을 향해 휜다. 연속 꺾기(G.more)는 이어서 더 꺾거나 바로 위 행성으로 건너뛴다. LIM은 꺾을 수 있는 최대 각도
+const GEM=3,LIM=1.9; // GEM: 길에서 줍는 보석 하나의 값
+const at2=(q,t)=>q.bx+Math.sin(t*q.sp+q.ph)*q.amp,rockX=(r,t=G.t)=>Math.sin(t*r.sp+r.ph)*150+(r.dx||0); // t초에 행성과 바위가 있을 자리
+const gap=(q,S=G)=>Math.hypot(at2(q,S.t)-S.X,q.y-S.Y)-q.o;
+const ahead=()=>G.pl.filter(q=>q.n>G.at&&q.n<G.at+4).sort((a,b)=>gap(a)-gap(b)),target=()=>ahead()[0]; // 앞쪽 행성 셋을 가까운 것부터
+// q에 닿으려면 얼마나 꺾어야 하는지. 고리 폭의 ok만큼 안쪽으로 가고 있으면 이미 가는 중(0)으로 본다. S는 지금(G)이거나 미리 날려 본 자리
+const need=(q,ok=.85,S=G)=>{
+  const t=S.t+Math.max(0,gap(q,S))/Math.hypot(S.vx,S.vy),qx=at2(q,t);
+  let e=Math.atan2(q.y-S.Y,qx-S.X)-Math.atan2(S.vy,S.vx);e=Math.atan2(Math.sin(e),Math.cos(e));
+  const D=Math.hypot(qx-S.X,q.y-S.Y),w=v=>Math.asin(Math.min(1,q.o*v/D));
   return Math.abs(e)<=w(ok)?0:e-Math.sign(e)*w(.6);
 };
-const lucky=()=>hard()&&G.prism%2===1; // 다이아 여왕: 두 번째 꺾기마다 공짜
+// q로 꺾으면 정말 내릴 수 있는지 미리 날려 본다. 도는 동안 선을 넘거나, 행성이 비켜 가거나, 바위에 막히면(rocky) 못 가는 곳이다
+const reach=(q,rocky)=>{
+  const S={X:G.X,Y:G.Y,vx:G.vx,vy:G.vy,t:G.t},e=rim(),w=wideOf(),R=rocky&&!tough()?G.rocks:[];let b=LIM;
+  for(let i=0;i<300;i++){
+    const d=b>0?1/120:1/60;
+    if(b>0){const a=need(q,.6,S),k=Math.min(Math.abs(a),b,20*d),s=Math.sign(a)*k,c=Math.cos(s),n=Math.sin(s);[S.vx,S.vy]=[S.vx*c-S.vy*n,S.vx*n+S.vy*c];b=k<20*d?0:b-k}
+    S.X+=S.vx*d;S.Y+=S.vy*d;S.t+=d;
+    if(Math.hypot(S.X-at2(q,S.t),S.Y-q.y)<=q.o+w)return true;
+    if(Math.abs(S.X)>e.x||S.Y<e.lo||S.Y>e.hi||R.some(r=>Math.hypot(S.X-rockX(r,S.t),S.Y-r.y)<r.r+10))return false;
+  }
+  return false;
+};
+const nearest=()=>{const L=ahead();return L.find(q=>reach(q))||L[0]};
+const lucky=()=>hard()&&G.prism%2===1,gratis=()=>lucky()||foxy(); // 공짜로 꺾을 때: 다이아 여왕의 두 번째 꺾기, 둔갑한 구미호
 // 지금 누르면 어디로 가고 무엇을 쓰는지. more면 연속 꺾기, idle이면 이미 가는 중이라 아무것도 안 쓴다
 const aim=()=>{
-  const q=G.skip?G.pl[G.tgt]:target(),can=G.tgt<0&&(G.left>0||lucky());
+  if(G.call)return null; // 저승사자가 이름을 부르는 동안에는 못 꺾는다
+  const can=G.tgt<0&&(G.left>0||gratis()),w=G.pl[G.tgt],q=w&&!need(w)?w:nearest();
   if(need(q))return can?{q}:G.more>0?{q,more:true}:null;
-  if(G.more>0&&q.n<G.at+5)return{q:G.pl[q.n+1],more:true};
-  return can?{q,idle:true}:null;
+  // 이미 잘 가는 중일 때 또 누르면 바로 위 행성으로 갈아탄다. 화면에 다 보이는 가까운 행성이고 정말 닿을 때만 하고, 아니면 연속 꺾기를 아낀다
+  const up=G.more>0&&G.pl.find(p=>p.n>q.n&&p.n<G.at+4&&p.y+p.o<G.cam+HL&&reach(p,true));
+  return up?{q:up,more:true}:can?{q,idle:true}:null;
 };
 const bend=()=>{
   if(G.dash||G.bend>0||G.t-G.bt<.12)return;
-  const o=aim();if(!o||o.idle)return;const free=lucky();
+  if(G.call){G.bt=G.t;pop(G.X,G.Y+36,'지금은 못 꺾어요!');return beep(210,160,.14,'triangle',.1)}
+  const o=aim();if(!o||o.idle)return;
   const {q,more}=o;if(Math.abs(need(q))>.6)G.from=-1;
-  if(q.n>target().n)G.skip=q.n; // 사이에 있는 행성은 지나친다
-  if(free){pop(G.X,G.Y+36,'굴절! 공짜 꺾기');burst(G.X,G.Y,14,'#8fe4ff',190);beep(1320,2640,.2,'triangle',.08)}else if(more)G.more--;else G.left--;G.bends++;G.prism++;
+  G.skip=more&&q.n>target().n?q.n:0; // 사이에 있는 행성은 지나친다
+  if(gratis()){const f=foxy();pop(G.X,G.Y+36,f?'여우 꺾기는 공짜!':'굴절! 공짜 꺾기');burst(G.X,G.Y,14,f?'#ffb13c':'#8fe4ff',190);beep(1320,2640,.2,'triangle',.08)}else if(more)G.more--;else G.left--;G.bends++;G.prism++;
   G.bend=LIM;G.tgt=q.n;G.bt=G.t;
   burst(G.X,G.Y,8,more?'#ff9ff0':'#7fe0e6',110);beep(more?820:620,more?1640:1240,.1,'triangle');
   pop(G.X,G.Y-50,more?'연속 꺾기 '+G.more+'번 남음':'꺾기 '+G.left+'번 남음');
   if(!used){used=true;save('orbit-turn',1)}
   ui();
 };
-const RUSH=3;
+/* ---------- 캐릭터 능력 ---------- */
+// 흑룡의 불꽃이 차는 데 드는 행성 수와 한 번에 뚫는 행성 수, 저승사자가 이름을 부르는 데 드는 행성 수, 행성이 우주 대장을 마중 나오는 거리, 구미호가 둔갑하는 시간(초. 대결에서는 짧다)
+const FIRE=5,RUSH=2,SOULS=7,MEET=46,foxS=()=>G.multi?5:9;
+const TOLL=n=>5+n*3; // 저승에서 모아야 하는 혼불. 갈 때마다 늘어난다
+const kit=()=>({left:3+lv('bend'),more:chains(),shield:lv('sh'),helm:lv('helm')+(bugs()?1:0)}); // 한 판을 시작할 때 가지고 있는 것. 이어할 때도 이만큼은 채워 준다
+const foxy=()=>G.fox>G.t,tough=()=>gulper()||hard()||chief()||G.helm>0||G.hell>0||G.dash>0; // 지금 둔갑했는지, 바위에 부딪혀도 괜찮은지
+const tell=(X,Y,t,l=1.6)=>pops.push({x:X,y:Y+26*(l-1),t,l}); // pop보다 오래 떠 있는 글
+const reseat=()=>{G.fly=false;G.bend=G.laps=G.combo=G.off=G.skip=0;G.tgt=G.from=-1;trail=[];place()}; // 마지막 행성으로 되돌아간다
+// 구미호: 꼬리 아홉 개가 다 켜지면 둔갑한다. 그동안 꼬리가 하나씩 꺼진다
+const morph=say=>{
+  G.fox=G.t+foxS();if(G.multi)G.due='f';say('여우 둔갑! '+foxS()+'초 동안 점수 두 배');shake=calm?0:.4;
+  burst(G.X,G.Y,26,'#ffb13c',280);burst(G.X,G.Y,16,'#ff7fb4',220);[523,659,784,1047,1319].forEach((f,i)=>beep(f,f*1.01,.2,'triangle',.09,i*.06));
+};
+// 저승사자: 떨어지면 저승으로 가고, 거기서 혼불을 다 모으면 되살아난다. 대결에서는 혼불이 모이면 이름을 부른다
+const descend=()=>{
+  const X=Math.max(-WL/2,Math.min(WL/2,G.X)),Y=Math.max(G.cam+20,Math.min(G.cam+HL-20,G.Y));gates.push({x:X,y:Y,l:1});burst(X,Y,22,'#57b8ff',220);
+  reseat();G.hell=TOLL(G.trip++);G.soul=0;G.left+=2;gates.push({x:G.X,y:G.Y,l:1});burst(G.X,G.Y,20,'#8fe4ff',200);const p=G.pl[G.at];
+  tell(px(p),p.y+p.o+44,'저승이에요! 꺾기 +2',1.9);tell(px(p),p.y+p.o+16,'혼불 '+G.hell+'개를 모으면 되살아나요',1.9);shake=calm?0:.6;beep(520,60,.7,'sine',.14);beep(90,240,.8,'triangle',.1,.25);ui();
+};
+const reap=(hop,say)=>{
+  G.soul+=hop;if(!G.hell){if(G.soul>=SOULS){G.soul=0;G.due='r'}return}
+  if(G.soul<G.hell){say('혼불 '+G.soul+' / '+G.hell);return beep(700,1050,.2,'sine',.08)}
+  G.score+=G.hell;say('되살아났어요! 점수 +'+G.hell);G.hell=G.soul=0;burst(G.X,G.Y,30,'#ffd54a',280);burst(G.X,G.Y,16,'#8fe4ff',220);[392,523,659,784,1047].forEach((f,i)=>beep(f,f,.24,'triangle',.09,i*.07));
+};
+// 베타 햄찌: 행성 열 개마다 붙어 있는 버그를 잡고 선물을 받는다
+const PRIZE=[[30,'꺾기 +1',()=>G.left++],[25,'코인 +10',()=>take(10,G.X,G.Y)],[20,'점수 +5',()=>{G.score+=5}],[15,'헬멧 +1',()=>G.helm++],[10,'보호막 +1',()=>{G.shield=+G.shield+1}]];
+const debug=(p,say)=>{
+  let r=Math.random()*100,i=0;while(i<PRIZE.length-1&&(r-=PRIZE[i][0])>0)i++;PRIZE[i][2]();say('버그를 잡았어요! '+PRIZE[i][1]);
+  burst(px(p),p.y+p.o*.7,24,'#7dffb0',240);[880,660,880,1320].forEach((f,i)=>beep(f,f,.09,'square',.05,i*.07));
+};
+// 우주 대장: 바위는 길을 비키고, 아깝게 스치는 행성은 마중을 나온다
+const greet=d=>{
+  const v=Math.hypot(G.vx,G.vy),nx=-G.vy/v,ny=G.vx/v;
+  for(const r of G.rocks){
+    const X=rockX(r)-G.X,Y=r.y-G.Y,on=(X*G.vx+Y*G.vy)/v,off=X*nx+Y*ny,far=r.r+40;if(on<-20||on>190||Math.abs(off)>=far)continue;
+    const k=Math.min(far-Math.abs(off),560*d)*(off<0?-1:1);r.dx=(r.dx||0)+nx*k;r.y+=ny*k;if(!r.shy){r.shy=1;pop(rockX(r),r.y+26,'앗, 대장님!');beep(900,420,.16,'square',.05)}
+  }
+  if(G.bend>0)return;const q=G.skip?G.pl[G.tgt]:target(),g=gap(q);if(g<=0||g>=MEET||!need(q,.97))return;
+  const X=px(q)-G.X,Y=q.y-G.Y,D=Math.hypot(X,Y),k=Math.min(g,v*1.7*d);q.bx-=X/D*k;q.y-=Y/D*k;if(!q.met){q.met=1;pop(px(q),q.y+q.o+14,'마중 나왔어요!');beep(520,1040,.16,'triangle',.08)}
+};
 const rush=n=>{
   const q=G.pl[G.at+1],v=speed()*3,a=Math.atan2(q.y-G.Y,px(q)-G.X);Object.assign(G,{dash:n,fly:true,bend:0,skip:0,tgt:q.n,from:G.at,vx:Math.cos(a)*v,vy:Math.sin(a)*v});
   if(n===RUSH){G.heat=0;shake=calm?0:.7;pop(G.X,G.Y+44,'불꽃 돌진!');beep(90,460,.55,'sawtooth',.09);beep(700,120,.5,'triangle',.1)}else beep(220+(RUSH-n)*90,700+(RUSH-n)*160,.24,'sawtooth',.06);
@@ -2296,17 +2357,19 @@ const tap=()=>{
   if(G.mode==='over')return G.t-G.dead>1.1&&begin();
   if(G.mode!=='play')return;
   if(G.fly)return bend();
-  if(blaze()&&G.heat>9)return rush(RUSH);
-  const v=speed()*1.95;G.gate=0;
+  if(blaze()&&G.heat>=FIRE)return rush(RUSH);
+  const v=speed()*1.95;
   G.vx=-Math.sin(G.ang)*G.dir*v;G.vy=Math.cos(G.ang)*G.dir*v;
   G.fly=true;G.bend=0;G.tgt=-1;G.skip=0;G.from=G.at;burst(G.X,G.Y,6,'#fff1dc',70);beep(420,840,.12,'triangle');
 };
 const die=why=>{
-  G.dash=0;
+  G.dash=0;if(G.call){G.call=null;G.safe=G.t+AGAIN} // 이름을 불리는 동안 떨어지면 거기서 끝난다
   if(G.shield){ // 보호막: 마지막 행성으로 되돌아간다
-    burst(G.X,G.Y,18,'#fff1dc',200);G.shield--;G.fly=false;G.bend=G.laps=G.combo=G.off=0;G.from=-1;trail=[];place();
+    burst(G.X,G.Y,18,'#fff1dc',200);G.shield--;reseat();
     burst(G.X,G.Y,14,'#fff1dc',160);pop(px(G.pl[G.at]),G.pl[G.at].y+G.pl[G.at].o+16,guard()?'해치가 지켜 줬어요!':'보호막이 구해 줬어요!');beep(300,900,.35,'triangle');shake=calm?0:.5;return ui();
   }
+  if(ferry()&&!G.multi&&!G.hell)return descend();
+  if(G.hell)why='저승에서 혼불을 다 못 모았어요. ('+G.soul+' / '+G.hell+')';
   G.mode='dying';G.dead=G.t;G.why=why;shake=calm?0:1;burst(G.X,G.Y,26,'#ff9d7a',230);beep(300,60,.5,'sawtooth',.08);ui();
 };
 /* ---------- 궤도에 들어설 때의 이펙트 ---------- */
@@ -2338,21 +2401,22 @@ const land=p=>{
   G.off=Math.hypot(G.Y-p.y,G.X-px(p))-p.o;G.at=p.n;G.ang=a;G.dir=cr<0?-1:1;G.fly=false;G.bend=0;G.laps=0;
   if(hop>0){
     G.combo=quick?G.combo+1:0;
-    if(pow9()&&quick)G.tail=G.tail%9+1;const nine=G.tail===9&&quick,bonus=G.combo>1?Math.min(G.combo-1,5+lv('combo')):0,pts=(hop>1?hop*(dread()?4:2):1)+bonus+(nine?9:0),ten=Math.floor(p.n/10);
+    const fox=foxy(),bonus=G.combo>1?Math.min(G.combo-1,5+lv('combo')):0,pts=((hop>1?hop*(dread()?4:2):1)+bonus)*(fox?2:1),ten=Math.floor(p.n/10);
     let up=p.y+p.o+14;const say=t=>{pop(px(p),up,t);up+=28};
     const more=Math.floor((G.score+pts)/20)-Math.floor(G.score/20);
     const plus=lv('chain')?Math.floor((G.score+pts)/50)-Math.floor(G.score/50):0;
     G.score+=pts;G.top=p.n;
     const d=today(),S=sv.st;S.hop+=hop;d.h+=hop;S.bc=Math.max(S.bc,G.combo);if(hop>1){S.sk++;d.s++}if(p.gold){S.gd++;d.g++}
     if(!G.multi){S.bt=Math.max(S.bt,G.top);if(!G.bends)S.nb=Math.max(S.nb,G.score)}
-    say((hop>1?'건너뛰기 ':bonus?'연속 '+G.combo+' ':'')+'+'+(pts-(nine?9:0)));
-    if(nine){G.left++;say('아홉 꼬리! 점수 +9, 꺾기 +1');burst(G.X,G.Y,26,'#ff9ecb',260);burst(G.X,G.Y,14,'#ffd54a',200);[784,988,1175,1568].forEach((f,i)=>beep(f,f,.16,'triangle',.09,i*.06))}
+    say((fox?'둔갑 두 배! ':hop>1?'건너뛰기 ':bonus?'연속 '+G.combo+' ':'')+'+'+pts);
+    if(pow9()&&!fox&&quick&&++G.tail>8)morph(say);
+    if(ferry()&&(G.hell||G.multi))reap(hop,say);
     // 해치: 내릴 때마다 갈기가 하나씩 켜지고, 일곱 개가 켜지면 보호막이 하나 생긴다. 세 번을 다 받으면 켜진 채로 둔다
     if(guard()&&G.ward<3){G.mane=G.mane%7+1;if(G.mane===7){G.ward++;G.shield=+G.shield+1;say('일곱 갈기! 보호막 +1');burst(G.X,G.Y,26,'#ffc93f',260);burst(G.X,G.Y,14,'#58b4f2',200);[587,880,1175,1760].forEach((f,i)=>beep(f,f,.22,'triangle',.09,i*.08))}}
-    if(blaze()&&!G.dash&&G.heat<10&&++G.heat===10){say('불꽃이 가득! 다음 점프는 돌진');burst(G.X,G.Y,24,'#ff7a3c',240);[196,294,392,587].forEach((f,i)=>beep(f,f*1.5,.2,'sawtooth',.05,i*.07))}
+    if(blaze()&&!G.dash&&G.heat<FIRE&&++G.heat===FIRE){say('불꽃이 가득! 다음 점프는 돌진');burst(G.X,G.Y,24,'#ff7a3c',240);[196,294,392,587].forEach((f,i)=>beep(f,f*1.5,.2,'sawtooth',.05,i*.07))}
     if(more){G.left+=more;say('꺾기 +'+more+'!');beep(660,1320,.22,'triangle',.1,.12)}
     if(plus){G.more+=plus;say('연속 꺾기 +'+plus+'!');beep(880,1760,.24,'triangle',.1,.2)}
-    if(ten>Math.floor(was/10)){take(5,G.X,G.Y);say('행성 '+ten*10+'개! 코인 +5')}
+    if(ten>Math.floor(was/10)){take(5,G.X,G.Y);say('행성 '+ten*10+'개! 코인 +5');if(bugs())debug(p,say)}
     if(p.gold){const c=GOLD[lv('gold')]*(rich()?3:1);take(c,G.X,G.Y);say('황금 행성! 코인 +'+c)}
     if(was<=10&&p.n>10&&!lunar())pop(px(p),p.y-p.o-34,'이제 점선 없이!');
     if(dare&&!dare.done&&!G.multi&&G.score>dare.s)beatDare();
@@ -2377,21 +2441,17 @@ const finish=()=>{
 // 이어하기: 코인을 내고 마지막 행성에서 다시 뛴다. 할 때마다 값이 오른다
 const revive=()=>{
   const c=CONT[G.cont];if(G.mode!=='over'||dare||c==null||coins()<c)return;
-  if(!boss())sv.pay+=c;sv.st.ct++;G.cont++;Object.assign(G,{mode:'play',fly:false,bend:0,laps:0,combo:0,off:0,from:-1,tgt:-1,skip:0});trail=[];place();keep();push();
-  const p=G.pl[G.at];burst(G.X,G.Y,22,'#ffd54a',220);waves.push({n:G.at,a:G.ang,c:'#ffd54a',k:0,l:1});pop(px(p),p.y+p.o+18,'다시 출발!');[523,784,1047].forEach((f,i)=>beep(f,f,.14,'triangle',.1,i*.07));ui();
+  if(!boss())sv.pay+=c;sv.st.ct++;G.cont++;Object.assign(G,{mode:'play',fly:false,bend:0,laps:0,combo:0,off:0,from:-1,tgt:-1,skip:0,hell:0,soul:0});const k=kit();for(const i in k)G[i]=Math.max(+G[i]||0,k[i]);trail=[];place();keep();push();
+  const p=G.pl[G.at];burst(G.X,G.Y,22,'#ffd54a',220);waves.push({n:G.at,a:G.ang,c:'#ffd54a',k:0,l:1});pop(px(p),p.y+p.o+18,'다시 출발!');tell(px(p),p.y-p.o-40,'꺾기'+(G.shield?', 보호막':'')+(G.helm?', 헬멧':'')+'도 처음처럼!');[523,784,1047].forEach((f,i)=>beep(f,f,.14,'triangle',.1,i*.07));ui();
 };
 // 날다가 여기를 넘으면 끝난다. 규칙과 화면에 그리는 선(fence)이 같은 값을 쓴다
 const wideOf=()=>WIDE[lv('wide')]+(dread()?10:0); // 고리에서 이만큼 벗어나도 착륙한다
 const rim=()=>({x:Math.min(WL/2,420)+20,lo:G.cam-20,hi:G.cam+HL+60});
-const gate=q=>{
-  const s=Math.sign(G.X);gates.push({x:s*q.x,y:G.Y,l:1},{x:-s*q.x,y:G.Y,l:1});G.X=-s*(q.x-6);Object.assign(G,{gate:1,bend:0,tgt:-1,skip:0,from:-1});trail=[];G.left++; // 문을 나온 뒤에는 다시 꺾을 수 있다
-  pop(-s*(q.x-100),G.Y+44,'저승문! 꺾기 +1');ui();burst(G.X,G.Y,20,'#8fe4ff',210);burst(G.X,G.Y,8,'#b9a7ff',160);beep(1300,260,.34,'sine',.13);beep(260,980,.34,'triangle',.08,.14);
-};
 const step=d=>{
   G.t+=d;
   if(G.mode==='dying'){
-    if(G.multi){ // 대결에서는 잠깐 쉬고 마지막 행성에서 다시 출발
-      if(G.t-G.dead>1.5){Object.assign(G,{mode:'play',fly:false,bend:0,laps:0,combo:0,off:0,from:-1});trail=[];place();burst(G.X,G.Y,12,'#fff1dc',150);const p=G.pl[G.at];pop(px(p),p.y+p.o+16,'다시 출발!');ui()}
+    if(G.multi){ // 대결에서는 잠깐 쉬고 마지막 행성에서 다시 출발. 저승사자는 금방 돌아온다
+      if(G.t-G.dead>(ferry()?.6:1.5)){Object.assign(G,{mode:'play',fly:false,bend:0,laps:0,combo:0,off:0,from:-1});trail=[];place();burst(G.X,G.Y,12,'#fff1dc',150);const p=G.pl[G.at];pop(px(p),p.y+p.o+16,'다시 출발!');ui()}
       return;
     }
     if(G.t-G.dead>.75){
@@ -2401,6 +2461,8 @@ const step=d=>{
     return;
   }
   if(['over','mover','count'].includes(G.mode))return;
+  if(G.fox&&G.t>=G.fox){G.fox=G.tail=0;if(G.mode==='play'){pop(G.X,G.Y+44,'둔갑이 풀렸어요');beep(900,300,.3,'triangle',.08)}}
+  if(G.multi&&G.mode==='play'&&suffer(d))return;
   if(dread())for(const q of G.pl)if(q.amp>0&&q.n>=G.at&&q.n<G.at+4)q.amp=Math.max(0,q.amp-d*70);
   const p=G.pl[G.at];
   if(!G.fly){
@@ -2416,25 +2478,18 @@ const step=d=>{
       const e=need(G.pl[G.tgt],.6),k=Math.min(Math.abs(e),G.bend,20*d),q=Math.sign(e)*k,cs=Math.cos(q),sn=Math.sin(q);
       [G.vx,G.vy]=[G.vx*cs-G.vy*sn,G.vx*sn+G.vy*cs];G.bend=k<20*d?0:G.bend-k;
     }
-    if(lunar()&&!(G.bend>0)){
-      const q=G.skip?G.pl[G.tgt]:target(),e=gap(q)<PULL&&need(q,.97);
-      if(e){
-        const k=Math.sign(e)*Math.min(Math.abs(e),Math.hypot(G.vx,G.vy)/35*d), // 도는 반지름이 고리보다 훨씬 작아서 맴돌지 않고 꼭 내린다
-          cs=Math.cos(k),sn=Math.sin(k);[G.vx,G.vy]=[G.vx*cs-G.vy*sn,G.vx*sn+G.vy*cs];
-        if(G.lure!==q.n){G.lure=q.n;beep(700,1050,.3,'sine',.07)}G.lt=G.t;
-      }
-    }
+    if(chief()&&!G.dash)greet(d);
     G.X+=G.vx*d;G.Y+=G.vy*d;
     if(G.from>=0){const q=G.pl[G.from];if(Math.hypot(G.X-px(q),G.Y-q.y)>q.o+8+wideOf())G.from=-1}
     for(const q of G.pl)if(q.n!==G.from&&!(q.n>G.at&&q.n<G.skip)&&(!G.dash||q.n===G.tgt)&&q.y>G.cam-60&&Math.hypot(G.X-px(q),G.Y-q.y)<=q.o+wideOf()){land(q);break}
-    for(const r of G.rocks)if(Math.hypot(G.X-Math.sin(G.t*r.sp+r.ph)*150,G.Y-r.y)<r.r+(gulper()?16:7)){
+    if(!G.hell&&!chief())for(const r of G.rocks)if(Math.hypot(G.X-rockX(r),G.Y-r.y)<r.r+(gulper()?16:7)){
       const eat=gulper();if(!eat&&!hard()&&!G.helm&&!G.dash)return die('떠다니는 바위에 부딪혔어요.');
       G.rocks=G.rocks.filter(q=>q!==r);sv.st.rk++;
       if(eat){G.gulp=G.t;take(5,G.X,G.Y);pop(G.X,G.Y+34,'꿀꺽! 코인 +5');beep(420,120,.22,'triangle',.14)}
       else{if(!hard()&&!G.dash)G.helm--;pop(G.X,G.Y+34,G.dash?'바위를 태워 버렸어요!':hard()?'바위를 부쉈어요!':'헬멧이 막아 줬어요!');burst(G.X,G.Y,20,'#d9b3aa',240);shake=calm?0:.45;beep(260,90,.2,'square',.07);ui()}
       break;
     }
-    if(G.fly){const q=rim();if(ferry()&&!G.gate&&Math.abs(G.X)>q.x&&G.Y>=q.lo&&G.Y<=q.hi)gate(q);else if(Math.abs(G.X)>q.x||G.Y<q.lo||G.Y>q.hi)return die('우주 멀리 날아가 버렸어요.')}
+    if(G.fly){const q=rim();if(Math.abs(G.X)>q.x||G.Y<q.lo||G.Y>q.hi)return die('우주 멀리 날아가 버렸어요.')}
   }
   if(G.mode==='play'){
     const R=MAG[pw('mag')]+(gulper()?25:0);
@@ -2461,19 +2516,63 @@ const nickKey=()=>'orbit-nick'+(cur?'-'+(cur+1):'');
 let nickRaw=sv.nk||load(nickKey(),'');
 const tag=load('orbit-tag','')||String(10+Math.floor(Math.random()*90));save('orbit-tag',tag);
 const auto=()=>skins[look()].n+(sv.id?10+parseInt(sv.id,36)%90:tag),nick=()=>nickRaw.trim()?nm(nickRaw):auto(); // 별명을 안 정하면 캐릭터 이름에 번호를 붙인다
-const read=(d={})=>({pl:cut(d.pl,0,3)|0,c:typeof d.c==='string'&&/^\d{4}$/.test(d.c)?d.c:'',rd:d.rd===1,h:d.h===1,n:nm(d.n),k:Object.hasOwn(skins,d.k)?d.k:'star',ti:tOf(d.ti)?d.ti:'',l:d.l===1,m:typeof d.m==='string'?d.m.slice(0,16):'',st:cut(d.st,0,3)|0,s:cut(d.s,0,99999)|0,t:cut(d.t,0,999)|0,
+const read=(d={})=>({pl:cut(d.pl,0,3)|0,c:typeof d.c==='string'&&/^\d{4}$/.test(d.c)?d.c:'',rd:d.rd===1,h:d.h===1,n:nm(d.n),k:Object.hasOwn(skins,d.k)?d.k:'star',ti:tOf(d.ti)?d.ti:'',l:d.l===1,m:typeof d.m==='string'?d.m.slice(0,16):'',st:cut(d.st,0,3)|0,s:cut(d.s,0,99999)|0,t:cut(d.t,0,999)|0,u:d.u===1,v:d.v==='f'||d.v==='r'||d.v==='s'?d.v:'',
+  x:Array.isArray(d.x)&&d.x.length===3&&(d.x[1]==='f'||d.x[1]==='r')&&typeof d.x[2]==='string'?[cut(d.x[0],0,999)|0,d.x[1],d.x[2].slice(0,80)]:null,
   p:Array.isArray(d.p)&&d.p.length===9?d.p.map(v=>cut(v,-1e6,1e6)):null,go:typeof d.go?.id==='string'?{id:d.go.id.slice(0,16),seed:cut(d.go.seed,0,2**32-1)>>>0,ms:cut(d.go.ms,0,4000)}:null});
 const send=()=>{
   if(!room||!code)return;sentAt=performance.now();
   const on=!!match,m=G.mode,i=Math.round;
-  room.presence({l:1,c:code,rd:ready?1:null,h:host?1:null,n:nick(),k:look(),ti:myT()||null,m:on?match.id:null,st:!on?0:m==='count'?1:m==='mover'?3:2,s:on?G.score:null,t:on?G.top:null,
+  room.presence({l:1,c:code,rd:ready?1:null,h:host?1:null,n:nick(),k:look(),ti:myT()||null,m:on?match.id:null,st:!on?0:m==='count'?1:m==='mover'?3:2,s:on?G.score:null,t:on?G.top:null,x:on?G.shot:null,u:on&&foxy()?1:null,v:!on?null:G.charm>G.t?'f':G.call?'r':G.safe>G.t?'s':null, // x: 내가 쓴 대결 능력, u: 둔갑 중, v: 지금 당하는 능력(s는 잠깐 안 당하는 때)
     p:on&&m!=='mover'?[G.at,+G.ang.toFixed(2),G.dir,G.fly?1:0,i(G.X),i(G.Y),i(G.vx),i(G.vy),m==='dying'?1:0]:null,
     go:on&&match.host&&m==='count'?{id:match.id,seed:match.seed,ms:Math.max(0,i(match.at-sentAt))}:null})?.catch?.(()=>{});
 };
+/* ---------- 대결에서만 쓰는 능력 ----------
+   공격하는 쪽은 [번호, 종류, 받는 사람]을 자기 상태에 실어 보내고, 받은 쪽이 스스로 효과를 켠다.
+   f는 구미호의 홀리기(점수를 빼앗고 도는 방향이 자꾸 바뀐다), r은 저승사자의 이름 부르기(세 번 부를 때까지 꺾기 없이 다른 행성에 가야 하고, 못 가면 떨어진다) */
+const HEX={f:'gumiho',r:'reaper'},STEAL=3,REAP=7,DIZZY=4,BEAT=.8,AGAIN=4; // 빼앗는 점수, 데려갔을 때 받는 점수, 홀리는 시간, 이름을 한 번 부르는 시간, 한 번 당한 뒤 안 당하는 시간(초)
+const myPid=()=>room?.peers?.().find(q=>q.sameTab)?.peer||'';
+const prey=()=>[...match.pl.values()].filter(q=>!q.gone&&q.st===2&&!q.v).sort((a,b)=>b.s-a.s||b.t-a.t)[0]; // 나를 뺀 사람 가운데 점수가 가장 높고, 지금 당하고 있지 않은 친구
+const fling=(id,h,col)=>{const o=mates.get(id);if(!o||calm)return;const a=Math.atan2(o.y-G.Y,o.x-G.X);for(let i=0;i<16;i++){const b=a+rnd(-.35,.35),v=rnd(160,520);bits.push({x:G.X,y:G.Y,vx:Math.cos(b)*v,vy:Math.sin(b)*v,l:1.2,col,r:rnd(4,8),h})}};
+const cry=(t,c)=>{G.cry={t,c,at:G.t}}; // 내가 쓴 능력이 어떻게 됐는지 화면 위쪽에 크게 알린다
+const strike=k=>{
+  const q=prey();if(!q)return false;G.shot=[++G.hexN,k,q.id];q.v=k;send();
+  if(k==='f'){G.score+=STEAL;cry(q.n+' 홀리기! +'+STEAL,'#ffb3d2');fling(q.id,1,'#ff7fb4');[988,784,988,1319].forEach((f,i)=>beep(f,f*1.06,.14,'sine',.1,i*.08))}
+  else{G.hunt={id:q.id,n:q.n,up:false,on:false,till:performance.now()+7000};cry(q.n+', 부르는 중…','#a8dcff');fling(q.id,0,'#57b8ff');beep(147,140,.9,'sine',.16);beep(220,208,.9,'triangle',.07)}
+  ui();return true;
+};
+// 이름을 부른 뒤 그 친구가 어떻게 됐는지 지켜본다
+const watch=()=>{
+  if(G.due&&G.mode==='play'&&strike(G.due))G.due='';
+  const h=G.hunt;if(!h)return;const o=mates.get(h.id),down=o?.p?.[8]===1;if(!down)h.up=true;if(o?.v==='r')h.on=true;
+  if(h.up&&down){G.hunt=null;G.score+=REAP;cry(h.n+'의 혼을 거뒀어요! +'+REAP,'#a8dcff');burst(G.X,G.Y,26,'#8fe4ff',240);[294,440,587].forEach((f,i)=>beep(f,f,.3,'triangle',.1,i*.09));ui()}
+  else if((h.on&&o?.v!=='r')||performance.now()>h.till||!o){G.hunt=null;cry(h.n+', 놓쳤어요','#cdb7a4')}
+};
+const struck=(id,d)=>{
+  const [no,k,to]=d.x;if(to!==myPid()||(match.saw.get(id)||0)>=no)return;match.saw.set(id,no);
+  if(d.k!==HEX[k]||!['play','dying'].includes(G.mode)||G.call||G.safe>G.t)return;
+  if(k==='f'){
+    G.score=Math.max(0,G.score-STEAL);G.charm=G.t+DIZZY;G.safe=G.charm+AGAIN;G.spin=G.t+.6;G.by=d.n;shake=calm?0:.5;
+    if(!calm)for(let i=0;i<14;i++){const a=rnd(0,T),v=rnd(60,240);bits.push({x:G.X,y:G.Y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1.2,col:i%2?'#ff7fb4':'#ffc1da',r:rnd(4,8),h:1})}[1319,988,784,587].forEach((f,i)=>beep(f,f*.94,.16,'sine',.11,i*.08));
+  }else{G.call={at:G.at,by:d.n,s:0,c:0}}
+  send();ui();
+};
+// 당하는 동안 일어나는 일. 떨어졌으면 true
+const suffer=d=>{
+  if(G.charm>G.t){
+    if(!G.fly&&G.t>G.spin){G.spin=G.t+rnd(.75,1.35);G.dir*=-1;beep(880,1100,.1,'sine',.06)}
+    if(!calm&&Math.random()<d*9)bits.push({x:G.X+rnd(-14,14),y:G.Y+rnd(-6,16),vx:rnd(-20,20),vy:rnd(30,80),l:1,col:Math.random()<.5?'#ff7fb4':'#ffc1da',r:rnd(3,6),h:1});
+  }
+  const c=G.call;if(!c)return false;
+  if(G.at!==c.at){G.call=null;G.safe=G.t+AGAIN;tell(G.X,G.Y+56,'휴, 도망쳤어요!');beep(523,1047,.25,'triangle',.1);send();return false}
+  c.s+=d;if(c.c<3&&c.s>=c.c*BEAT){c.c++;shake=calm?0:.15+.12*c.c;beep(174-c.c*14,160-c.c*14,.7,'sine',.2);beep(261-c.c*21,240-c.c*21,.65,'triangle',.07)}
+  if(c.s<BEAT*3||G.fly)return false; // 날고 있으면 내릴 때까지 기다려 준다
+  G.call=null;G.safe=G.t+AGAIN;die('저승사자가 데려갔어요.');if(G.mode==='dying'){G.dead+=1;tell(G.X,G.Y+30,'저승사자가 데려갔어요…',2)} // 보통 때보다 1초 늦게 돌아온다
+  send();return true;
+};
 const startMatch=(go,host=false)=>{
-  lastId=go.id;result=null;ready=false;match={id:go.id,seed:go.seed,at:performance.now()+go.ms,host,pl:new Map(),end:0,done:0,k:9};
+  lastId=go.id;result=null;ready=false;match={id:go.id,seed:go.seed,at:performance.now()+go.ms,host,pl:new Map(),saw:new Map(),end:0,done:0,k:9};
   for(const o of mates.values())if(o.m===go.id)match.pl.set(o.id,{...o});
-  fresh(go.seed);Object.assign(G,{mode:'count',multi:true,left:3+lv('bend'),more:chains(),shield:lv('sh'),helm:lv('helm'),t0:-9});near=1;raceSig='';send();ui();
+  fresh(go.seed);Object.assign(G,{mode:'count',multi:true,...kit(),t0:-9});near=1;raceSig='';send();ui();
 };
 const board=()=>[{n:nick(),k:look(),ti:myT(),s:G.score,me:true},...match.pl.values()].sort((a,b)=>b.s-a.s);
 const settle=()=>{
@@ -2488,10 +2587,11 @@ const tick=now=>{
   if(G.mode==='count'){
     const left=match.at-now,k=Math.ceil(left/1000);
     if(k!==match.k){match.k=k;if(k>0&&k<4)beep(440,440,.12,'triangle')}
-    if(left<=0){G.mode='play';G.t=0;G.laps=0;match.end=match.at+RACE*1000;pop(G.X,G.Y+40,'출발!');beep(880,880,.35,'triangle');send();ui()}
+    if(left<=0){G.mode='play';G.t=0;G.laps=0;match.end=match.at+RACE*1000;pop(G.X,G.Y+40,'출발!');{const k=skins[look()],q=k.vs||k.ab;if(q)tell(G.X,G.Y+72,(k.vs?'대결 능력: ':'능력: ')+q[0],2.4)}beep(880,880,.35,'triangle');send();ui()}
   }else if(G.mode==='mover'){
     if(now-match.done>2500||(now-match.done>400&&[...match.pl.values()].every(q=>q.st===3||q.gone)))return settle();
-  }else if(now>=match.end){G.mode='mover';match.done=now;send();beep(660,990,.4,'triangle');ui();lobby()}
+  }else if(now<match.end)watch();
+  else{G.mode='mover';match.done=now;send();beep(660,990,.4,'triangle');ui();lobby()}
   if(now-sentAt>150)send();
   const sec=G.mode==='count'?RACE:Math.max(0,Math.ceil((match.end-now)/1000)),a=board(),sig=sec+JSON.stringify(a.map(q=>[q.n,q.s]));
   if(sig===raceSig)return;raceSig=sig;
@@ -2508,7 +2608,7 @@ const heard=({peers,left})=>{
     // 막 알게 된 사람의 시작 신호는 오래된 것일 수 있어서, 남은 시간이 바뀌는 것을 본 뒤에만 따른다
     if(was&&d.l&&d.c===code&&d.go&&(old?.id!==d.go.id||old.ms!==d.go.ms)&&(!go||d.go.id<go.id))go=d.go;
     mates.set(q.peer,Object.assign(was||{x:0,y:0},d,{id:q.peer,by:q.by||'',twin:q.isMe,raw:q.presence,rx:now}));
-    if(match&&d.m===match.id)match.pl.set(q.peer,{id:q.peer,n:d.n,k:d.k,ti:d.ti,s:d.s,t:d.t,st:d.st});
+    if(match&&d.m===match.id){match.pl.set(q.peer,{id:q.peer,n:d.n,k:d.k,ti:d.ti,s:d.s,t:d.t,st:d.st,v:d.v});if(d.x)struck(q.peer,d)}
   }
   for(const q of left){mates.delete(q.peer);const m=match?.pl.get(q.peer);if(m)m.gone=true}
   if(code&&go&&go.id!==lastId&&(match||ready)&&(!match||(G.mode==='count'&&go.id<match.id)))startMatch(go);
@@ -2638,7 +2738,8 @@ const ghosts=()=>{
     const p=o.p,q=p&&G.pl[p[0]];if(!q||o.m!==match.id||p[8])continue;
     const d=Math.min(.4,(now-o.rx)/1000),an=p[1]+p[2]*spd(o.t)/q.o*d,X=p[3]?p[4]+p[6]*d:px(q)+Math.cos(an)*q.o,Y=p[3]?p[5]+p[7]*d:q.y+Math.sin(an)*q.o,a=p[3]?Math.atan2(p[7],p[6]):an+p[2]*T/4;
     const f=Math.hypot(X-o.x,Y-o.y)>160?1:.4;o.x+=(X-o.x)*f;o.y+=(Y-o.y)*f;
-    x.save();x.translate(o.x,-o.y);x.globalAlpha=.6;x.save();skins[o.k].d(Math.cos(a)*2.5,-Math.sin(a)*2.5,a,G.t);x.restore();
+    x.save();x.translate(o.x,-o.y);x.globalAlpha=.6;x.save();if(o.u)act.fox=1;skins[o.k].d(Math.cos(a)*2.5,-Math.sin(a)*2.5,a,G.t);act.fox=0;x.restore();
+    if(o.v==='f')for(let i=0;i<3;i++){const u=G.t*3+i*T/3;heart(Math.cos(u)*17,-19+Math.sin(u)*5,5,i?'#ff7fb4':'#ffc1da')}else if(o.v==='r')two(q=>flame4(q*19,-8,5,'#57b8ff',G.t+q)); // 홀린 친구와 이름을 불린 친구
     // 나와 겹칠 때는 이름을 흐리게
     x.globalAlpha=Math.max(0,Math.min(.9,(Math.hypot(o.x-G.X,o.y-G.Y)-24)/30));x.textAlign='center';x.font=15/V.z+'px Jua,sans-serif';x.fillStyle=o.k==='admin'?'#ffd54a':'#fff1dc';x.fillText(o.n,0,-28);const q4=tOf(o.ti);if(q4){x.font=13/V.z+'px Jua,sans-serif';x.fillStyle=q4.f;x.fillText(q4.n,0,-28-17/V.z)}x.restore();
   }
@@ -2812,59 +2913,91 @@ const planet=p=>{
     x.strokeStyle=f<.35?'#ff6b5e':'#7fe0e6';x.lineWidth=5;x.lineCap='round';x.beginPath();x.arc(X,Y,p.o,-T/4,-T/4+T*f);x.stroke();
   }
   p.sc=dread()&&!on&&p.n>G.at&&p.n<G.at+3&&G.mode!=='intro'; // 마왕이 다가오면 무서워한다
-  x.save();x.translate(X+(p.sc&&!calm?Math.sin(G.t*40+p.n)*.9:0),Y);const h=(G.t-(p.hit??-9))/.5;if(h<1&&!calm){const q=1+Math.sin(h*Math.PI*3)*.14*(1-h);x.scale(q,2-q)}ball(p,p.r,on);x.restore();
+  x.save();x.translate(X+(p.sc&&!calm?Math.sin(G.t*40+p.n)*.9:0),Y);const h=(G.t-(p.hit??-9))/.5;if(h<1&&!calm){const q=1+Math.sin(h*Math.PI*3)*.14*(1-h);x.scale(q,2-q)}ball(p,p.r,on);x.restore();if(bugs()&&p.n>G.top&&p.n%10===0&&G.mode!=='intro')bug(X,Y,p.r);
+};
+const heart=(X,Y,r,f)=>{x.beginPath();x.moveTo(X,Y+r*.95);x.bezierCurveTo(X-r*1.6,Y-r*.1,X-r*.8,Y-r*1.25,X,Y-r*.35);x.bezierCurveTo(X+r*.8,Y-r*1.25,X+r*1.6,Y-r*.1,X,Y+r*.95);x.fillStyle=f;x.fill()};
+// 베타 햄찌가 잡을 버그: 열 번째 행성마다 둘레를 기어 다닌다
+const bug=(X,Y,r)=>{
+  const t=calm?1:G.t,a=t*.6;x.save();x.translate(X+Math.cos(a)*(r+2),Y+Math.sin(a)*(r+2));x.rotate(a+T/4);x.scale(1.25,1.25);
+  for(const q of[-4,0,4])line([q,-2,q+Math.sin(t*16+q)*1.6,2.4],'#1f6b43',1.5);line([7,-6,10,-11],'#1f6b43',1.3);line([5,-7,5.5,-12],'#1f6b43',1.3);circ(10,-11,1.2,'#ffe27a');circ(5.5,-12,1.2,'#ffe27a');
+  oval(0,-4.5,8,5.6,'#3fd07c');line([0,-9.6,0,-.4],'#1f9d5a',1.2);circ(-4,-5.4,1.3,'#1f9d5a');circ(3.2,-6,1.2,'#1f9d5a');circ(-1.8,-2.4,1,'#1f9d5a');circ(7.6,-3.8,3.8,'#2b8f58');circ(8.8,-4.6,1.5,'#fff');circ(9.2,-4.5,.8,INK);x.restore();
+};
+// 저승: 하늘이 어두운 푸른빛으로 가라앉고 도깨비불이 피어오른다
+let gloom=0;
+const nether=()=>{
+  x.save();x.globalAlpha=gloom;const g=x.createLinearGradient(0,0,0,H),t=performance.now()/1000;g.addColorStop(0,'#03061ce0');g.addColorStop(.55,'#08163fd0');g.addColorStop(1,'#11406fc0');x.fillStyle=g;x.fillRect(0,0,W,H);
+  for(let i=0;i<9;i++){const k=calm?hz(i):(hz(i)+t*(.05+.03*hz(i+.5)))%1;x.globalAlpha=gloom*Math.sin(k*Math.PI)*.8;flame4(W*hz(i+.3)+Math.sin(t+i)*10,H*(1.05-k*1.1),4+4*hz(i+.7),i%3?'#57b8ff':'#9a9bff',t+i)}x.restore();
+};
+// 화면에 바로 쓰는 글: 저승에서 모은 혼불, 대결에서 당하는 동안의 알림
+const spell=()=>{
+  const write=(a,y,z,f,k=6)=>{x.textAlign='center';x.font=z+'px Jua,sans-serif';const w=x.measureText(a).width;if(w>W*.86)x.font=z*W*.86/w+'px Jua,sans-serif';x.lineJoin='round';x.lineWidth=k;x.strokeStyle='#12051ccc';x.strokeText(a,W/2,y);x.fillStyle=f;x.fillText(a,W/2,y)};
+  const veil=(c,a)=>{const g=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.25,W/2,H/2,Math.hypot(W,H)*.55);g.addColorStop(0,`rgba(${c},0)`);g.addColorStop(1,`rgba(${c},${a})`);x.fillStyle=g;x.fillRect(0,0,W,H)};
+  if(G.hell&&['play','pause'].includes(G.mode)){const a='혼불 '+G.soul+' / '+G.hell,y=Math.max(92,H*.115);x.font='22px Jua,sans-serif';const w=x.measureText(a).width;flame4(W/2-w/2-9,y-6,5.5,'#57b8ff',G.t);x.save();x.translate(8,0);write(a,y,22,'#d8f4ff',5);x.restore()}
+  if(!match||!['play','dying'].includes(G.mode))return;const left=G.charm-G.t,c=G.call,n=G.cry,old=n?G.t-n.at:9,Y=Math.max(W>H?134:212,H*.27); // 점수와 강화 표시, 시간, 순위표를 가리지 않는 높이
+  if(old<1.9){x.globalAlpha=Math.min(1,(1.9-old)/.4);write(n.t,left>0||c?Y+112:Y,31*(calm?1:1+.35*Math.max(0,1-old*6)),n.c,8);x.globalAlpha=1}
+  if(left>0){
+    const f=Math.min(1,left/.5,(DIZZY-left)/.2);veil('255,86,152',.62*f);x.globalAlpha=f;
+    for(let i=0;i<12;i++){const k=calm?hz(i):(hz(i)+G.t*(.12+.08*hz(i+.4)))%1,X=(i%2?W*(.84+.14*hz(i+.2)):W*(.02+.14*hz(i+.2)));x.globalAlpha=f*Math.sin(k*Math.PI)*.85;heart(X+Math.sin(G.t*2+i)*7,H*(1.02-k),9+8*hz(i+.6),i%3?'#ff7fb4':'#ffd0e4')}
+    x.globalAlpha=f;write('홀렸어요!',Y,46,'#ffc1da',9);write(G.by+'의 홀리기 · 점수 -'+STEAL,Y+30,19,'#fff6ea',5);x.globalAlpha=1;
+  }
+  if(c&&c.c){
+    const age=c.s-(c.c-1)*BEAT,z=calm?1:1+.5*Math.max(0,1-age*5),a=Math.min(1,age*6);veil('6,10,46',.55+.14*c.c);x.globalAlpha=a;
+    write(nick()+['…','…','!'][c.c-1],Y,(44+c.c*5)*z,'#bfe9ff',10);x.globalAlpha=1;write('꺾기 없이 다른 행성으로 도망가요!',Y+34,20,'#fff6ea',5);
+    for(let i=0;i<3;i++)if(i<c.c)flame4(W/2+(i-1)*28,Y+64,7.5,'#57b8ff',G.t+i);else circ(W/2+(i-1)*28,Y+64,4,'#5d6aa0'); // 부른 횟수만큼 도깨비불이 켜진다
+  }
 };
 const hero=()=>{
   if(['dying','over','mover'].includes(G.mode))return;
   const k=skins[look()],a=G.fly?Math.atan2(G.vy,G.vx):G.ang+G.dir*T/4;
   trail.forEach((q,i)=>{const f=i/trail.length,col=k.tc?k.tc(i+Math.floor(G.t*20)):k.tr[i%3?0:1];x.globalAlpha=f*.6;if(k.sp&&i%3===0){starShape(q[0],-q[1],3+f*7,i);x.fillStyle=col;x.fill()}else circ(q[0],-q[1],2+f*7,col)});x.globalAlpha=1;
   x.save();x.translate(G.X,-G.Y);const near2=1+(1-V.z)*.85;x.scale(near2,near2); // 멀리서 볼 때도 캐릭터는 너무 작아지지 않게
-  if(pow9()&&G.mode!=='intro')act.tails=G.tail;if(guard()&&G.mode!=='intro')act.mane=G.mane;if(blaze()&&G.mode!=='intro')act.heat=G.dash?1:G.heat/10;
-  if(gulper()&&G.fly)act.gulp=Math.max(0,1-(G.t-G.gulp)/.3,...G.rocks.map(r=>Math.min(1,(120-Math.hypot(G.X-Math.sin(G.t*r.sp+r.ph)*150,G.Y-r.y))/60)));
+  if(pow9()&&G.mode!=='intro'){act.fox=+foxy();act.tails=act.fox?Math.ceil((G.fox-G.t)/foxS()*9):G.tail}if(guard()&&G.mode!=='intro')act.mane=G.mane;if(blaze()&&G.mode!=='intro')act.heat=G.dash?1:G.heat/FIRE;
+  if(gulper()&&G.fly)act.gulp=Math.max(0,1-(G.t-G.gulp)/.3,...G.rocks.map(r=>Math.min(1,(120-Math.hypot(G.X-rockX(r),G.Y-r.y))/60)));
   if(G.dash&&!calm){ // 돌진하는 동안 뒤로 길게 뻗는 불꽃
     x.save();x.rotate(-a);const g=x.createLinearGradient(26,0,-86,0);g.addColorStop(0,'#fff0a0ee');g.addColorStop(.3,'#ff9a3ccc');g.addColorStop(.65,'#ff4f5f88');g.addColorStop(1,'#ff4f5f00');x.fillStyle=g;x.beginPath();x.moveTo(30,0);x.quadraticCurveTo(14,-30,-78-rnd(0,16),-9);x.lineTo(-60,0);x.lineTo(-78-rnd(0,16),9);x.quadraticCurveTo(14,30,30,0);x.fill();x.restore();
   }
   if(act.gulp>0){const q=1+.22*Math.max(0,1-(G.t-G.gulp)/.3);x.scale(q,q)}
-  x.save();k.d(Math.cos(a)*2.5,-Math.sin(a)*2.5,a,G.t);x.restore();act.tails=9;act.gulp=0;act.mane=7;act.heat=1;
-  if(blaze()&&G.heat&&G.mode!=='intro'){x.strokeStyle=G.heat>9?'#ffd54a':'#ff7a3c';x.lineWidth=3.5;x.lineCap='round';x.beginPath();x.arc(0,0,26,-T/4,-T/4+T*G.heat/10);x.stroke()}
-  if(rich()&&G.cash&&G.mode!=='intro'){x.strokeStyle='#ffd54a';x.lineWidth=3.5;x.lineCap='round';x.beginPath();x.arc(0,0,25,-T/4,-T/4+T*G.cash/15);x.stroke()}
+  x.save();if(G.hell)x.globalAlpha=.8;k.d(Math.cos(a)*2.5,-Math.sin(a)*2.5,a,G.t);x.restore();act.tails=9;act.gulp=0;act.mane=7;act.heat=1;act.fox=0;
+  // 둘레의 고리: 둔갑이 풀릴 때까지 남은 시간, 모은 혼불, 불꽃, 코인
+  const meter=G.mode==='intro'?0:foxy()?['#ffb13c',(G.fox-G.t)/foxS()]:G.soul?['#57b8ff',G.soul/(G.hell||SOULS)]:blaze()&&G.heat?[G.heat>=FIRE?'#ffd54a':'#ff7a3c',G.heat/FIRE]:rich()&&G.cash?['#ffd54a',G.cash/15]:0;
+  if(meter){x.strokeStyle=meter[0];x.lineWidth=3.5;x.lineCap='round';x.beginPath();x.arc(0,0,26,-T/4,-T/4+T*meter[1]);x.stroke()}
   if(G.shield){x.globalAlpha=.16;circ(0,0,28,'#fff1dc');x.globalAlpha=.7;x.strokeStyle='#fff1dc';x.lineWidth=2;x.beginPath();x.arc(0,0,28,0,T);x.stroke();x.globalAlpha=1}
   x.restore();
 };
 // 넘으면 끝나는 선. 캐릭터 고정에서는 늘 그려 두고, 날다가 가까워지면 빨갛게 빛난다
 // 기본 시점에서는 화면이 그대로 끝이라 필요 없지만, 컴퓨터처럼 넓은 화면은 끝이 화면 안쪽에 있어서 가까이 갈 때만 보여 준다
 const fence=e=>{
-  const k=follow*follow*(3-2*follow),r=rim();if(!lines||G.mode==='intro'||(k<.01&&r.x>WL/2-10&&!ferry()))return;
+  const k=follow*follow*(3-2*follow),r=rim();if(!lines||G.mode==='intro'||(k<.01&&r.x>WL/2-10))return;
   const hot=d=>G.fly||G.mode==='dying'?Math.max(0,Math.min(1,(130-d)/100)):0,beat=calm?1:.82+.18*Math.sin(G.t*16);
   const X0=e.x-WL/2/e.z-20,X1=e.x+WL/2/e.z+20,Y0=-e.hi-20,Y1=-e.lo+20,top=Math.max(Y0,-r.hi),low=Math.min(Y1,-r.lo); // 지금 화면에 보이는 곳
-  const E=[[-1,0,G.X+r.x],[1,0,r.x-G.X],[0,1,G.Y-r.lo],[0,-1,r.hi-G.Y]].filter(q=>q[0]||k>.01).map(q=>[...q,q[0]&&G.gate&&Math.sign(G.vx)!==q[0]?0:hot(q[2])]);
+  const E=[[-1,0,G.X+r.x],[1,0,r.x-G.X],[0,1,G.Y-r.lo],[0,-1,r.hi-G.Y]].filter(q=>q[0]||k>.01).map(q=>[...q,hot(q[2])]);
   // 선 바깥은 어둡게
   x.fillStyle='#2b001266';
   if(k>.01){x.globalAlpha=k;x.beginPath();x.rect(X0,Y0,X1-X0,Y1-Y0);x.rect(-r.x,-r.hi,r.x*2,r.hi-r.lo);x.fill('evenodd')}
   else for(const [sx,,,h] of E){x.globalAlpha=h;if(sx<0)x.fillRect(X0,Y0,-r.x-X0,Y1-Y0);else x.fillRect(r.x,Y0,X1-r.x,Y1-Y0)}
   for(const [sx,sy,,h] of E){
-    const c=h*beat,X=sx*r.x,Y=sy>0?-r.lo:-r.hi,p=sx?[X,top,X,low]:[-r.x,Y,r.x,Y],door=sx&&ferry()&&!G.gate; // 저승사자에게는 옆선이 끝이 아니라 문이다
+    const c=h*beat,X=sx*r.x,Y=sy>0?-r.lo:-r.hi,p=sx?[X,top,X,low]:[-r.x,Y,r.x,Y];
     if(c>.02){ // 안쪽으로 번지는 빛
-      const g=sx?x.createLinearGradient(X,0,X-sx*90,0):x.createLinearGradient(0,Y,0,Y-sy*90);g.addColorStop(0,door?'#57b8ff99':'#ff5c6c99');g.addColorStop(1,door?'#57b8ff00':'#ff5c6c00');
+      const g=sx?x.createLinearGradient(X,0,X-sx*90,0):x.createLinearGradient(0,Y,0,Y-sy*90);g.addColorStop(0,'#ff5c6c99');g.addColorStop(1,'#ff5c6c00');
       x.globalAlpha=c;x.fillStyle=g;if(sx)x.fillRect(Math.min(X,X-sx*90),top,90,low-top);else x.fillRect(-r.x,Math.min(Y,Y-sy*90),r.x*2,90);
     }
-    x.globalAlpha=Math.max(.8*k,c);line(p,'#2b001280',(6+3*c)/e.z);x.setLineDash([9/e.z,12/e.z]);line(p,door?c>.25?'#57b8ff':'#a8dcff':c>.25?'#ff6b7a':'#ffb0b4',(3+2.5*c)/e.z);x.setLineDash([]);
+    x.globalAlpha=Math.max(.8*k,c);line(p,'#2b001280',(6+3*c)/e.z);x.setLineDash([9/e.z,12/e.z]);line(p,c>.25?'#ff6b7a':'#ffb0b4',(3+2.5*c)/e.z);x.setLineDash([]);
   }
   // 처음 몇 행성 동안은 무슨 선인지 글로 알려 준다
   const t=Math.min(1,Math.max(0,(3-G.top)))*k;
   if(t>.02&&G.mode!=='over'){
-    x.globalAlpha=t;x.fillStyle=ferry()?'#bfe9ff':'#ffc9cb';x.font=17/e.z+'px Jua,sans-serif';x.textAlign='center';const Y=-(G.pl[G.at].y+70);
-    for(const q of[-1,1]){x.save();x.translate(q*(r.x-27/e.z),Y);x.rotate(q*Math.PI/2);x.fillText(ferry()?'저승문: 반대쪽으로 나가요':'이 선을 넘으면 끝나요',0,0);x.restore()}
+    x.globalAlpha=t;x.fillStyle='#ffc9cb';x.font=17/e.z+'px Jua,sans-serif';x.textAlign='center';const Y=-(G.pl[G.at].y+70);
+    for(const q of[-1,1]){x.save();x.translate(q*(r.x-27/e.z),Y);x.rotate(q*Math.PI/2);x.fillText('이 선을 넘으면 끝나요',0,0);x.restore()}
   }
   x.globalAlpha=1;
 };
 const draw=()=>{
-  const e=eye(),z=s*e.z,up=e.y-HL*(1-EYE);scene(sv.bg,W,H,performance.now()/1000,(up+HL*.27)*.02*s,up*s,e.x*s);
+  const e=eye(),z=s*e.z,up=e.y-HL*(1-EYE);scene(sv.bg,W,H,performance.now()/1000,(up+HL*.27)*.02*s,up*s,e.x*s);if(gloom>.01)nether();
   x.save();
   if(shake>0)x.translate(rnd(-7,7)*shake,rnd(-7,7)*shake);
   x.translate(W/2,H*EYE);x.scale(z,z);x.translate(-e.x,e.y);
   const seen=y=>y>e.lo-100&&y<e.hi+100;fence(e);
-  const full=blaze()&&G.heat>9&&!G.fly&&G.mode==='play';
+  const full=blaze()&&G.heat>=FIRE&&!G.fly&&G.mode==='play';
   if(full){x.strokeStyle='#ffb13c';x.globalAlpha=.85;x.lineWidth=4;x.lineCap='round';x.setLineDash([1,12]);x.lineDashOffset=calm?0:-G.t*60;x.beginPath();x.moveTo(G.X,-G.Y);for(let i=1;i<=RUSH;i++){const q=G.pl[G.at+i];x.lineTo(px(q),-q.y)}x.stroke();x.setLineDash([]);x.lineDashOffset=0;x.globalAlpha=1}
   if(!full&&!G.fly&&['intro','play','count'].includes(G.mode)&&(G.top<=10||lunar())){
     const gl=lunar()?230:210-G.top*6;
@@ -2875,7 +3008,7 @@ const draw=()=>{
   if(G.mode==='intro')near=$('intro').getBoundingClientRect().bottom>H-(G.pl[1].y+G.pl[1].o-G.cam)*s-4?0:1;
   const fade=G.mode==='intro'?0:Math.min(1,(G.t-G.t0)*2),dim=n=>x.globalAlpha=n>near?fade:1;
   ripples();
-  for(const g of gates){ // 저승문이 열렸다 닫힌다
+  for(const g of gates){ // 저승으로 가는 문이 열렸다 닫힌다
     const k=Math.sin(Math.min(1,g.l*1.5)*Math.PI/2),q=x.createRadialGradient(0,0,6,0,0,66);q.addColorStop(0,'#0f0c1f');q.addColorStop(.62,'#1b1740');q.addColorStop(.8,'#57b8ff');q.addColorStop(1,'#57b8ff00');
     x.save();x.translate(g.x,-g.y);x.scale(.42*k+.02,k);x.globalAlpha=Math.min(1,g.l*2);x.fillStyle=q;x.beginPath();x.arc(0,0,66,0,T);x.fill();x.strokeStyle='#d8f4ff';x.lineWidth=3;for(let i=0;i<3;i++){x.beginPath();x.arc(0,0,50-i*13,G.t*5+i*2,G.t*5+i*2+2.4);x.stroke()}x.restore();
   }
@@ -2887,28 +3020,23 @@ const draw=()=>{
     dim(q.n);x.save();x.translate(q.x,-q.y);if(!calm)x.scale(Math.abs(Math.cos(G.t*3+q.n))*.8+.2,1);circ(0,0,9.5,'#f0a92e');circ(0,0,7.2,'#ffd54a');circ(-2,-2.5,2,'#fff6cf');x.restore()}
   x.globalAlpha=1;
   for(const r of G.rocks)if(seen(r.y)){
-    x.save();x.translate(Math.sin(G.t*r.sp+r.ph)*150,-r.y);x.rotate(G.t);
+    x.save();x.translate(rockX(r),-r.y);if(G.hell)x.globalAlpha*=.35;x.rotate(G.t);
     x.beginPath();jag.forEach((k,i)=>x.lineTo(Math.cos(i*T/11)*r.r*k,Math.sin(i*T/11)*r.r*k));x.closePath();x.fillStyle='#d9b3aa';x.fill();x.lineJoin='round';x.lineWidth=2.5;x.strokeStyle='#8b5f68';x.stroke();circ(-4,-2,3.4,'#a87a7c');circ(4.5,3.5,2.2,'#a87a7c');circ(3,-5.5,1.6,'#a87a7c');x.restore()}
   // 꺾을 수 있을 때: 캐릭터 둘레 고리와 목표 행성 표시
-  const o=G.mode==='play'&&G.fly&&!(G.bend>0)&&aim();
+  const o=G.mode==='play'&&G.fly&&!(G.bend>0)&&!G.dash&&aim();
   if(o){
     const q=o.q,X=px(q),f=Math.max(0,gap(q))/(gap(q)+q.o);
-    x.strokeStyle=lucky()?hue(7,1):o.more?'#ff9ff0':'#7fe0e6';x.lineWidth=2.5;x.beginPath();x.arc(G.X,-G.Y,23,0,T);x.stroke();
-    if(Math.abs(need(q))<=LIM){
+    x.strokeStyle=gratis()?hue(7,1):o.more?'#ff9ff0':'#7fe0e6';x.lineWidth=2.5;x.beginPath();x.arc(G.X,-G.Y,23,0,T);x.stroke();
+    if(reach(q)){
       x.lineWidth=4;x.beginPath();x.arc(X,-q.y,q.o,0,T);x.stroke();
       x.globalAlpha=.7;x.lineWidth=3;x.lineCap='round';x.setLineDash([1,10]);x.beginPath();x.moveTo(G.X,-G.Y);x.lineTo(G.X+(X-G.X)*f,-(G.Y+(q.y-G.Y)*f));x.stroke();x.setLineDash([]);x.globalAlpha=1;
     }
   }
-  if(G.fly&&G.t-G.lt<.12&&G.pl[G.lure]){ // 달빛 끈
-    const q=G.pl[G.lure],X=px(q),g=x.createLinearGradient(G.X,-G.Y,X,-q.y);g.addColorStop(0,'#ffe9a8');g.addColorStop(1,'#ffe9a800');
-    x.lineCap='round';x.strokeStyle=g;for(const w of[12,4]){x.globalAlpha=w>9?.35:.9;x.lineWidth=w;x.beginPath();x.moveTo(G.X,-G.Y);x.lineTo(X,-q.y);x.stroke()}
-    x.globalAlpha=.8;x.strokeStyle='#ffe9a8';x.lineWidth=4;x.beginPath();x.arc(X,-q.y,q.o,0,T);x.stroke();x.globalAlpha=1;
-  }
-  for(const b of bits){x.globalAlpha=Math.max(0,b.l);if(b.s){starShape(b.x,-b.y,b.r*1.7*b.l,b.l*5);x.fillStyle=b.col;x.fill()}else circ(b.x,-b.y,b.r*b.l,b.col)}x.globalAlpha=1;
+  for(const b of bits){x.globalAlpha=Math.max(0,b.l);if(b.h)heart(b.x,-b.y,b.r*Math.min(1,b.l*1.6),b.col);else if(b.s){starShape(b.x,-b.y,b.r*1.7*b.l,b.l*5);x.fillStyle=b.col;x.fill()}else circ(b.x,-b.y,b.r*b.l,b.col)}x.globalAlpha=1;
   ghosts();hero();
   x.textAlign='center';x.font=22/e.z+'px Jua,sans-serif';
   for(const p of pops){const w=WL/2/e.z-x.measureText(p.t).width/2-10;x.globalAlpha=Math.max(0,Math.min(1,p.l*2));x.fillStyle='#fff1dc';x.fillText(p.t,Math.max(e.x-w,Math.min(e.x+w,p.x)),-p.y-(1-p.l)*26)}
-  x.globalAlpha=1;x.restore();track();
+  x.globalAlpha=1;x.restore();spell();track();
 };
 const frame=n=>{
   const d=Math.min((n-last)/1000,.05);last=n;
@@ -2918,7 +3046,7 @@ const frame=n=>{
     for(const p of pops)p.l-=d;pops=pops.filter(p=>p.l>0);
     for(const w of waves)w.l-=d*1.7;waves=waves.filter(w=>w.l>0);
     for(const g of gates)g.l-=d*1.4;gates=gates.filter(g=>g.l>0);
-    shake=Math.max(0,shake-d*3);
+    shake=Math.max(0,shake-d*3);gloom=Math.max(0,Math.min(1,gloom+(G.hell&&G.mode!=='intro'?d:-d)*2.5));
     trail.push([G.X,G.Y]);if(trail.length>18)trail.shift();
   }
   tick(performance.now());
@@ -2968,7 +3096,7 @@ $('mc').addEventListener('pointerdown',()=>{jolt(mach,.8);mach.sq=.05;for(let i=
 on('dok',endPull);on('dmore',()=>pull(lastN));on('duse',()=>{wear(Object.hasOwn(skins,prize)?'skin':'bg',prize);endPull()});
 document.addEventListener('visibilitychange',()=>{band();if(!document.hidden){askVer();if(code)send();return}if(G.mode==='play')pause();if(G.got)push()});
 addEventListener('resize',()=>{size();if(show)fit()});
-const VER='16b93852e0';let newer='',verAt=0;
+const VER='4029ed5ad7';let newer='',verAt=0;
 // 출석은 서버의 시각으로 센다. 폰의 날짜를 바꿔도 도장을 더 찍을 수 없다. 서버에 닿지 않으면 폰의 시각을 쓴다
 let srv=null,timed=false;
 const isCalm=()=>G.mode==='intro'&&!shop&&!picking&&!asking&&!inLobby&&!mail&&$('draw').hidden;
