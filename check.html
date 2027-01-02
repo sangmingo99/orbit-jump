@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex"><title>서버 확인</title><pre id="o" style="font:18px monospace;white-space:pre-wrap">확인하는 중…
+</pre><script>
+// 로그인이 켜졌는지와 규칙이 새것인지만 본다. 아이디는 만들지 않는다(비밀번호를 일부러 한 글자로 보내서, 켜져 있으면 짧다고 거절당한다)
+const K="AIzaSyD_w2Dy7fykO5BaR4H3lRhzNl7qjzL2Xmk",D="https://jump-d775d-default-rtdb.asia-southeast1.firebasedatabase.app",M="jump-d775d.firebaseapp.com",o=document.getElementById('o'),say=(n,x)=>o.textContent+=n+': '+x+'\n';
+const A=(p,b)=>fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+p+'?key='+K,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(async q=>({s:q.status,o:await q.json()}));
+(async()=>{
+  const b=await A('signUp',{email:'zzcheck@'+M,password:'1',returnSecureToken:true}),m=b.o.error?.message||'';say('1 로그인',/OPERATION_NOT_ALLOWED/.test(m)?'꺼져 있음':/WEAK_PASSWORD/.test(m)?'켜져 있음':'모르겠음 '+b.s+' '+m);
+  const a=await A('signUp',{returnSecureToken:true}),u=a.o.localId,t=a.o.idToken;if(!t)say('익명',a.s+' '+a.o.error?.message);
+  const r=await fetch(D+'/saves/'+u+'.json?auth='+t);say('2 규칙',r.status===200?'새것':'옛날 것 ('+r.status+')');const q=await fetch(D+'/saves/somebody-else.json?auth='+t);say('3 남의 기록',q.status===401?'못 봄(정상)':'보임! '+q.status);
+  await A('delete',{idToken:t});say('끝',new Date().toISOString());
+})().catch(e=>say('멈춤',e.message));
+</script></html>
