@@ -477,7 +477,7 @@ const load=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},save=(
 const rnd=(a,b)=>a+Math.random()*(b-a);
 let x=main,snd=load('orbit-snd','1')==='1',used=load('orbit-turn','0')==='1',W,H,s,HL,WL,G,last=0,acc=0,ac,near=1,shop=false;
 let bits=[],pops=[],trail=[],waves=[],gates=[],shake=0,tipN=0;
-const tips=['코인 50개를 모으면 상점에서 캐릭터나 배경을 뽑을 수 있어요.','업적과 오늘의 미션을 깨면 보석을 받아요. 보석 뽑기는 더 좋은 게 잘 나와요.','보석 뽑기에는 별빛 나라와 그림자 성, 두 테마가 있어요. 나오는 캐릭터가 서로 달라요.','20점을 넘길 때마다 꺾기가 한 번씩 늘어요. 연속 꺾기는 50점마다예요.','한 바퀴를 돌기 전에 뛰면 연속 보너스가 붙어요.','행성 10개를 지날 때마다 코인 5개를 더 받아요.','떨어져도 코인을 내면 그 자리에서 이어할 수 있어요. 꺾기, 보호막, 헬멧도 처음만큼 채워 줘요.','길에서 반짝이는 보석을 주우면 3개씩 쌓여요.','코인이나 보석을 모두 합쳐 1만 개 모으면 특별한 캐릭터를 받아요.','왕관 쓴 황금 행성에 내리면 코인을 더 많이 받아요.','행성을 하나 건너뛰면 점수를 두 배로 받아요.','신화와 한정판 캐릭터는 저마다 능력이 있어요. 인벤토리에서 볼 수 있어요.','구미호와 저승사자는 같이 하기에서만 쓰는 대결 능력이 하나 더 있어요.','희귀 배경부터는 배경음악이 바뀌고, 전설 배경부터는 행성 모양도 바뀌어요.','설정에서 소리 크기와 시점을 바꿀 수 있어요.','연속 꺾기가 남아 있으면 분홍색으로 표시된 행성까지 건너뛸 수 있어요. 못 가는 곳이면 표시가 안 나와요.','고리가 빨갛게 변하면 곧 떨어져요.','같이 하기에서 방을 만들고 링크를 보내면 친구와 90초 대결을 할 수 있어요.','도전장을 보내면 친구가 똑같은 지도에서 내 점수에 도전해요.','업적에서 칭호를 받으면 이름 앞에 달 수 있어요.','한 폰을 같이 쓴다면 시작 화면 왼쪽 위에서 플레이어를 나눠 보세요.'];
+const tips=['코인 50개를 모으면 상점에서 캐릭터나 배경을 뽑을 수 있어요.','업적과 오늘의 미션을 깨면 보석을 받아요. 보석 뽑기는 더 좋은 게 잘 나와요.','보석 뽑기에는 별빛 나라와 그림자 성, 두 테마가 있어요. 나오는 캐릭터가 서로 달라요.','20점을 넘길 때마다 꺾기가 한 번씩 늘어요. 연속 꺾기는 50점마다예요.','한 바퀴를 돌기 전에 뛰면 연속 보너스가 붙어요.','행성 10개를 지날 때마다 코인 5개를 더 받아요.','떨어져도 코인을 내면 그 자리에서 이어할 수 있어요. 꺾기, 보호막, 헬멧도 처음만큼 채워 줘요.','길에서 반짝이는 보석을 주우면 3개씩 쌓여요.','코인이나 보석을 모두 합쳐 1만 개 모으면 특별한 캐릭터를 받아요.','왕관 쓴 황금 행성에 내리면 코인을 더 많이 받아요.','보석을 얹은 다이아 행성에 내리면 보석을 한꺼번에 받아요.','행성을 하나 건너뛰면 점수를 두 배로 받아요.','신화와 한정판 캐릭터는 저마다 능력이 있어요. 인벤토리에서 볼 수 있어요.','구미호와 저승사자는 같이 하기에서만 쓰는 대결 능력이 하나 더 있어요.','희귀 배경부터는 배경음악이 바뀌고, 전설 배경부터는 행성 모양도 바뀌어요.','설정에서 소리 크기와 시점을 바꿀 수 있어요.','연속 꺾기가 남아 있으면 분홍색으로 표시된 행성까지 건너뛸 수 있어요. 못 가는 곳이면 표시가 안 나와요.','고리가 빨갛게 변하면 곧 떨어져요.','같이 하기에서 방을 만들고 링크를 보내면 친구와 90초 대결을 할 수 있어요.','도전장을 보내면 친구가 똑같은 지도에서 내 점수에 도전해요.','업적에서 칭호를 받으면 이름 앞에 달 수 있어요.','한 폰을 같이 쓴다면 시작 화면 왼쪽 위에서 플레이어를 나눠 보세요.'];
 const cols=[['#ff9d7a','#d94f5c'],['#7fe0e6','#2a8fa8'],['#ffe08a','#e58f4a'],['#ffb3cf','#c74f8a'],['#f6e6d2','#b98a86']];
 const sky=Array.from({length:90},()=>[Math.random(),Math.random(),Math.random()*1.6+.5,Math.random()*.25+.05]);
 const jag=[1.3,.95,1.2,1.4,1,1.25,.9,1.35,1.1,1.3,.95];
@@ -1032,7 +1032,7 @@ const globes={
     x.strokeStyle=a+'d0';x.lineWidth=r*.06;x.beginPath();x.arc(0,0,r*.97,0,T);x.stroke();shine(r)}},
   // 무지개 꿈나라: 과자 다섯 가지(도넛, 막대사탕, 마카롱, 줄무늬 사탕, 쿠키)
   sweet:{bare:true,c:[['#ff9ecb','#eebb7e'],['#7fdcc0','#ffffff'],['#ffe08a','#ffc65c'],['#c9a2ff','#ffffff'],['#eec18a','#7a4a30']],d(r,p,a,b,t){
-    const k=p.gold?3:p.k;
+    const k=p.gold||p.dia?3:p.k;
     if(k===0){
       circ(0,0,r,b);shade(r,'30');x.beginPath();for(let i=0;i<=48;i++){const w=i/48*T;x.lineTo(Math.cos(w)*r*(.83+.05*Math.cos(w*7+p.n)),Math.sin(w)*r*(.83+.05*Math.cos(w*7+p.n)))}x.fillStyle=a;x.fill();
       for(let i=0;i<13;i++){const w=i/13*T+hz(i)*.3,q=r*(.6+.13*hz(i+3)),v=hz(i+8)*T;line([Math.cos(w)*q,Math.sin(w)*q,Math.cos(w)*q+Math.cos(v)*r*.11,Math.sin(w)*q+Math.sin(v)*r*.11],['#fff6ea','#7fe0e6','#ffe08a','#b79bff'][i%4],r*.065)}
@@ -1043,7 +1043,7 @@ const globes={
       for(let i=0;i<18;i++)circ(Math.cos(i*T/18)*r*.92,Math.sin(i*T/18)*r*.92,r*.12,b);circ(0,0,r*.93,a);shade(r*.93,'26');shine(r*.95);
     }else if(k===3){
       two(q=>{poly([q*r*.86,0,q*r*1.5,-r*.44,q*r*1.34,0,q*r*1.5,r*.44],a);line([q*r*.98,0,q*r*1.36,-r*.2],'#ffffff80',r*.05);line([q*r*.98,0,q*r*1.36,r*.2],'#ffffff80',r*.05)});circ(0,0,r,a);
-      disc(r,()=>{x.rotate(-.6);x.fillStyle=p.gold?b+'70':'#ffffff73';for(let i=-3;i<4;i++)x.fillRect(i*r*.44-r*.09,-r*1.2,r*.18,r*2.4)});shade(r,'33');shine(r);
+      disc(r,()=>{x.rotate(-.6);x.fillStyle=p.gold||p.dia?b+'70':'#ffffff73';for(let i=-3;i<4;i++)x.fillRect(i*r*.44-r*.09,-r*1.2,r*.18,r*2.4)});shade(r,'33');shine(r);
     }else{
       x.beginPath();for(let i=0;i<=40;i++){const w=i/40*T,q=r*(.97+.025*Math.sin(w*9+p.n)+.015*Math.sin(w*5));x.lineTo(Math.cos(w)*q,Math.sin(w)*q)}x.fillStyle=a;x.fill();shade(r,'2e');
       for(const [u,v,w] of[[-.58,-.52,.14],[.1,-.74,.12],[.66,-.28,.13],[.55,.56,.15],[-.12,.72,.12],[-.72,.26,.12]]){circ(u*r,v*r,w*r,b);circ(u*r-w*r*.3,v*r-w*r*.3,w*r*.3,'#ffffff55')}
@@ -1056,12 +1056,12 @@ const globes={
       for(let i=0;i<3;i++){const w=i*2.3+a.charCodeAt(5),q=r*(1.26+.1*hz(i)),s=r*.08;scrawl([Math.cos(w)*q-s,Math.sin(w)*q,Math.cos(w)*q+s,Math.sin(w)*q],'#fffef4',r*.04,k);scrawl([Math.cos(w)*q,Math.sin(w)*q-s,Math.cos(w)*q,Math.sin(w)*q+s],'#fffef4',r*.04,k)}}),-S/2*R/r,-S/2*R/r,S*R/r,S*R/r)}},
   // 사막의 밤: 선인장, 야자수, 피라미드, 천막이 하나씩 솟은 모래 행성
   dune:{bare:true,c:[['#ffcf86','#c9743e'],['#f5a06f','#a8455a'],['#ffe3a3','#d89a45'],['#eaa0a8','#8f4a78'],['#d8b0e6','#6b4a96']],d(r,p,a,b,t){
-    const k=p.k%5,g='#3f9a6e',G='#2c7552';x.save();x.translate(0,-r*.93);x.scale(r,r);
+    const k=p.dia?5:p.k%5,g='#3f9a6e',G='#2c7552';x.save();x.translate(0,-r*.93);x.scale(r,r);
     if(k===0){box(-.13,-.66,.26,.8,.13,g);box(-.4,-.44,.17,.3,.085,g);box(-.4,-.3,.34,.15,.07,g);box(.24,-.54,.17,.3,.085,g);box(.08,-.4,.33,.15,.07,g);line([-.05,-.52,-.05,0],G,.03);line([.05,-.54,.05,0],G,.03);for(const q of[-.09,0,.09])circ(q,-.68-.03*(q===0),.06,'#ff8fb8');circ(0,-.68,.03,'#ffe08a')}
     else if(k===1){x.strokeStyle='#8a5436';x.lineWidth=.12;x.lineCap='round';x.beginPath();x.moveTo(0,.1);x.quadraticCurveTo(.02,-.3,.12,-.56);x.stroke();const s=sway(t,1.6,.06);for(const q of[-2.9,-2.2,-1.5,-.8,-.2,.35,2.8]){x.fillStyle=q%1?g:G;x.beginPath();x.moveTo(.12,-.56);x.quadraticCurveTo(.12+Math.cos(q+s)*.32,-.66+Math.sin(q+s)*.4,.12+Math.cos(q+s)*.58,-.44+Math.sin(q+s)*.3);x.quadraticCurveTo(.12+Math.cos(q+s)*.28,-.54+Math.sin(q+s)*.2,.12,-.56);x.fill()}circ(.06,-.5,.06,'#6b3a24');circ(.17,-.5,.06,'#6b3a24')}
     else if(k===2){poly([-.52,.14,-.06,-.56,.42,.14],'#f6c77a');poly([-.06,-.56,.42,.14,.1,.14],'#c98640');line([-.36,-.1,.08,-.1],'#d99a50',.03);line([-.22,-.32,.0,-.32],'#d99a50',.03);poly([.22,.16,.44,-.18,.66,.2],'#e6b064');poly([.44,-.18,.66,.2,.5,.2],'#b87838')}
     else if(k===3){for(let i=0;i<6;i++)poly([-.46+i*.15,.14,-.46+(i+1)*.15,.14,0,-.5],i%2?'#fff1dc':'#e05a6c');line([0,-.5,0,-.7],'#fff1dc',.04);poly([0,-.7,.2,-.63,0,-.56],'#ffd54a');poly([-.1,.14,0,-.16,.1,.14],'#5a2444')}
-    else{for(const [X,h4,q] of[[-.26,.3,.11],[0,.56,.13],[.24,.38,.1]]){poly([X-q,.1,X-q*.8,-h4+.1,X,-h4-.06,X+q*.8,-h4+.1,X+q,.1],'#9be7ff');poly([X,-h4-.06,X+q*.8,-h4+.1,X+q,.1,X+q*.1,.1],'#5fb4e8')}}
+    else if(k===4){for(const [X,h4,q] of[[-.26,.3,.11],[0,.56,.13],[.24,.38,.1]]){poly([X-q,.1,X-q*.8,-h4+.1,X,-h4-.06,X+q*.8,-h4+.1,X+q,.1],'#9be7ff');poly([X,-h4-.06,X+q*.8,-h4+.1,X+q,.1,X+q*.1,.1],'#5fb4e8')}}
     x.restore();
     disc(r,()=>{const g=x.createLinearGradient(-r*.6,-r,r*.6,r);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(-r,-r,r*2,r*2);for(const [y,c] of[[-.62,'#ffffff3a'],[.5,b+'99'],[.74,b]]){x.fillStyle=c;x.beginPath();x.moveTo(-r,r*(y+.12));x.bezierCurveTo(-r*.5,r*(y-.14),-r*.1,r*(y+.2),r*.3,r*(y+.02));x.quadraticCurveTo(r*.7,r*(y-.12),r,r*(y+.08));if(y<0){x.quadraticCurveTo(r*.5,r*(y+.02),r*.2,r*(y+.12));x.bezierCurveTo(-r*.2,r*(y+.28),-r*.5,r*(y-.02),-r,r*(y+.12))}else{x.lineTo(r,r);x.lineTo(-r,r)}x.fill()}shade(r,'3d')});shine(r,'80');
     if(p.ring){x.fillStyle='#ffe7b8';for(let i=0;i<7;i++){const w=t*.7+i*T/7;circ(Math.cos(w)*r*1.3,Math.sin(w)*r*.34+r*.1,r*.05,Math.sin(w)>-.1?'#ffe7b8':'#ffe7b800')}}}},
@@ -1069,7 +1069,7 @@ const globes={
   wisp:{bare:true,c:[['#6fe9ff','#1f7fe8'],['#8dffcf','#16a07a'],['#b7a5ff','#5a3fe0'],['#ffa3dc','#c03a9a'],['#a9f0ff','#2f9ac8']],d(r,p,a,b,t){
     aura(r*1.95,a,'60',r*.5);const fl=(q,c,y,k)=>{x.fillStyle=c;x.beginPath();x.moveTo(-q,y);x.bezierCurveTo(-q*1.06,y-q*.7,-q*.72,-q*1.0,-q*.62+s(1,k)*q,-q*1.36);x.quadraticCurveTo(-q*.34,-q*1.08,-q*.2,-q*.98);x.quadraticCurveTo(-q*.14,-q*1.4,q*.1+s(2,k)*q,-q*1.78);x.quadraticCurveTo(q*.2,-q*1.3,q*.34,-q*1.0);x.quadraticCurveTo(q*.5,-q*1.14,q*.66+s(3,k)*q,-q*1.4);x.bezierCurveTo(q*.78,-q*.9,q*1.06,y-q*.6,q,y);x.bezierCurveTo(q,q*.62,q*.58,q*1.0,0,q*1.0);x.bezierCurveTo(-q*.58,q*1.0,-q,q*.62,-q,y);x.fill()},s=(i,k)=>sway(t+p.n,5+i*1.3+k,.1);
     const A=x.globalAlpha;x.globalAlpha=A*.55;fl(r*1.06,b,r*.02,0);x.globalAlpha=A;let g=x.createLinearGradient(0,-r*1.5,0,r);g.addColorStop(0,b);g.addColorStop(.5,a);g.addColorStop(1,b);fl(r*.95,g,r*.04,.6);g=x.createRadialGradient(0,r*.12,0,0,r*.1,r*.78);g.addColorStop(0,'#ffffff');g.addColorStop(.5,'#f2fdff');g.addColorStop(1,a+'00');circ(0,r*.1,r*.78,g);
-    for(let i=0;i<4;i++){const v=calm?.4:(t*.5+hz(p.n+i))%1,w=(hz(p.n*2+i)-.5)*1.7;x.globalAlpha=A*(1-v);circ(w*r+Math.sin(t*3+i)*r*.08,-r*(.9+1.1*v),r*.07*(1-v*.5),a)}x.globalAlpha=A;if(p.gold)x.translate(0,r*.06)}},
+    for(let i=0;i<4;i++){const v=calm?.4:(t*.5+hz(p.n+i))%1,w=(hz(p.n*2+i)-.5)*1.7;x.globalAlpha=A*(1-v);circ(w*r+Math.sin(t*3+i)*r*.08,-r*(.9+1.1*v),r*.07*(1-v*.5),a)}x.globalAlpha=A;if(p.gold||p.dia)x.translate(0,r*.06)}},
   // 얼음 궁전: 안에 눈이 내리는 스노볼
   snow:{bare:true,c:[['#ff8fa6','#c43f66'],['#6fc8ff','#2b74c9'],['#ffd27a','#d98a2c'],['#a8e8a0','#3f9a6a'],['#c9b0ff','#6f52cc']],d(r,p,a,b,t){
     poly([-r*.66,r*.74,r*.66,r*.74,r*.86,r*1.24,-r*.86,r*1.24],b);poly([-r*.66,r*.74,-r*.3,r*.74,-r*.4,r*1.24,-r*.86,r*1.24],a);box(-r*.94,r*1.2,r*1.88,r*.17,r*.08,b);box(-r*.74,r*.72,r*1.48,r*.13,r*.06,a);starShape(0,r*1.02,r*.13,-T/4);x.fillStyle='#fff6dc';x.fill();
@@ -1104,20 +1104,37 @@ const globes={
     face(r,on){const q=r/6.5,put=(c,l)=>{x.fillStyle=c;for(const [X,Y,n=1,m=1] of l)x.fillRect((X-.5)*q-.2,(Y-.5)*q-.2,n*q+.4,m*q+.4)};
       if(on){put('#1b1240',[[-3,-1,1,2],[3,-1,1,2],[-1,1],[0,2],[1,1]]);put('#ffffff',[[-3,-1,.5,.7],[3,-1,.5,.7]]);put('#ff5c7c66',[[-5,1,2],[4,1,2]])}else put('#1b1240',[[-4,0,2],[3,0,2],[0,1]])}}
 };
+// 다이아 행성: 깎은 면(기본 모양일 때), 위에 뜬 보석과 둘레의 반짝임(어느 모양에서나)
+const ICE=['#e9fbff','#56b2f0'];
+const facets=(r,b)=>{
+  const at=(q,i)=>[Math.cos(i*T/8+.2)*r*q,Math.sin(i*T/8+.2)*r*q],A=x.globalAlpha,lit=(i,p,k=1)=>{const v=Math.cos(i*T/8+.2+2.3)*k;x.globalAlpha=A*Math.abs(v)*.8;poly(p,v>0?'#ffffff':b)};
+  for(let i=0;i<8;i++){lit(i+.5,[...at(.6,i),...at(1.12,i+.5),...at(.6,i+1)]);lit(i,[...at(.6,i),...at(1.12,i-.5),...at(1.12,i+.5)],.6)}
+  x.globalAlpha=A*.5;poly(Array.from({length:8},(_,i)=>at(.6,i)).flat(),'#ffffff');x.globalAlpha=A;
+};
+const jewel=(r,n)=>{
+  const t=calm?1:performance.now()/1000,s=r*.44;x.save();x.translate(0,-r*1.24+Math.sin(t*2.2+n)*r*.045);x.scale(s,s);
+  poly([-.62,-.66,.62,-.66,1,-.16,0,.92,-1,-.16],'#bdeeff');x.lineJoin='round';x.strokeStyle='#2b7fd0';x.lineWidth=.26;x.stroke();
+  for(const [p,c] of[[[-1,-.16,-.42,-.16,0,.92],'#86d3fb'],[[-.42,-.16,.42,-.16,0,.92],'#dcf8ff'],[[.42,-.16,1,-.16,0,.92],'#52aef0'],[[-1,-.16,-.62,-.66,-.42,-.16],'#eefcff'],[[-.62,-.66,0,-.66,-.42,-.16],'#a8e4ff'],[[0,-.66,.42,-.16,-.42,-.16],'#ffffff'],[[0,-.66,.62,-.66,.42,-.16],'#bcebff'],[[.62,-.66,1,-.16,.42,-.16],'#77c6f6']])poly(p,c);
+  x.restore();
+  for(let i=0;i<5;i++){const w=i*T/5+n*1.3,q=r*(1.1+.16*hz(n+i*7)),k=r*.11*Math.max(calm?.7:0,Math.sin(t*2+i*2.5+n)),X=Math.cos(w)*q,Y=Math.sin(w)*q;if(k>0)poly([X,Y-k*2,X+k*.4,Y-k*.4,X+k*2,Y,X+k*.4,Y+k*.4,X,Y+k*2,X-k*.4,Y+k*.4,X-k*2,Y,X-k*.4,Y-k*.4],'#ffffff')}
+};
 // 행성의 몸통, 고리, 왕관, 얼굴. on이면 깨어 있다. bg는 어느 배경의 모양으로 그릴지
 const ball=(p,r,on,bg=sv.bg)=>{
-  const th=globes[bgs[bg].pl],[a,b]=p.gold?['#ffdf6b','#e8951e']:(th?.c||cols)[p.k],ink=th?.ink?.(a)||INK;
-  const band=(a0,a1)=>{x.save();x.rotate(p.tilt);x.scale(1,.3);x.beginPath();x.arc(0,0,r*1.42,a0,a1);x.restore();x.strokeStyle=th?.band?.(a)||'#ffd9b8';x.lineWidth=5;x.lineCap='butt';x.stroke()},ring=p.ring&&!th?.bare;
+  const th=globes[bgs[bg].pl],[a,b]=p.gold?['#ffdf6b','#e8951e']:p.dia?ICE:(th?.c||cols)[p.k],ink=th?.ink?.(a)||INK;
+  const band=(a0,a1)=>{x.save();x.rotate(p.tilt);x.scale(1,.3);x.beginPath();x.arc(0,0,r*1.42,a0,a1);x.restore();x.strokeStyle=th?.band?.(a)||(p.dia?'#cdf1ff':'#ffd9b8');x.lineWidth=5;x.lineCap='butt';x.stroke()},ring=p.ring&&!th?.bare;
+  if(p.dia)aura(r*1.75,'#8fe4ff','70',r*.6);
   if(ring)band(Math.PI,T);
   if(th){x.save();th.d(r,p,a,b,calm?1:performance.now()/1000);x.restore()}
   else disc(r,()=>{
     const g=x.createLinearGradient(-r,-r,r,r);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(-r,-r,r*2,r*2);
     x.fillStyle=b+'88';
-    if(p.k%2){x.rotate(p.tilt);x.fillRect(-r,-r*.72,r*2,r*.2);x.fillRect(-r,r*.5,r*2,r*.26);x.rotate(-p.tilt)}
+    if(p.dia)facets(r,b);
+    else if(p.k%2){x.rotate(p.tilt);x.fillRect(-r,-r*.72,r*2,r*.2);x.fillRect(-r,r*.5,r*2,r*.26);x.rotate(-p.tilt)}
     else for(const [u,v,w] of[[-.5,-.55,.2],[.55,-.35,.15],[.35,.65,.22],[-.65,.4,.13]])circ(u*r,v*r,w*r,b+'99');
     shade(r,'55')});
   if(ring)band(0,Math.PI);
   if(p.gold)crown(-r*.86,r*.42,'#ffd54a','#b8660f');
+  if(p.dia)jewel(r,p.n);
   // 얼굴: 캐릭터가 오면 깨어난다
   if(th?.face&&!p.sc)return th.face(r,on);
   x.strokeStyle=ink;x.lineWidth=Math.max(2.5,r*.07);x.lineCap='round';const e=r*.3;
@@ -1136,8 +1153,8 @@ const blend=(a,w,h,f)=>{if(a>=.999)return f();if(a<=.002)return;const c=blend.c?
 // 전설과 신화 배경을 보여 줄 때는 달라지는 행성도 같이 띄운다
 const guests=(id,w,h,t,list)=>{if(bgs[id].pl)list.forEach(([X,Y,r,k,on],i)=>{x.save();x.translate(X*w,Y*h+sway(t+i*1.7,1.3,r*.1));ball({n:i*3+2,k,tilt:.3,ring:i===1},r,on,id);x.restore()})};
 /* ---------- 강화: c는 단계마다 드는 코인, d는 설명(l은 지금 단계) ---------- */
-const CHAIN=3,MAG=[22,30,38,46,56,68],WIDE=[0,4,8,12],GOLD=[3,5,8,12],LUCK=[15,20,26,33],CONT=[100,250,600]; // 연속 꺾기 수, 자석 거리, 착륙 여유, 황금 코인, 보석 확률(%), 이어하기 값
-const step2=(a,l,u='')=>a[l]+u+(l<a.length-1?' → '+a[l+1]+u:''),ic=(...p)=>p.map(([d,c,w=4.5,f])=>`<path d="${d}" ${f?`fill="${c}"`:`stroke="${c}" stroke-width="${w}"`}/>`).join('');
+const CHAIN=3,MAG=[22,30,38,46,56,68],WIDE=[0,4,8,12],GOLD=[3,5,8,12],LUCK=[15,20,26,33],DIA=[5,6,8,10],CONT=[100,250,600]; // 연속 꺾기 수, 자석 거리, 착륙 여유, 황금 코인, 보석 확률(%), 다이아 행성의 보석, 이어하기 값
+const step2=(a,l,u='')=>a[l]+u+(l<a.length-1?'\u00a0→\u00a0'+a[l+1]+u:''),ic=(...p)=>p.map(([d,c,w=4.5,f])=>`<path d="${d}" ${f?`fill="${c}"`:`stroke="${c}" stroke-width="${w}"`}/>`).join('');
 const ups=[
   {id:'bend',n:'꺾기 추가',c:[80,200,600,1500],d:l=>'시작할 때 '+step2([3,4,5,6,7],l,'번'),i:ic(['M9 36C9 22 18 15 33 15M25 7l9 8-9 8','#7fe0e6'])},
   {id:'chain',n:'연속 꺾기',c:[1000,2500,5000],d:l=>l?'한 판에 '+step2([3,4,5],l-1,'번')+', 50점마다 +1번':'한 판에 3번, 50점마다 +1번. 이어서 꺾거나 행성을 건너뛰어요',i:ic(['M7 37l12-7-8-10 15-8','#ff9ff0'],['M19 6l11 4-5 10','#ff9ff0'])},
@@ -1148,7 +1165,7 @@ const ups=[
   {id:'combo',n:'연속의 달인',c:[500,1300,3000],d:l=>'연속 보너스가 '+step2([5,6,7,8],l,'점')+'까지 올라요',i:ic(['M8 34l8-8 7 5 13-17','#8dffb0'],['M27 13h10v10','#8dffb0'])},
   {id:'mag',n:'코인 자석',c:[40,90,160,700,1800],d:l=>'코인과 보석이 끌려오는 거리 '+step2(MAG,l),i:'<path d="M11 14v9a11 11 0 0 0 22 0v-9" stroke="#ff6b5e" stroke-width="8" stroke-linecap="butt"/><path d="M11 7v6M33 7v6" stroke="#fff1dc" stroke-width="8" stroke-linecap="butt"/>'},
   {id:'gold',n:'황금 사냥꾼',c:[300,900,2000],d:l=>'황금 행성에서 코인 '+step2(GOLD,l,'개'),i:'<circle cx="22" cy="26" r="13" fill="#ffd54a"/>'+ic(['M12 15l-2-10 7 5 5-8 5 8 7-5-2 10z','#ff9d3d',0,1],['M17 26v1M27 26v1M18 31q4 3 8 0','#6b3a0c',2.5])},
-  {id:'luck',n:'보석 탐지기',c:[800,2000,4500],d:l=>'행성마다 보석이 나올 확률 '+step2(LUCK,l,'%'),i:ic(['M13 8h18l7 9-16 20L6 17z','#6fd6ff',0,1],['M13 8l-7 9h10zM22 8l-6 9h12z','#e2fdff',0,1])}
+  {id:'luck',n:'보석 탐지기',c:[800,2000,4500],d:l=>'보석이 나올 확률 '+step2(LUCK,l,'%')+'<br>다이아 행성 보석 '+step2(DIA,l,'개'),i:ic(['M13 8h18l7 9-16 20L6 17z','#6fd6ff',0,1],['M13 8l-7 9h10zM22 8l-6 9h12z','#e2fdff',0,1])}
 ];
 const items={...skins,...bgs},free=o=>!o.r; // 처음부터 가진 것
 const rank=k=>items[k].r===7?5:items[k].r,byRank=set=>Object.keys(set).filter(k=>(set[k].r<5||set[k].r===7)&&!set[k].goal&&!set[k].only).sort((a,b)=>rank(a)-rank(b));
@@ -1187,7 +1204,7 @@ const TITLES=[
   {id:'dare',n:'도전장 사냥꾼',f:'#ff9d7a',t:'도전장 10번 이기기',g:10,v:()=>sv.st.cw,b:40},
   {id:'duel',n:'결투왕',f:'#ff8f8f',t:'대결에서 10번 이기기',g:10,v:()=>sv.st.mw,b:50},
   {id:'all',n:'우주 수집가',f:'#b79bff',t:'캐릭터 22종 모으기',g:22,v:()=>cast.filter(own).length,b:50},
-  {id:'myth',n:'은하의 전설',f:'#ffe27a',t:'한 판에 300점 내기',g:300,v:()=>sv.best,b:60}
+  {id:'myth',n:'은하의 전설',f:'#ffe27a',t:'한 판에 1000점 내기',g:1000,v:()=>sv.best,b:60}
 ];
 const tOf=id=>TITLES.find(t=>t.id===id),hasT=t=>t.own?t.own():sv.ach['T'+t.id]!=null,okT=t=>!t.own&&!hasT(t)&&t.v()>=t.g;
 // 지금 단 칭호. 고른 적이 없으면 관리자나 베타 칭호를 먼저 달아 준다
@@ -1202,7 +1219,7 @@ const today=()=>{const k=dateKey();if(sv.day.d!==k)sv.day=newDay(k);return sv.da
 const missions=()=>{const odd=Number(today().d.replaceAll('-',''))%2;return DAILY.map((m,i)=>({...m,i})).filter(m=>m.i%2===odd)};
 
 /* ---------- 저장 ----------
-   코인 지갑 = earn(번 돈) - pay(뽑기값, 이어하기) - buy에 적힌 물건값.  보석 지갑 = ach에 적힌 보상 + gem(미션, 중복, 길에서 주움) - gpay(뽑기값).
+   코인 지갑 = earn(번 돈) - pay(뽑기값, 이어하기) - buy에 적힌 물건값.  보석 지갑 = ach에 적힌 보상 + gem(미션, 중복, 길에서 주움, 다이아 행성) - gpay(뽑기값).
    buy에는 가진 물건과 낸 값이, g에는 뽑기 네 가지의 [뽑은 횟수, 천장까지 센 횟수]가, st에는 지금까지의 기록이 남는다.
    ti는 단 칭호, nk는 이름, nq는 이름을 물어봤는지, rb와 rp는 랭킹에 올릴 점수와 행성 수, wk는 이번 주 최고, hi는 내 기록 다섯 개, id는 이 기록의 고유 번호.
    이미 저장된 사람이 있으니 이름을 바꾸거나 지우면 안 된다. 모든 숫자는 늘기만 해서 두 기기의 기록을 큰 쪽으로 합칠 수 있다 */
@@ -1291,6 +1308,7 @@ const add=()=>{
   if(a){do p.bx=rr(-125,125);while(Math.abs(p.bx-a.bx)<40)}
   if(n>9&&R()<.2+hard*.35){p.amp=rr(25,55);p.sp=rr(.7,1.2)+hard*.5;p.bx*=.6}
   if(n===1){p.y=185;p.bx=R()<.5?-95:95}
+  p.dia=n>2&&!p.gold&&hz(G.seed%8893+n*5.3+.77)<.06; // 다이아 행성도 지도 번호로 정해서 예전 지도의 모양을 바꾸지 않는다
   G.pl.push(p);
   if(!a)return;
   if(rock)G.rocks.push({y:(a.y+p.y)/2,ph:rr(0,6),sp:rr(.8,1.3)+hard*.5,r:12});
@@ -2279,6 +2297,10 @@ const take=(n,X,Y)=>{
   ui();
   if(!calm)$('coin').animate?.([{transform:'scale(1.3)'},{transform:'none'}],180);
 };
+const gain=(n,X,Y)=>{
+  sv.gem+=n;G.gg+=n;keep();burst(X,Y,16,'#8fe4ff',200);[1175,1568,2093].forEach((f,i)=>beep(f,f*1.02,.14,'triangle',.09,i*.06));ui();
+  if(!calm)$('gem').animate?.([{transform:'scale(1.3)'},{transform:'none'}],180);
+};
 // 꺾기: 날아가는 동안 한 번(G.left), 앞쪽에서 닿을 수 있는 가장 가까운 행성을 향해 휜다. 연속 꺾기(G.more)는 이어서 더 꺾거나 바로 위 행성으로 건너뛴다. LIM은 꺾을 수 있는 최대 각도
 const GEM=3,LIM=1.9; // GEM: 길에서 줍는 보석 하나의 값
 const at2=(q,t)=>q.bx+Math.sin(t*q.sp+q.ph)*q.amp,rockX=(r,t=G.t)=>Math.sin(t*r.sp+r.ph)*150+(r.dx||0); // t초에 행성과 바위가 있을 자리
@@ -2398,7 +2420,7 @@ const die=why=>{
 /* ---------- 궤도에 들어설 때의 이펙트 ---------- */
 // 들어온 자리에서 고리를 따라 빛이 번지고, 물결이 퍼지고, 조각이 튄다. 연속으로 뛸수록 별이 섞이고 무지개색이 된다
 const splash=(p,a)=>{
-  const c=p.gold?'#ffd54a':(globes[bgs[sv.bg].pl]?.c||cols)[p.k][0],k=G.combo,n=calm?4:12+Math.min(k,8)*2;
+  const c=p.gold?'#ffd54a':p.dia?'#8fe4ff':(globes[bgs[sv.bg].pl]?.c||cols)[p.k][0],k=G.combo,n=calm?4:12+Math.min(k,8)*2;
   p.hit=G.t;waves.push({n:p.n,a,c,k,l:1});
   for(let i=0;i<n;i++){const w=a+(i%2?1:-1)*i/n*Math.PI*.9,v=rnd(70,170)*(1-i/n*.5);bits.push({x:px(p)+Math.cos(w)*p.o,y:p.y+Math.sin(w)*p.o,vx:Math.cos(w)*v,vy:Math.sin(w)*v,l:1,col:k>4?RAIN[i%6]:i%3?c:'#fff6ea',r:rnd(2.5,5),s:k>1&&i%2===0})}
 };
@@ -2441,6 +2463,7 @@ const land=p=>{
     if(plus){G.more+=plus;say('연속 꺾기 +'+plus+'!');beep(880,1760,.24,'triangle',.1,.2)}
     if(ten>Math.floor(was/10)){take(5,G.X,G.Y);say('행성 '+ten*10+'개! 코인 +5');if(bugs())debug(p,say)}
     if(p.gold){const c=GOLD[lv('gold')]*(rich()?3:1);take(c,G.X,G.Y);say('황금 행성! 코인 +'+c)}
+    if(p.dia){const c=DIA[lv('luck')];gain(c,G.X,G.Y);burst(px(p),p.y,18,'#ffffff',260);say('다이아 행성! 보석 +'+c)}
     if(was<=10&&p.n>10&&!lunar())pop(px(p),p.y-p.o-34,'이제 점선 없이!');
     if(dare&&!dare.done&&!G.multi&&G.score>dare.s)beatDare();
     while(G.pl.length<G.top+8)add();
@@ -2523,7 +2546,7 @@ const step=d=>{
       return true});
     G.gems=G.gems.filter(q=>{
       const dx=G.X-q.x,dy=G.Y-q.y,D=Math.hypot(dx,dy);
-      if(D<=26){sv.gem+=GEM;sv.st.gm++;G.gg+=GEM;keep();burst(q.x,q.y,16,'#8fe4ff',200);pop(q.x,q.y+22,'보석 +'+GEM);[1175,1568,2093].forEach((f,i)=>beep(f,f*1.02,.14,'triangle',.09,i*.06));ui();return false}
+      if(D<=26){sv.st.gm++;gain(GEM,q.x,q.y);pop(q.x,q.y+22,'보석 +'+GEM);return false}
       if(D<R){const k=Math.min(1,480*d/D);q.x+=dx*k;q.y+=dy*k}
       return true});
   }
@@ -3143,7 +3166,7 @@ $('mc').addEventListener('pointerdown',()=>{jolt(mach,.8);mach.sq=.05;for(let i=
 on('dok',endPull);on('dmore',()=>pull(lastN));on('duse',()=>{wear(Object.hasOwn(skins,prize)?'skin':'bg',prize);endPull()});
 document.addEventListener('visibilitychange',()=>{band();if(!document.hidden){askVer();if(code)send();return}if(G.mode==='play')pause();if(G.got)push()});
 addEventListener('resize',()=>{size();if(show)fit()});
-const VER='ee347bb07a';let newer='',verAt=0;
+const VER='77e7df5cf0';let newer='',verAt=0;
 // 출석은 서버의 시각으로 센다. 폰의 날짜를 바꿔도 도장을 더 찍을 수 없다. 서버에 닿지 않으면 폰의 시각을 쓴다
 let srv=null,timed=false;
 const isCalm=()=>G.mode==='intro'&&!shop&&!picking&&!asking&&!naming&&!inLobby&&!mail&&$('draw').hidden;
