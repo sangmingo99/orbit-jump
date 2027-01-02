@@ -3238,7 +3238,7 @@ const aimEye=d=>{
 // 타이틀의 자리 배치: 행성(X, Y, R은 고리 반지름)과 로고(lx, ly, L은 글자 하나의 크기). 글자와 버튼이 놓인 곳(tTop)에 안 겹치게 남은 자리를 나눈다
 const shotT=()=>{
   if(W>H*1.15){const R=Math.min(H*.34,W*.2);return{X:W*.71,Y:H*.5,R,lx:W*.3,ly:(12+tTop)/2,L:Math.min(W*.13,(tTop-12)*.42)}}
-  const R=Math.min(W*.335,H*.15),Y=Math.min(H*.605,tTop-R-12),top=Y-R*1.24;return{X:W/2,Y,R,lx:W/2,ly:10+top/2,L:Math.min(W*.3,(top-10)*.425)}; // 고리 위에는 캐릭터가 지나갈 자리를 비워 둔다
+  const R=Math.min(W*.335,H*.15),Y=Math.min(H*.605,tTop-R-12),top=Y-R*1.24;return{X:W/2,Y,R,lx:W/2,ly:14+top/2,L:Math.min(W*.3,(top-10)*.405)}; // 고리 위에는 캐릭터가 지나갈 자리를 비워 둔다
 };
 // 홈의 눈높이(ex, ey)와 타이틀의 가까운 눈높이 사이 어디쯤
 const eyeT=(ex,ey)=>{
@@ -3479,7 +3479,7 @@ document.addEventListener('visibilitychange',()=>{band();if(!document.hidden){as
 addEventListener('online',()=>accts.forEach((a,i)=>a&&sync(i)));
 setInterval(()=>{if(!document.hidden&&isCalm()&&accts[cur]&&(dirty[cur]||Date.now()-lastAt[cur]>55e3))sync(cur)},2e4); // 홈에 켜 두면 다른 기기에서 한 것이 들어온다
 addEventListener('resize',()=>{size();if(show)fit()});
-const VER='5739668923';let newer='',verAt=0;
+const VER='e189f5b097';let newer='',verAt=0;
 // 출석은 서버의 시각으로 센다. 폰의 날짜를 바꿔도 도장을 더 찍을 수 없다. 서버에 닿지 않으면 폰의 시각을 쓴다
 let srv=null,timed=false;
 const isCalm=()=>G.mode==='intro'&&!shop&&!picking&&!asking&&!naming&&!signing&&!inLobby&&!mail&&$('draw').hidden;
