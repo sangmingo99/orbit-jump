@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex"><title>서버 확인</title><pre id="o" style="font:14px monospace;white-space:pre-wrap">확인하는 중…
+</pre><script>
+const K="AIzaSyD_w2Dy7fykO5BaR4H3lRhzNl7qjzL2Xmk",D="https://jump-d775d-default-rtdb.asia-southeast1.firebasedatabase.app",M="jump-d775d.firebaseapp.com",o=document.getElementById('o'),say=(n,x)=>o.textContent+=n+': '+x+'\n';
+const A=(p,b)=>fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+p+'?key='+K,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(async q=>({s:q.status,o:await q.json()}));
+const R=async(m,p,t,b,x='')=>{const q=await fetch(D+p+'.json?auth='+t+x,{method:m,body:b&&JSON.stringify(b)});return q.status+' '+(await q.text()).slice(0,160)};
+const safe=f=>f().catch(e=>'실패 '+e.name+' '+e.message);
+(async()=>{
+  const a=await A('signUp',{returnSecureToken:true});say('1 익명',a.s+' '+Object.keys(a.o).join());const u=a.o.localId,t=a.o.idToken,p='/rooms/0000/'+u+'-test',S={'.sv':'timestamp'};
+  say('2 PUT 조용히',await safe(()=>R('PUT',p,t,{d:'{"a":1}',t:S},'&print=silent')));say('3 읽기',(await safe(()=>R('GET',p,t))).replace(u,'<나>'));
+  say('4 POST로 PUT',await safe(()=>R('POST',p,t,{d:'{"a":2}',t:S},'&x-http-method-override=PUT')));say('5 읽기',await safe(()=>R('GET',p,t)));
+  say('6 규칙에 안 맞는 것',await safe(()=>R('PUT',p,t,{d:1,t:S})));say('7 지우기',await safe(()=>R('DELETE',p,t)));
+  const r=await safe(()=>fetch('https://securetoken.googleapis.com/v1/token?key='+K,{method:'POST',body:new URLSearchParams({grant_type:'refresh_token',refresh_token:a.o.refreshToken})}).then(async q=>{const j=await q.json();return q.status+' '+Object.keys(j).join()+' '+(j.expires_in||'')+' 읽기 '+(j.id_token?await R('GET',p,j.id_token):'')}));say('8 이어 쓰기',r);
+  say('9 엉터리 토큰',await safe(()=>R('GET',p,'abc')));say('10 엉터리 이어 쓰기',await safe(()=>fetch('https://securetoken.googleapis.com/v1/token?key='+K,{method:'POST',body:new URLSearchParams({grant_type:'refresh_token',refresh_token:'abc'})}).then(async q=>q.status+' '+(await q.json()).error?.message)));
+  say('11 기록 자리(규칙 전)',await safe(()=>R('PUT','/saves/'+u,t,{v:'{}',t:S})));
+  const id='zzcheck'+Math.floor(Math.random()*1e6)+'@'+M,b=await A('signUp',{email:id,password:'zzcheck'+Math.random(),returnSecureToken:true});say('12 아이디 만들기',b.s+' '+(b.o.error?.message||Object.keys(b.o).join()));
+  const c=await A('signInWithPassword',{email:id,password:'nope-nope',returnSecureToken:true});say('13 틀린 비밀번호',c.s+' '+(c.o.error?.message||Object.keys(c.o).join()));
+  if(b.o.idToken)say('14 시험 아이디 지우기',(await A('delete',{idToken:b.o.idToken})).s);say('15 익명 지우기',(await A('delete',{idToken:t})).s);say('끝',new Date().toISOString());
+})().catch(e=>say('멈춤',e.message));
+</script></html>
