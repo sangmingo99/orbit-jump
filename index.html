@@ -284,6 +284,7 @@ input[type=range]:focus-visible{outline-offset:0;border-radius:12px}
 #hf{display:grid;justify-items:center;gap:14px;width:min(300px,100%);margin:20px 0 14px}
 #hf input{width:100%;height:62px;font-size:26px}
 #hf button{margin:0;width:100%;min-height:56px;padding:0 14px;font-size:19px;line-height:1.25;word-break:keep-all}
+#hp{white-space:pre-line}
 #hx{font-size:15px;color:#ffc7a3}
 #hello.kb :is(#hface,#hp,#hx){display:none}
 #hello.kb #hf{margin:8px 0;gap:10px}
@@ -2726,7 +2727,7 @@ const drawPick=()=>{
 };
 const PARTS=['hud','intro','lobby','over'];
 const openPick=()=>{picking=true;$('pick').hidden=false;for(const i of PARTS)$(i).inert=true;drawPick();$('pl').children[cur].firstChild.focus()};
-const closePick=()=>{picking=false;$('pick').hidden=true;for(const i of PARTS)$(i).inert=false;ui();lobby();if(!inLobby)$('go').focus()};
+const closePick=()=>{picking=false;$('pick').hidden=true;for(const i of PARTS)$(i).inert=false;ui();lobby();if(!inLobby)$('go').focus();if(nameless())gift()};
 const choose=i=>{
   if(i!==cur){
     cur=i;sv=slots[i];save('orbit-slot',i);dare=null;posted='';nickRaw=sv.nk||load(nickKey(),'');postSoon();result=null;lobSig='';apply();if(G.mode!=='mover')fresh();
@@ -2741,11 +2742,11 @@ const idea=()=>{myId();const a=auto();return a.length>8?a.split(' ').pop():a}; /
 const nameBtn=()=>{$('hgo').textContent=short($('hin').value)?'이 이름으로 하기':idea()+' 그대로 쓰기'};
 const askName=()=>{
   naming=true;nameAt=performance.now();const has=short(nickRaw);for(const i of PARTS)$(i).inert=true;
-  $('hh').textContent=has?'이 이름으로 할까요?':'이름을 정해 주세요';$('hp').textContent=(played()||has?'':'궤도 점프에 온 걸 환영해요! ')+'랭킹과 같이 하기에서 친구들에게 보이는 이름이에요.';$('hface').replaceChildren(face(look(),280,5));$('hin').value=has;$('hin').placeholder=idea();nameBtn();
+  $('hh').textContent=has?'이 이름으로 할까요?':'이름을 정해 주세요';$('hp').textContent=(played()||has?'':'궤도 점프에 온 걸 환영해요!\n')+'랭킹과 같이\u00a0하기에서 친구들에게 보이는 이름이에요.';$('hface').replaceChildren(face(look(),280,5));$('hin').value=has;$('hin').placeholder=idea();nameBtn();
   $('hello').hidden=false;fitName();(matchMedia('(pointer:fine)').matches?$('hin'):$('hello')).focus({preventScroll:true});
 };
 const setName=()=>{
-  if(!naming||performance.now()-nameAt<500)return; // 다른 것을 누르려다 창이 떠서 잘못 누르는 일을 막는다
+  if(!naming||(performance.now()-nameAt<500&&short($('hin').value)===short(nickRaw)))return; // 다른 것을 누르려다 창이 떠서 잘못 누르는 일을 막는다
   const v=short($('hin').value)||idea();nickRaw=v;save(nickKey(),v);sv.nk=v;sv.nq=1;sv.t=Date.now();keep();push();postSoon();
   naming=false;$('hello').hidden=true;$('hin').blur();for(const i of PARTS)$(i).inert=false;
   [523,659,784,1047].forEach((f,i)=>beep(f,f,.14,'triangle',.09,i*.07));pops.push({x:0,y:G.cam+HL*.07,t:'반가워요, '+v+'!',l:2.5});
@@ -3142,7 +3143,7 @@ $('mc').addEventListener('pointerdown',()=>{jolt(mach,.8);mach.sq=.05;for(let i=
 on('dok',endPull);on('dmore',()=>pull(lastN));on('duse',()=>{wear(Object.hasOwn(skins,prize)?'skin':'bg',prize);endPull()});
 document.addEventListener('visibilitychange',()=>{band();if(!document.hidden){askVer();if(code)send();return}if(G.mode==='play')pause();if(G.got)push()});
 addEventListener('resize',()=>{size();if(show)fit()});
-const VER='4ffe76b9a7';let newer='',verAt=0;
+const VER='ee347bb07a';let newer='',verAt=0;
 // 출석은 서버의 시각으로 센다. 폰의 날짜를 바꿔도 도장을 더 찍을 수 없다. 서버에 닿지 않으면 폰의 시각을 쓴다
 let srv=null,timed=false;
 const isCalm=()=>G.mode==='intro'&&!shop&&!picking&&!asking&&!naming&&!inLobby&&!mail&&$('draw').hidden;
