@@ -277,6 +277,22 @@ input[type=range]:focus-visible{outline-offset:0;border-radius:12px}
 #an{font-size:22px}
 #as{font-weight:400;font-size:44px;line-height:1.1;color:#ffd54a}
 #ago{min-width:240px;min-height:56px;font-size:20px;margin-top:18px}
+#hello{background:var(--deep);inset:0;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:safe center;outline:0}
+#hello>*{flex:none}
+#hello h2{font-size:34px;line-height:1.2;margin:6px 0 4px}
+#hface canvas{width:140px;height:140px;animation:bob 1.1s ease-in-out infinite alternate}
+#hf{display:grid;justify-items:center;gap:14px;width:min(300px,100%);margin:20px 0 14px}
+#hf input{width:100%;height:62px;font-size:26px}
+#hf button{margin:0;width:100%;min-height:56px;padding:0 14px;font-size:19px;line-height:1.25;word-break:keep-all}
+#hx{font-size:15px;color:#ffc7a3}
+#hello.kb :is(#hface,#hp,#hx){display:none}
+#hello.kb #hf{margin:8px 0;gap:10px}
+#hello.low h2{display:none}
+#hello.low #hf{grid-template-columns:1fr auto;width:min(560px,100%)}
+@keyframes bob{to{transform:translateY(-9px)}}
+@media(max-width:345px){#hud #who{font-size:15px;padding:0 12px}}
+@media(max-height:480px){#hface{display:none}#hello h2{font-size:30px}#hf{margin:12px 0 10px;gap:10px}#hf input{height:54px}#hf button{min-height:50px}}
+@media(prefers-reduced-motion:reduce){#hface canvas{animation:none}}
 #bye{background:var(--deep);inset:0;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:4px}
 #bye>*{flex:none}
 #bye h2{font-size:32px;line-height:1.2;word-break:keep-all}
@@ -315,7 +331,7 @@ input[type=range]:focus-visible{outline-offset:0;border-radius:12px}
 <h2 id="lt">같이 하기</h2>
 <div id="rc" hidden><b id="rn"></b><button id="cp" class="sub">친구 부르기</button></div>
 <p id="lm" role="status"></p>
-<label for="nick" id="nl">별명 <input id="nick" maxlength="8" autocomplete="off" enterkeyhint="done"></label>
+<label for="nick" id="nl">이름 <input id="nick" maxlength="8" autocomplete="off" enterkeyhint="done"></label>
 <div id="lmenu"><button id="mk">방 만들기</button><form id="jf"><input id="code" inputmode="numeric" maxlength="4" autocomplete="off" enterkeyhint="go" placeholder="방 번호" aria-label="방 번호 네 자리"><button id="jn" class="sub">들어가기</button></form><button id="inv3" class="sub">게임 링크만 보내기</button></div>
 <p id="lhow" hidden>화면을 누르면 점선 방향으로 날아가요. 날다가 또 누르면 꺾여요. 떨어져도 다시 출발하고, 90초 동안 점수가 높은 사람이 이겨요.</p>
 <ul id="ll"></ul>
@@ -405,7 +421,7 @@ input[type=range]:focus-visible{outline-offset:0;border-radius:12px}
 <div id="ups" hidden></div>
 <div id="ach" hidden></div>
 <div id="rank" hidden>
-<div id="rtop"><label for="nick2">별명</label><input id="nick2" maxlength="8" autocomplete="off" enterkeyhint="done"><p id="rme" role="status"></p></div>
+<div id="rtop"><label for="nick2">이름</label><input id="nick2" maxlength="8" autocomplete="off" enterkeyhint="done"><p id="rme" role="status"></p></div>
 <div class="seg" id="rseg" role="group" aria-label="어떤 순위를 볼까요"><button data-r="all">전체</button><button data-r="week">이번 주</button></div>
 <ol id="rl" class="rl"></ol><p id="rno" hidden></p><p id="rhelp"></p>
 <div id="hbox"><h3>내 기록</h3><ol id="hl" class="rl"></ol></div>
@@ -432,6 +448,10 @@ input[type=range]:focus-visible{outline-offset:0;border-radius:12px}
 <section class="panel sheet" id="ask" role="dialog" aria-modal="true" aria-labelledby="at" hidden>
 <h2 id="at"></h2><div id="aface"></div><p id="an"></p><strong id="as"></strong><p id="ap"></p>
 <button id="ago"></button><div><button id="aup" class="sub" hidden></button><button id="ano" class="sub">닫기</button></div>
+</section>
+<section class="panel sheet" id="hello" role="dialog" aria-modal="true" aria-labelledby="hh" aria-describedby="hp" tabindex="-1" hidden>
+<div id="hface"></div><h2 id="hh"></h2><p id="hp"></p>
+<form id="hf"><input id="hin" maxlength="8" autocomplete="off" enterkeyhint="done" aria-label="이름"><button id="hgo"></button></form><p id="hx">나중에 랭킹에서 바꿀 수 있어요.</p>
 </section>
 <section class="panel sheet" id="bye" role="dialog" aria-modal="true" aria-labelledby="bt" aria-describedby="bp" hidden>
 <h2 id="bt"></h2><div id="bface"></div><strong id="bs"></strong><p id="bp"></p>
@@ -1183,12 +1203,12 @@ const missions=()=>{const odd=Number(today().d.replaceAll('-',''))%2;return DAIL
 /* ---------- 저장 ----------
    코인 지갑 = earn(번 돈) - pay(뽑기값, 이어하기) - buy에 적힌 물건값.  보석 지갑 = ach에 적힌 보상 + gem(미션, 중복, 길에서 주움) - gpay(뽑기값).
    buy에는 가진 물건과 낸 값이, g에는 뽑기 네 가지의 [뽑은 횟수, 천장까지 센 횟수]가, st에는 지금까지의 기록이 남는다.
-   ti는 단 칭호, nk는 별명, rb와 rp는 랭킹에 올릴 점수와 행성 수, wk는 이번 주 최고, hi는 내 기록 다섯 개, id는 이 기록의 고유 번호.
+   ti는 단 칭호, nk는 이름, nq는 이름을 물어봤는지, rb와 rp는 랭킹에 올릴 점수와 행성 수, wk는 이번 주 최고, hi는 내 기록 다섯 개, id는 이 기록의 고유 번호.
    이미 저장된 사람이 있으니 이름을 바꾸거나 지우면 안 된다. 모든 숫자는 늘기만 해서 두 기기의 기록을 큰 쪽으로 합칠 수 있다 */
 const STATS=['n','hop','bt','bc','nb','sk','gd','mp','mw','gm','rk','cw','dm','ct'],MIDS=['cc','cg','bc','bg'];
 const DATE=/^\d{4}-\d\d-\d\d$/,short=v=>typeof v==='string'?v.replace(/\p{C}/gu,'').trim().slice(0,8):'';
 const clean=o=>{
-  const r={earn:0,best:0,pay:0,gem:0,gpay:0,buy:{},ach:{},g:{},st:{},day:newDay(''),skin:'star',bg:'wine',t:0,ti:'',nk:'',id:'',rb:0,rp:0,wk:{w:'',s:0,p:0},hi:[],att:{n:0,d:''}},num=v=>Math.max(0,Math.floor(+v||0)),old=!o||typeof o!=='object'?{}:o;
+  const r={earn:0,best:0,pay:0,gem:0,gpay:0,buy:{},ach:{},g:{},st:{},day:newDay(''),skin:'star',bg:'wine',t:0,ti:'',nk:'',nq:0,id:'',rb:0,rp:0,wk:{w:'',s:0,p:0},hi:[],att:{n:0,d:''}},num=v=>Math.max(0,Math.floor(+v||0)),old=!o||typeof o!=='object'?{}:o;
   for(const k of['earn','best','pay','gem','gpay','t'])r[k]=num(old[k]);
   for(const k of STATS)r.st[k]=num(old.st?.[k]);
   for(const k of MIDS)r.g[k]=[num(old.g?.[k]?.[0]),num(old.g?.[k]?.[1])];
@@ -1198,7 +1218,7 @@ const clean=o=>{
   for(const k of[...ups.flatMap(u=>u.c.map((_,i)=>u.id+(i+1))),...Object.keys(items)])if(old.buy?.[k]!=null)r.buy[k]=num(old.buy[k]);
   const has=(set,id)=>Object.hasOwn(set,id)&&(free(set[id])||r.buy[id]!=null);
   if(has(skins,old.skin)||(Object.hasOwn(skins,old.skin)&&skins[old.skin].r===5))r.skin=old.skin;if(has(bgs,old.bg))r.bg=old.bg;
-  if(old.ti==='none'||TITLES.some(t=>t.id===old.ti))r.ti=old.ti;r.nk=short(old.nk);if(/^[a-z0-9]{8}$/.test(old.id))r.id=old.id;
+  if(old.ti==='none'||TITLES.some(t=>t.id===old.ti))r.ti=old.ti;r.nk=short(old.nk);if(old.nq)r.nq=1;if(/^[a-z0-9]{8}$/.test(old.id))r.id=old.id;
   [r.rb,r.rp]=old.rb==null?[r.best,r.st.bt]:[num(old.rb),num(old.rp)]; // 랭킹이 생기기 전의 최고 기록도 올려 준다
   if(DATE.test(old.att?.d))r.att={n:num(old.att.n),d:old.att.d};
   if(DATE.test(old.wk?.w))r.wk={w:old.wk.w,s:num(old.wk.s),p:num(old.wk.p)};
@@ -1212,7 +1232,7 @@ const merge=(a,b)=>{
   const wk=a.wk.w===b.wk.w?a.wk.s>=b.wk.s?a.wk:b.wk:a.wk.w>b.wk.w?a.wk:b.wk,rb=a.rb>=b.rb?a:b;
   const ach={...b.ach,...a.ach};if(b.ach.beta>ach.beta)ach.beta=b.ach.beta; // 베타 보상은 나중에 늘어서 큰 쪽이 맞다
   return clean({...max(a,b,['earn','best','pay','gem','gpay']),buy:{...b.buy,...a.buy},ach,att:{n:Math.max(a.att.n,b.att.n),d:a.att.d>b.att.d?a.att.d:b.att.d},g:Object.fromEntries(MIDS.map(k=>[k,b.g[k][0]>a.g[k][0]?b.g[k]:a.g[k]])),st:max(a.st,b.st,STATS),day,skin:n.skin,bg:n.bg,t:n.t,
-    ti:n.ti||a.ti||b.ti,nk:n.nk||a.nk||b.nk,id:[a.id,b.id].filter(Boolean).sort()[0]||'',rb:rb.rb,rp:rb.rp,wk,hi:top5([...a.hi,...b.hi])});
+    ti:n.ti||a.ti||b.ti,nk:n.nk||a.nk||b.nk,nq:a.nq|b.nq,id:[a.id,b.id].filter(Boolean).sort()[0]||'',rb:rb.rb,rp:rb.rp,wk,hi:top5([...a.hi,...b.hi])});
 };
 // 한 계정을 여럿이 쓸 수 있어서 플레이어 세 명의 기록을 따로 둔다. 고른 플레이어(cur)는 이 기기에만 기억한다
 const KEYS=['orbit-save','orbit-save-2','orbit-save-3'],DOCS=['save','save2','save3'];
@@ -1246,7 +1266,7 @@ const stock=()=>{
   for(const t of TITLES)if(!t.own&&o.ach['T'+t.id]==null){o.ach['T'+t.id]=t.b;n++}
   if(n){keep(0);wants.add(0);flush();apply();ui();if(shop)drawShop()}
 };
-const ready4gift=()=>{if(!loaded){loaded=true;ui()}};
+const ready4gift=()=>{if(!loaded){loaded=true;ui();if(nameless())gift()}};
 // 웹사이트에는 로그인이 없어서, 주인만 아는 열쇠(#k-...)가 맞을 때만 관리자로 연다. 여기에는 뒤섞은 값만 있어서 코드를 봐도 열쇠는 알 수 없다
 const LOCK='ae4412cf8e13ce3362f2be05557e80a5ff2cf2b27cb82aeec9c8fdc94d844c63';
 const unlock=async()=>{
@@ -1312,7 +1332,7 @@ const pips=(n,on,c='')=>Array.from({length:n},(_,i)=>`<i class="pip${i<on?' on':
 const ui=()=>{
   const m=G.mode,w=coins(),mu=G.multi,race=mu&&m!=='mover',idle=m==='intro'||m==='mover';
   $('score').textContent=G.score;$('score').hidden=idle;$('best').textContent=dare?'목표 '+dare.s:'최고 '+sv.best;$('best').hidden=mu||idle;
-  $('who').hidden=!idle;$('who').textContent='플레이어 '+(cur+1)+' · 최고 '+sv.best;const mt=myT();$('tl').hidden=!idle||!mt||inLobby;$('tl').replaceChildren(chip(mt));$('sendd').hidden=m!=='over'||!G.score||!G.seed;$('sendd').textContent=dare?.done?'답장 보내기':'도전장 보내기';
+  $('who').hidden=!idle;tagWho();const mt=myT();$('tl').hidden=!idle||!mt||inLobby;$('tl').replaceChildren(chip(mt));$('sendd').hidden=m!=='over'||!G.score||!G.seed;$('sendd').textContent=dare?.done?'답장 보내기':'도전장 보내기';
   $('intro').hidden=m!=='intro'||inLobby;$('lobby').hidden=!inLobby||race;$('over').hidden=m!=='over';$('paused').hidden=m!=='pause';
   $('pau').hidden=m!=='play'||mu;$('quit').hidden=$('time').hidden=$('race').hidden=!race;
   $('hint').hidden=used||m!=='play';document.body.classList.toggle('play',m==='play'||race);
@@ -1329,6 +1349,7 @@ const ui=()=>{
   const can=ups.some(u=>u.c[lv(u.id)]<=w)||['c','g'].some(c=>money(c)>=RATE[c].cost[1]&&[...cast,...views].some(i=>!own(i)&&RATE[c].odds[items[i].r]));
   for(const i of['shop1','shop2']){$(i).classList.toggle('new',can);$(i).setAttribute('aria-label',can?'상점, 뽑거나 살 수 있는 것이 있어요':'상점')}
 };
+const tagWho=()=>{const n=nickRaw.trim()?nm(nickRaw):'',p='플레이어 '+(cur+1),b=$('who');b.textContent=(n||p)+' · 최고 '+sv.best;b.setAttribute('aria-label',p+(n?', '+n:'')+', 최고 '+sv.best)};
 const note=t=>$('msg').textContent=t;
 const TIER=[{n:'기본',f:'#cdb7a4'},{n:'일반',f:'#c9d2e3'},{n:'희귀',f:'#7fe0e6'},{n:'영웅',f:'#d9a2ff'},{n:'전설',f:'#ffd54a'},{n:'한정판',f:'#ffffff'},{n:'한정판',f:'#ffffff'},{n:'신화',f:'#ff8fe0'}];
 /* ---------- 뽑기: 게임에서 모은 코인과 보석으로만 한다. 확률은 화면에 그대로 적는다 ----------
@@ -1766,7 +1787,8 @@ const played=()=>G.mode==='over'||sv.best||sv.st.n||(sv.earn&&!sv.att.n); // 출
 let loaded=false;
 const gift=()=>{
   const hero=!own('beta'),had=sv.ach.beta,bag=!(had>=BETA_GEM),more=bag&&had!=null,g=BETA_GEM-(had||0),c=BETA_COIN-(more?BETA_WAS[1]:0);
-  if(!loaded||shop||picking||asking||inLobby||!$('draw').hidden||!['intro','over'].includes(G.mode))return openMail();
+  if(!loaded||shop||picking||asking||naming||inLobby||!$('draw').hidden||!['intro','over'].includes(G.mode))return openMail();
+  if(nameless()&&mail[0]!=='m')return askName();
   if(!(hero||bag)||Date.now()>=BETA_END||!played()){
     if(mail)return openMail();
     // 홈에 있으면 하루에 한 번 출석판을 저절로 연다. 처음 온 사람에게는 게임부터 보여 준다
@@ -2350,7 +2372,7 @@ const rush=n=>{
   burst(G.X,G.Y,18,'#ff7a3c',260);burst(G.X,G.Y,8,'#ffd54a',200);
 };
 const tap=()=>{
-  if(picking||asking)return;
+  if(picking||asking||naming)return;
   if(inLobby&&!(G.multi&&G.mode==='play'))return;
   if(G.mode==='intro')return begin();
   if(G.mode==='pause')return pause();
@@ -2712,6 +2734,27 @@ const choose=i=>{
   }
   closePick();
 };
+/* ---------- 이름 정하기 ---------- */
+let naming=false,nameAt=0;
+const nameless=()=>!sv.nq; // 아직 이름을 안 물어본 플레이어인지
+const idea=()=>{myId();const a=auto();return a.length>8?a.split(' ').pop():a}; // 아무것도 안 쓰면 이 이름으로 한다. 여덟 글자가 넘으면 뒤쪽 낱말만 쓴다
+const nameBtn=()=>{$('hgo').textContent=short($('hin').value)?'이 이름으로 하기':idea()+' 그대로 쓰기'};
+const askName=()=>{
+  naming=true;nameAt=performance.now();const has=short(nickRaw);for(const i of PARTS)$(i).inert=true;
+  $('hh').textContent=has?'이 이름으로 할까요?':'이름을 정해 주세요';$('hp').textContent=(played()||has?'':'궤도 점프에 온 걸 환영해요! ')+'랭킹과 같이 하기에서 친구들에게 보이는 이름이에요.';$('hface').replaceChildren(face(look(),280,5));$('hin').value=has;$('hin').placeholder=idea();nameBtn();
+  $('hello').hidden=false;fitName();(matchMedia('(pointer:fine)').matches?$('hin'):$('hello')).focus({preventScroll:true});
+};
+const setName=()=>{
+  if(!naming||performance.now()-nameAt<500)return; // 다른 것을 누르려다 창이 떠서 잘못 누르는 일을 막는다
+  const v=short($('hin').value)||idea();nickRaw=v;save(nickKey(),v);sv.nk=v;sv.nq=1;sv.t=Date.now();keep();push();postSoon();
+  naming=false;$('hello').hidden=true;$('hin').blur();for(const i of PARTS)$(i).inert=false;
+  [523,659,784,1047].forEach((f,i)=>beep(f,f,.14,'triangle',.09,i*.07));pops.push({x:0,y:G.cam+HL*.07,t:'반가워요, '+v+'!',l:2.5});
+  ui();openMail();if(!asking&&!inLobby)(G.mode==='over'?$('again'):$('go')).focus({preventScroll:true});
+};
+const keepName=()=>{$('hin').value=short(nickRaw);setName()}; // Esc: 쓰던 이름 그대로
+// 폰에서 글자판이 올라오면 남은 자리 한가운데에 입력 칸과 버튼이 다 보이게 한다
+const vv=window.visualViewport,fitName=()=>{const e=$('hello'),up=naming&&!!vv&&vv.height<innerHeight-90;e.classList.toggle('kb',up);e.classList.toggle('low',up&&vv.height<270);const pad=vv?.height<270?6:20;e.style.cssText=up?`padding-top:${vv.offsetTop+pad}px;padding-bottom:${Math.max(0,innerHeight-vv.offsetTop-vv.height)+pad}px`:''};
+for(const k of['resize','scroll'])vv?.addEventListener(k,()=>naming&&fitName());
 // 웹사이트 서버(Firebase)의 주소. 비밀 값이 아니라서 공개돼도 괜찮다. 남의 것을 못 고치게 막는 일은 서버의 규칙이 한다
 const FB={"apiKey":"AIzaSyD_w2Dy7fykO5BaR4H3lRhzNl7qjzL2Xmk","authDomain":"jump-d775d.firebaseapp.com","databaseURL":"https://jump-d775d-default-rtdb.asia-southeast1.firebasedatabase.app","projectId":"jump-d775d","appId":"1:458730321785:web:f65f5d7b42822242ac21a8"};
 let net=null,netP=null,calling='',seeking=false,askNick=false,lateT=0;
@@ -2867,14 +2910,15 @@ const unask=()=>{asking=null;$('ask').hidden=true;for(const i of PARTS)$(i).iner
 const accept=()=>{
   const o=asking;unask();
   if(o.d){dare=o.d;fresh(dare.seed);begin()}
-  else{const [i,how]=place4(o.m);put(i,how==='same'?merge(slots[i],o.m):o.m);keep(i);if(i!==cur){cur=i;sv=slots[i];save('orbit-slot',i)}nickRaw=sv.nk;save(nickKey(),nickRaw);posted='';apply();fresh();push();ui();lobby();if(shop)drawShop();beep(520,1040,.2,'triangle')}
+  else{const [i,how]=place4(o.m);if(how==='empty')o.m.nk=o.m.nk||slots[i].nk;o.m.nq=+!!o.m.nk;put(i,how==='same'?merge(slots[i],o.m):o.m);keep(i);if(i!==cur){cur=i;sv=slots[i];save('orbit-slot',i)}nickRaw=sv.nk;save(nickKey(),nickRaw);posted='';apply();fresh();push();ui();lobby();if(shop)drawShop();beep(520,1040,.2,'triangle')}
 };
 // 주소 뒤에 붙은 도전장이나 기록을 읽는다. 게임을 하는 중이면 끝나고 홈으로 왔을 때 보여 준다
 let mail='';
 const tidy=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch{}};
 const readHash=()=>{const h=location.hash.slice(1);if(/^([dm]-|r-\d{4}$)/.test(h)){mail=h;openMail()}};
 const openMail=()=>{
-  if(!mail||asking||drawing||shop||picking||inLobby||!['intro','over'].includes(G.mode))return;
+  if(!mail||asking||drawing||shop||picking||naming||inLobby||!['intro','over'].includes(G.mode))return;
+  if(nameless()&&mail[0]!=='m')return void(loaded&&askName()); // 친구 방이나 도전장으로 처음 온 사람은 이름부터 정한다
   const h=mail;mail='';if(h[0]==='r'){tidy();return callIn(h.slice(2))}const o=h[0]==='d'?{d:readDare(h.slice(2))}:{m:readSave(h.slice(2))};
   tidy(); // 주소창에 기록이 남아서 남에게 보내지는 일이 없게 지운다
   if(o.d||o.m)ask(o);
@@ -3063,6 +3107,7 @@ addEventListener('keydown',e=>{
   if(shop)return e.code==='Escape'&&closeShop();
   if(!$('lbox').hidden)return void(e.code==='Escape'&&($('lbox').hidden=true));
   if(asking)return e.code==='Escape'&&unask();
+  if(naming)return e.code==='Escape'&&keepName();
   if(bye>=0)return e.code==='Escape'&&unBye();
   if(picking)return e.code==='Escape'&&closePick();
   if(e.code==='KeyP'||e.code==='Escape')return pause();
@@ -3082,8 +3127,9 @@ $('pl').addEventListener('click',e=>{const q=e.target.closest('[data-q]'),b=e.ta
 on('home1',home);on('home2',home);on('multi',openLobby);on('lout',quit);on('quit',leave);on('lgo',()=>{ready=!ready;beep(ready?660:440,ready?990:330,.14,'triangle');send();lobby()});on('mk',make);on('lv',leave);
 on('cp',callFriend);on('inv3',invite);
 $('jf').addEventListener('submit',e=>{e.preventDefault();joinRoom()});
+$('hin').addEventListener('input',nameBtn);$('hin').addEventListener('keydown',e=>{if(e.key==='Escape')keepName()});$('hf').addEventListener('submit',e=>{e.preventDefault();setName()});
 for(const i of['nick','nick2']){
-  $(i).addEventListener('input',e=>{nickRaw=e.target.value;save(nickKey(),nickRaw);sv.nk=short(nickRaw);sv.t=Date.now();keep();postSoon();send();lobby()});
+  $(i).addEventListener('input',e=>{nickRaw=e.target.value;save(nickKey(),nickRaw);sv.nk=short(nickRaw);sv.t=Date.now();keep();postSoon();send();lobby();tagWho()});
   $(i).addEventListener('change',push);$(i).addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)e.target.blur()});
 }
 on('snd',()=>{snd=!snd;save('orbit-snd',snd?1:0);ui();wakeSound();band();beep(520,780,.12)});
@@ -3096,10 +3142,10 @@ $('mc').addEventListener('pointerdown',()=>{jolt(mach,.8);mach.sq=.05;for(let i=
 on('dok',endPull);on('dmore',()=>pull(lastN));on('duse',()=>{wear(Object.hasOwn(skins,prize)?'skin':'bg',prize);endPull()});
 document.addEventListener('visibilitychange',()=>{band();if(!document.hidden){askVer();if(code)send();return}if(G.mode==='play')pause();if(G.got)push()});
 addEventListener('resize',()=>{size();if(show)fit()});
-const VER='4029ed5ad7';let newer='',verAt=0;
+const VER='4ffe76b9a7';let newer='',verAt=0;
 // 출석은 서버의 시각으로 센다. 폰의 날짜를 바꿔도 도장을 더 찍을 수 없다. 서버에 닿지 않으면 폰의 시각을 쓴다
 let srv=null,timed=false;
-const isCalm=()=>G.mode==='intro'&&!shop&&!picking&&!asking&&!inLobby&&!mail&&$('draw').hidden;
+const isCalm=()=>G.mode==='intro'&&!shop&&!picking&&!asking&&!naming&&!inLobby&&!mail&&$('draw').hidden;
 const renew=async()=>{
   if(!newer||!isCalm())return;const v=newer;
   try{if(sessionStorage.getItem('orbit-ver')===v){newer='';return}}catch{newer='';return} // 한 번 바꿨는데도 옛날 것이면 더 하지 않는다
